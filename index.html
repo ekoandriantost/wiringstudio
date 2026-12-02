@@ -43,6 +43,7 @@
       width: 100%; max-width: 360px; background: #111827;
       border: 1px solid #334155; border-radius: 16px; padding: 28px;
       box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+      max-height: calc(100vh - 40px); overflow-y: auto;
     }
     .login-logo {
       width: 48px; height: 48px; border-radius: 12px;
@@ -51,6 +52,22 @@
       font-size: 24px; margin-bottom: 14px; box-shadow: 0 8px 20px rgba(37,99,235,0.4);
     }
     .login-title { font-size: 18px; font-weight: 800; color: #f8fafc; margin-bottom: 20px; }
+    .usage-notice {
+      padding: 9px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 8px;
+      background: rgba(245, 158, 11, 0.08);
+      color: #cbd5e1;
+      font-size: 10px;
+      line-height: 1.45;
+    }
+    .usage-notice strong {
+      display: block;
+      margin-bottom: 3px;
+      color: #fcd34d;
+      font-size: 10.5px;
+    }
     .login-field { margin-bottom: 14px; }
     .login-field label { display: block; font-size: 11px; font-weight: 600; color: #cbd5e1; margin-bottom: 5px; }
     .login-field input {
@@ -221,6 +238,14 @@
     .issue-item.err { border-left-color: var(--danger); }
     .issue-item.warn { border-left-color: var(--warning); }
     .issue-item.info { border-left-color: var(--info); }
+    .issue-section-heading {
+      padding: 3px 4px 0;
+      color: #94a3b8;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
     .issue-title { font-size: 11.5px; font-weight: 700; color: #f8fafc; margin-bottom: 2px; }
     .issue-desc { font-size: 10.5px; color: var(--text-muted); line-height: 1.35; }
 
@@ -451,6 +476,10 @@
     <form id="loginForm" class="login-card" autocomplete="off">
       <div class="login-logo">⚡</div>
       <div class="login-title">Electrical Wiring Studio</div>
+      <div class="usage-notice" role="note">
+        <strong>Perhatian Penggunaan</strong>
+        Aplikasi ini merupakan alat bantu untuk menggambar dan memvisualisasikan diagram kelistrikan, bukan petunjuk atau anjuran pemasangan. Penerapan pada instalasi nyata hanya boleh dilakukan oleh tenaga yang kompeten sesuai bidang kerja dan ketentuan yang berlaku.
+      </div>
       <div class="login-field">
         <label for="loginUser">Username</label>
         <input id="loginUser" name="ew_user_field" type="text" value="" autocomplete="off" readonly onfocus="this.removeAttribute('readonly');" required />
@@ -490,6 +519,15 @@
           <option value="empty">Preset: Kanvas Kosong</option>
         </select>
         <button id="btnUndo" class="btn" title="Urungkan (Ctrl+Z)">↶ Undo</button>
+        <button id="btnRedo" class="btn" title="Ulangi (Ctrl+Y)">↷ Redo</button>
+        <button id="btnDuplicate" class="btn" title="Duplikasi objek terpilih">⧉ Duplikat</button>
+      </div>
+
+      <div class="tb-group">
+        <select id="sheetSelect" class="tb-select" title="Pilih lembar gambar" aria-label="Pilih lembar gambar"></select>
+        <button id="btnAddSheet" class="btn" title="Tambah lembar" aria-label="Tambah lembar">＋</button>
+        <button id="btnRenameSheet" class="btn" title="Ubah nama lembar" aria-label="Ubah nama lembar">✎</button>
+        <button id="btnDeleteSheet" class="btn danger" title="Hapus lembar" aria-label="Hapus lembar">×</button>
       </div>
 
       <div class="tb-group">
@@ -504,6 +542,7 @@
       <div class="tb-group">
         <button id="btnSaveJson" class="btn" title="Simpan Proyek ke File JSON">💾 Simpan</button>
         <button id="btnLoadJson" class="btn" title="Muat Proyek dari File JSON">📂 Muat</button>
+        <span id="autosaveStatus" class="phase-chip" title="Draf disimpan otomatis di browser ini">Auto: aktif</span>
         <input id="fileJsonInput" type="file" accept=".json" style="display:none;" />
         <button id="btnOpenExport" class="btn success" title="Pilih Format Export (PDF, SVG, PNG)">⬇️ Export ▾</button>
         <button id="btnLogout" class="btn danger" title="Keluar dari Sesi">🚪 Keluar</button>
@@ -518,6 +557,7 @@
         <button id="badgeWarn" class="check-pill warn">⚠️ 0 Peringatan</button>
         <button id="badgeInfo" class="check-pill info">ℹ️ 0 Info</button>
         <button id="badgeOk" class="check-pill ok" style="display:none;">✅ Aman Sesuai PUIL</button>
+        <button id="badgeConnections" class="check-pill info" title="Pemeriksaan visual ini hanya menunjukkan titik kabel yang perlu ditinjau.">🔌 Cek koneksi</button>
       </div>
       <div class="checks-right">
         <span class="phase-chip"><span class="dot-r"></span>R: <strong id="topR">0W</strong></span>
@@ -1006,7 +1046,7 @@
             <div class="export-opt-icon" style="background:rgba(239,68,68,0.16);color:#f87171;">📄</div>
             <div>
               <div class="export-opt-title">PDF Siap Cetak (Vektor)</div>
-              <div class="export-opt-sub">Cetak atau Save as PDF ukuran A4 / A3 tajam</div>
+              <div class="export-opt-sub">Semua lembar proyek, satu halaman per lembar (A4 / A3)</div>
             </div>
           </button>
           <button id="btnDoExportSvg" class="export-opt-btn">
@@ -1188,6 +1228,16 @@
         drawingWire: null, // { points: [{x,y}], color, width, code }
         dragAction: null,
         history: [],
+        redoHistory: [],
+        sheets: [],
+        activeSheetId: null,
+        nextSheetId: 1,
+        clipboard: null,
+        pasteCount: 0,
+        connectionIssues: [],
+        autosaveTimer: null,
+        autosaveErrorShown: false,
+        isExporting: false,
         nextId: 1,
         wireSeq: 1,
         puilResult: { issues: [], byComp: {}, phaseW: { R: 0, S: 0, T: 0 }, totalW: 0, imbalance: 0 },
@@ -1222,6 +1272,8 @@
       const previewLayer = document.getElementById("previewLayer");
       const propsPanel = document.getElementById("propsPanel");
       const issuesDrawer = document.getElementById("issuesDrawer");
+      propsPanel.addEventListener("input", scheduleAutosave);
+      propsPanel.addEventListener("change", scheduleAutosave);
 
       function el(tag, attrs = {}, parent = null) {
         const node = document.createElementNS(SVG_NS, tag);
@@ -1351,6 +1403,132 @@
       /* =========================================================
          6. HISTORY (UNDO)
          ========================================================= */
+      const MAX_HISTORY = 40;
+
+      function getActiveSheet() {
+        return state.sheets.find((sheet) => sheet.id === state.activeSheetId) || null;
+      }
+
+      function syncActiveSheetData() {
+        const sheet = getActiveSheet();
+        if (!sheet) return;
+        sheet.components = state.components;
+        sheet.wires = state.wires;
+        sheet.dinRails = state.dinRails;
+        sheet.panelBoxes = state.panelBoxes;
+        sheet.nextId = state.nextId;
+        sheet.wireSeq = state.wireSeq;
+        sheet.history = state.history;
+        sheet.redoHistory = state.redoHistory;
+      }
+
+      function activateSheetData(sheet) {
+        state.components = sheet.components;
+        state.wires = sheet.wires;
+        state.dinRails = sheet.dinRails;
+        state.panelBoxes = sheet.panelBoxes;
+        state.nextId = sheet.nextId || 1;
+        state.wireSeq = sheet.wireSeq || 1;
+        state.history = sheet.history || [];
+        state.redoHistory = sheet.redoHistory || [];
+        state.selected = null;
+        state.drawingWire = null;
+      }
+
+      function updateSheetControls() {
+        const select = document.getElementById("sheetSelect");
+        select.innerHTML = "";
+        state.sheets.forEach((sheet) => {
+          select.add(new Option(sheet.name, sheet.id));
+        });
+        select.value = state.activeSheetId || "";
+        document.getElementById("btnDeleteSheet").disabled = state.sheets.length <= 1;
+      }
+
+      function initializeSheets() {
+        const sheet = {
+          id: "sheet_1",
+          name: "Lembar 1",
+          components: state.components,
+          wires: state.wires,
+          dinRails: state.dinRails,
+          panelBoxes: state.panelBoxes,
+          nextId: state.nextId,
+          wireSeq: state.wireSeq,
+          history: [],
+          redoHistory: []
+        };
+        state.sheets = [sheet];
+        state.activeSheetId = sheet.id;
+        state.nextSheetId = 2;
+        updateSheetControls();
+      }
+
+      function switchSheet(sheetId) {
+        if (sheetId === state.activeSheetId) return;
+        const target = state.sheets.find((sheet) => sheet.id === sheetId);
+        if (!target) return;
+        syncActiveSheetData();
+        state.activeSheetId = target.id;
+        activateSheetData(target);
+        updateSheetControls();
+        renderAll();
+      }
+
+      function addSheet() {
+        syncActiveSheetData();
+        const sheetNumber = state.nextSheetId++;
+        const sheet = {
+          id: "sheet_" + sheetNumber,
+          name: "Lembar " + sheetNumber,
+          components: [],
+          wires: [],
+          dinRails: [],
+          panelBoxes: [],
+          nextId: 1,
+          wireSeq: 1,
+          history: [],
+          redoHistory: []
+        };
+        state.sheets.push(sheet);
+        state.activeSheetId = sheet.id;
+        activateSheetData(sheet);
+        updateSheetControls();
+        renderAll();
+        showToast(sheet.name + " ditambahkan");
+      }
+
+      function renameSheet() {
+        const sheet = getActiveSheet();
+        if (!sheet) return;
+        const name = window.prompt("Masukkan nama lembar:", sheet.name);
+        if (name === null) return;
+        const trimmedName = name.trim();
+        if (!trimmedName) {
+          showToast("Nama lembar tidak boleh kosong");
+          return;
+        }
+        sheet.name = trimmedName;
+        updateSheetControls();
+        scheduleAutosave();
+      }
+
+      function deleteSheet() {
+        if (state.sheets.length <= 1) {
+          showToast("Proyek harus memiliki setidaknya satu lembar");
+          return;
+        }
+        const sheet = getActiveSheet();
+        if (!sheet || !window.confirm(`Hapus "${sheet.name}"?`)) return;
+        state.sheets = state.sheets.filter((item) => item.id !== sheet.id);
+        const nextSheet = state.sheets[0];
+        state.activeSheetId = nextSheet.id;
+        activateSheetData(nextSheet);
+        updateSheetControls();
+        renderAll();
+        showToast(sheet.name + " dihapus");
+      }
+
       function pushHistory() {
         const snapshot = JSON.stringify({
           components: state.components,
@@ -1361,7 +1539,22 @@
           wireSeq: state.wireSeq
         });
         state.history.push(snapshot);
-        if (state.history.length > 40) state.history.shift();
+        if (state.history.length > MAX_HISTORY) state.history.shift();
+        state.redoHistory = [];
+        syncActiveSheetData();
+      }
+
+      function restoreHistorySnapshot(snapshot) {
+        const restored = JSON.parse(snapshot);
+        state.components = restored.components;
+        state.wires = restored.wires;
+        state.dinRails = restored.dinRails;
+        state.panelBoxes = restored.panelBoxes;
+        state.nextId = restored.nextId;
+        state.wireSeq = restored.wireSeq;
+        state.selected = null;
+        syncActiveSheetData();
+        renderAll();
       }
 
       function undo() {
@@ -1369,16 +1562,35 @@
           showToast("Tidak ada riwayat untuk di-Undo");
           return;
         }
-        const prev = JSON.parse(state.history.pop());
-        state.components = prev.components;
-        state.wires = prev.wires;
-        state.dinRails = prev.dinRails;
-        state.panelBoxes = prev.panelBoxes;
-        state.nextId = prev.nextId;
-        state.wireSeq = prev.wireSeq;
-        state.selected = null;
-        renderAll();
+        state.redoHistory.push(JSON.stringify({
+          components: state.components,
+          wires: state.wires,
+          dinRails: state.dinRails,
+          panelBoxes: state.panelBoxes,
+          nextId: state.nextId,
+          wireSeq: state.wireSeq
+        }));
+        if (state.redoHistory.length > MAX_HISTORY) state.redoHistory.shift();
+        restoreHistorySnapshot(state.history.pop());
         showToast("Perubahan dibatalkan (Undo)");
+      }
+
+      function redo() {
+        if (state.redoHistory.length === 0) {
+          showToast("Tidak ada riwayat untuk di-Redo");
+          return;
+        }
+        state.history.push(JSON.stringify({
+          components: state.components,
+          wires: state.wires,
+          dinRails: state.dinRails,
+          panelBoxes: state.panelBoxes,
+          nextId: state.nextId,
+          wireSeq: state.wireSeq
+        }));
+        if (state.history.length > MAX_HISTORY) state.history.shift();
+        restoreHistorySnapshot(state.redoHistory.pop());
+        showToast("Perubahan diulangi (Redo)");
       }
 
       /* =========================================================
@@ -1447,6 +1659,70 @@
           }
         }
         return best;
+      }
+
+      function analyzeWireConnections() {
+        const terminals = getAllTerminalPoints();
+        const issues = [];
+        const segmentGrid = new Map();
+        const gridSize = 64;
+
+        function distanceToSegment(point, start, end) {
+          const dx = end.x - start.x;
+          const dy = end.y - start.y;
+          const lengthSquared = dx * dx + dy * dy;
+          if (lengthSquared === 0) return Math.hypot(point.x - start.x, point.y - start.y);
+          const t = Math.max(0, Math.min(1, ((point.x - start.x) * dx + (point.y - start.y) * dy) / lengthSquared));
+          return Math.hypot(point.x - (start.x + t * dx), point.y - (start.y + t * dy));
+        }
+
+        for (const wire of state.wires) {
+          if (!wire.points || wire.points.length < 2) continue;
+          for (let i = 1; i < wire.points.length; i++) {
+            const start = wire.points[i - 1];
+            const end = wire.points[i];
+            const segment = { wireId: wire.id, start, end };
+            const dx = end.x - start.x;
+            const dy = end.y - start.y;
+            const steps = Math.max(1, Math.ceil(Math.max(Math.abs(dx), Math.abs(dy)) / (gridSize / 2)));
+            const indexedCells = new Set();
+            for (let step = 0; step <= steps; step++) {
+              const progress = step / steps;
+              const centerX = Math.floor((start.x + dx * progress) / gridSize);
+              const centerY = Math.floor((start.y + dy * progress) / gridSize);
+              for (let offsetX = -1; offsetX <= 1; offsetX++) {
+                for (let offsetY = -1; offsetY <= 1; offsetY++) {
+                  const key = `${centerX + offsetX},${centerY + offsetY}`;
+                  if (indexedCells.has(key)) continue;
+                  indexedCells.add(key);
+                  if (!segmentGrid.has(key)) segmentGrid.set(key, []);
+                  segmentGrid.get(key).push(segment);
+                }
+              }
+            }
+          }
+        }
+
+        function isEndpointConnected(point, wireId) {
+          if (terminals.some((terminal) => Math.hypot(point.x - terminal.x, point.y - terminal.y) <= 14)) return true;
+          const candidates = segmentGrid.get(`${Math.floor(point.x / gridSize)},${Math.floor(point.y / gridSize)}`) || [];
+          return candidates.some((segment) => segment.wireId !== wireId && distanceToSegment(point, segment.start, segment.end) <= 4);
+        }
+
+        for (const wire of state.wires) {
+          if (!wire.points || wire.points.length < 2) continue;
+          const looseEnds = [wire.points[0], wire.points[wire.points.length - 1]]
+            .filter((point) => !isEndpointConnected(point, wire.id)).length;
+          if (looseEnds > 0) {
+            issues.push({
+              level: "warn",
+              wireId: wire.id,
+              title: `${wire.code || "Jalur kabel"}: ${looseEnds} ujung perlu ditinjau`,
+              desc: "Ujung kabel tidak terdeteksi dekat terminal komponen atau jalur kabel lain. Periksa sambungan secara visual; hasil ini hanya indikasi."
+            });
+          }
+        }
+        return issues;
       }
 
       function updateAttachedWires(compId, oldTerminals) {
@@ -1614,6 +1890,7 @@
         }
 
         state.puilResult = { issues, byComp, phaseW, totalW, imbalance };
+        state.connectionIssues = analyzeWireConnections();
 
         // Update Top Checks Strip
         const nErr = issues.filter((i) => i.level === "err").length;
@@ -1624,6 +1901,7 @@
         const bWarn = document.getElementById("badgeWarn");
         const bInfo = document.getElementById("badgeInfo");
         const bOk = document.getElementById("badgeOk");
+        const bConnections = document.getElementById("badgeConnections");
 
         bErr.textContent = `⛔ ${nErr} Bahaya`;
         bWarn.textContent = `⚠️ ${nWarn} Peringatan`;
@@ -1632,6 +1910,14 @@
         bWarn.style.display = nWarn > 0 ? "inline-flex" : "none";
         bInfo.style.display = nInfo > 0 ? "inline-flex" : "none";
         bOk.style.display = issues.length === 0 ? "inline-flex" : "none";
+        const nConnectionIssues = state.connectionIssues.length;
+        bConnections.textContent = state.wires.length === 0
+          ? "🔌 Cek koneksi: belum ada kabel"
+          : nConnectionIssues > 0
+            ? `🔌 ${nConnectionIssues} jalur perlu ditinjau`
+            : "🔌 Tidak terdeteksi kabel lepas";
+        bConnections.classList.toggle("warn", nConnectionIssues > 0);
+        bConnections.classList.toggle("info", nConnectionIssues === 0);
 
         document.getElementById("topR").textContent = Math.round(phaseW.R) + "W";
         document.getElementById("topS").textContent = Math.round(phaseW.S) + "W";
@@ -1646,22 +1932,39 @@
 
       function renderIssuesDrawer() {
         const { issues } = state.puilResult;
-        if (issues.length === 0) {
-          issuesDrawer.innerHTML = `<div style="padding:10px;color:#86efac;font-weight:700;text-align:center;">✅ Tidak ditemukan pelanggaran PUIL.</div>`;
-          return;
-        }
-        issuesDrawer.innerHTML = issues.map((it) => `
-          <div class="issue-item ${it.level}" data-focus-comp="${it.compId || ""}">
-            <div class="issue-title">${it.level === "err" ? "⛔" : it.level === "warn" ? "⚠️" : "ℹ️"} ${escapeXml(it.title)}</div>
-            <div class="issue-desc">${escapeXml(it.desc)}</div>
-          </div>
-        `).join("");
+        const puilItems = issues.length
+          ? issues.map((it) => `
+            <div class="issue-item ${it.level}" data-focus-comp="${it.compId || ""}">
+              <div class="issue-title">${it.level === "err" ? "⛔" : it.level === "warn" ? "⚠️" : "ℹ️"} ${escapeXml(it.title)}</div>
+              <div class="issue-desc">${escapeXml(it.desc)}</div>
+            </div>
+          `).join("")
+          : `<div class="issue-item info"><div class="issue-title">✅ Tidak ditemukan pelanggaran PUIL pada pemeriksaan ini.</div></div>`;
+        const connectionItems = state.connectionIssues.length
+          ? state.connectionIssues.map((it) => `
+            <div class="issue-item ${it.level}" data-focus-wire="${escapeXml(it.wireId)}">
+              <div class="issue-title">⚠️ ${escapeXml(it.title)}</div>
+              <div class="issue-desc">${escapeXml(it.desc)}</div>
+            </div>
+          `).join("")
+          : `<div class="issue-item info"><div class="issue-title">${state.wires.length ? "Tidak terdeteksi ujung kabel yang lepas." : "Belum ada kabel untuk diperiksa."}</div></div>`;
+        issuesDrawer.innerHTML = `
+          <div class="issue-section-heading">Pemeriksaan PUIL</div>
+          ${puilItems}
+          <div class="issue-section-heading">Pemeriksaan Koneksi Gambar (indikasi)</div>
+          ${connectionItems}
+        `;
 
         issuesDrawer.querySelectorAll(".issue-item").forEach((card) => {
           card.addEventListener("click", () => {
             const cid = card.getAttribute("data-focus-comp");
+            const wid = card.getAttribute("data-focus-wire");
             if (cid) {
               state.selected = { kind: "comp", id: cid };
+              issuesDrawer.classList.remove("open");
+              renderAll();
+            } else if (wid) {
+              state.selected = { kind: "wire", id: wid };
               issuesDrawer.classList.remove("open");
               renderAll();
             }
@@ -2792,6 +3095,7 @@
         renderComponents();
         renderWirePreview();
         renderPropertiesPanel();
+        scheduleAutosave();
       }
 
       /* =========================================================
@@ -2919,6 +3223,63 @@
         state.selected = null;
         renderAll();
         showToast("Item dihapus");
+      }
+
+      function getSelectedItem() {
+        if (!state.selected) return null;
+        const collection = state.selected.kind === "comp" ? state.components
+          : state.selected.kind === "wire" ? state.wires
+            : state.selected.kind === "din" ? state.dinRails
+              : state.selected.kind === "panel" ? state.panelBoxes
+                : null;
+        return collection ? collection.find((item) => item.id === state.selected.id) || null : null;
+      }
+
+      function copySelected() {
+        const item = getSelectedItem();
+        if (!item) {
+          showToast("Pilih objek yang akan disalin");
+          return;
+        }
+        state.clipboard = {
+          kind: state.selected.kind,
+          item: JSON.parse(JSON.stringify(item))
+        };
+        state.pasteCount = 0;
+        showToast("Objek disalin; gunakan Ctrl+V untuk menempel");
+      }
+
+      function pasteCopied() {
+        if (!state.clipboard) {
+          showToast("Belum ada objek yang disalin");
+          return;
+        }
+        pushHistory();
+        const { kind } = state.clipboard;
+        const item = JSON.parse(JSON.stringify(state.clipboard.item));
+        const offset = 20 * (++state.pasteCount);
+        const idPrefix = kind === "comp" ? "c_" : kind === "wire" ? "w_" : kind === "din" ? "din_" : "box_";
+        item.id = idPrefix + state.nextId++;
+        if (kind === "wire") {
+          item.points = item.points.map((point) => ({ x: point.x + offset, y: point.y + offset }));
+          if (item.code) item.code += "-S" + state.wireSeq++;
+          state.wires.push(item);
+        } else {
+          item.x += offset;
+          item.y += offset;
+          if (item.label) item.label += " (salinan)";
+          if (kind === "comp") state.components.push(item);
+          else if (kind === "din") state.dinRails.push(item);
+          else state.panelBoxes.push(item);
+        }
+        state.selected = { kind, id: item.id };
+        renderAll();
+        showToast("Salinan objek ditambahkan");
+      }
+
+      function duplicateSelected() {
+        copySelected();
+        if (state.clipboard) pasteCopied();
       }
 
       /* =========================================================
@@ -3327,9 +3688,9 @@
       window.addEventListener("pointerup", () => {
         if (state.dragAction) {
           svg.classList.remove("panning");
-          const wasPanelOrDin = state.dragAction.type === "resizePanel" || state.dragAction.type === "resizeDin";
+          const action = state.dragAction;
           state.dragAction = null;
-          if (wasPanelOrDin) renderPropertiesPanel();
+          if (action.type !== "pan") renderAll();
         }
       });
 
@@ -3490,6 +3851,12 @@
       document.getElementById("modeDelete").addEventListener("click", () => setMode("delete"));
       document.getElementById("btnRotate").addEventListener("click", rotateSelected);
       document.getElementById("btnUndo").addEventListener("click", undo);
+      document.getElementById("btnRedo").addEventListener("click", redo);
+      document.getElementById("btnDuplicate").addEventListener("click", duplicateSelected);
+      document.getElementById("sheetSelect").addEventListener("change", (e) => switchSheet(e.target.value));
+      document.getElementById("btnAddSheet").addEventListener("click", addSheet);
+      document.getElementById("btnRenameSheet").addEventListener("click", renameSheet);
+      document.getElementById("btnDeleteSheet").addEventListener("click", deleteSheet);
 
       document.getElementById("presetSelect").addEventListener("change", (e) => {
         pushHistory();
@@ -3549,7 +3916,17 @@
         const k = e.key.toLowerCase();
         if ((e.ctrlKey || e.metaKey) && k === "z") {
           e.preventDefault();
-          undo();
+          if (e.shiftKey) redo();
+          else undo();
+        } else if ((e.ctrlKey || e.metaKey) && k === "y") {
+          e.preventDefault();
+          redo();
+        } else if ((e.ctrlKey || e.metaKey) && k === "c") {
+          e.preventDefault();
+          copySelected();
+        } else if ((e.ctrlKey || e.metaKey) && k === "v") {
+          e.preventDefault();
+          pasteCopied();
         } else if (k === "v") {
           setMode("select");
         } else if (k === "w") {
@@ -3851,6 +4228,7 @@
         tb.status = document.getElementById("expStatus").value;
         tb.page = document.getElementById("expPage").value.trim() || "01 / 01";
         tb.rev = document.getElementById("expRev").value.trim() || "00";
+        scheduleAutosave();
       }
 
       function openExportModal() {
@@ -3928,17 +4306,65 @@
 
       function exportPdfPrint() {
         syncTitleBlockFromModal();
-        const svgStr = buildExportSvgString(state.titleBlock.useEtiket);
         const paper = state.titleBlock.paperSize || "A4";
+        const savedState = {
+          components: state.components,
+          wires: state.wires,
+          dinRails: state.dinRails,
+          panelBoxes: state.panelBoxes,
+          nextId: state.nextId,
+          wireSeq: state.wireSeq,
+          selected: state.selected,
+          titlePage: state.titleBlock.page,
+          titleSubtitle: state.titleBlock.subtitle
+        };
+        let pageSvgs = [];
+        state.isExporting = true;
+        try {
+          syncActiveSheetData();
+          pageSvgs = state.sheets.map((sheet, index) => {
+            state.components = sheet.components;
+            state.wires = sheet.wires;
+            state.dinRails = sheet.dinRails;
+            state.panelBoxes = sheet.panelBoxes;
+            state.nextId = sheet.nextId || 1;
+            state.wireSeq = sheet.wireSeq || 1;
+            state.selected = null;
+            state.titleBlock.subtitle = `${sheet.name} — ${savedState.titleSubtitle || ""}`;
+            state.titleBlock.page = `${String(index + 1).padStart(2, "0")} / ${String(state.sheets.length).padStart(2, "0")}`;
+            renderAll();
+            return buildExportSvgString(state.titleBlock.useEtiket);
+          });
+        } catch (error) {
+          const reason = error && error.message ? error.message : String(error);
+          showToast("Gagal menyiapkan PDF: " + reason);
+          return;
+        } finally {
+          state.components = savedState.components;
+          state.wires = savedState.wires;
+          state.dinRails = savedState.dinRails;
+          state.panelBoxes = savedState.panelBoxes;
+          state.nextId = savedState.nextId;
+          state.wireSeq = savedState.wireSeq;
+          state.selected = savedState.selected;
+          state.titleBlock.page = savedState.titlePage;
+          state.titleBlock.subtitle = savedState.titleSubtitle;
+          state.isExporting = false;
+          renderAll();
+        }
+
+        const pagesHtml = pageSvgs.map((svgStr) => `<section class="print-page">${svgStr}</section>`).join("");
         const printHtml = `<!DOCTYPE html>
           <html><head><meta charset="UTF-8"><title>${escapeXml(state.titleBlock.dwgNo)} - ${escapeXml(state.titleBlock.title)}</title>
           <style>
             @page { size: ${paper} landscape; margin: 0; }
             * { box-sizing: border-box; margin: 0; padding: 0; }
-            html, body { width: 100%; height: 100%; background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-            svg { width: 100vw; height: 100vh; max-width: 100%; max-height: 100%; display: block; }
+            html, body { width: 100%; background: #fff; }
+            .print-page { width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; break-after: page; page-break-after: always; }
+            .print-page:last-child { break-after: auto; page-break-after: auto; }
+            svg { width: 100%; height: 100%; max-width: 100%; max-height: 100%; display: block; }
           </style></head>
-          <body>${svgStr}</body></html>`;
+          <body>${pagesHtml}</body></html>`;
 
         const iframe = document.createElement("iframe");
         iframe.style.position = "fixed";
@@ -3960,26 +4386,154 @@
           iframe.contentWindow.print();
           setTimeout(() => iframe.remove(), 1500);
         }, 250);
-        showToast(`Dialog Cetak / Save as PDF (${paper} Landscape) dibuka`);
+        showToast(`Dialog Cetak / Save as PDF (${paper}, ${pageSvgs.length} lembar) dibuka`);
+      }
+
+      const AUTOSAVE_KEY = "electricalWiringStudio.autosave.v5";
+
+      function createProjectData() {
+        syncActiveSheetData();
+        return {
+          version: 5,
+          activeSheetId: state.activeSheetId,
+          nextSheetId: state.nextSheetId,
+          titleBlock: state.titleBlock,
+          sheets: state.sheets.map((sheet) => ({
+            id: sheet.id,
+            name: sheet.name,
+            components: sheet.components,
+            wires: sheet.wires,
+            dinRails: sheet.dinRails,
+            panelBoxes: sheet.panelBoxes,
+            nextId: sheet.nextId,
+            wireSeq: sheet.wireSeq
+          }))
+        };
+      }
+
+      function normalizeProjectData(project) {
+        if (!project || typeof project !== "object") throw new Error("Struktur proyek tidak valid.");
+        const usedIds = new Set();
+        const sourceSheets = Array.isArray(project.sheets) && project.sheets.length
+          ? project.sheets
+          : Array.isArray(project.components)
+            ? [{
+              id: "sheet_1",
+              name: "Lembar 1",
+              components: project.components,
+              wires: project.wires,
+              dinRails: project.dinRails,
+              panelBoxes: project.panelBoxes,
+              nextId: project.nextId,
+              wireSeq: project.wireSeq
+            }]
+            : null;
+        if (!sourceSheets) throw new Error("Proyek tidak memiliki data lembar gambar.");
+
+        const sheets = sourceSheets.map((source, index) => {
+          if (!source || typeof source !== "object") throw new Error(`Data lembar ${index + 1} tidak valid.`);
+          const id = typeof source.id === "string" && source.id && !usedIds.has(source.id)
+            ? source.id
+            : `sheet_${index + 1}`;
+          if (usedIds.has(id)) throw new Error("ID lembar proyek tidak unik.");
+          usedIds.add(id);
+          const readArray = (key) => {
+            if (source[key] === undefined) return [];
+            if (!Array.isArray(source[key])) throw new Error(`Data "${key}" pada lembar ${index + 1} tidak valid.`);
+            return source[key];
+          };
+          const components = readArray("components");
+          const wires = readArray("wires");
+          const dinRails = readArray("dinRails");
+          const panelBoxes = readArray("panelBoxes");
+          const inferredNextId = components.concat(wires, dinRails, panelBoxes).reduce((nextId, item) => {
+            const match = String(item && item.id || "").match(/_(\d+)$/);
+            return match ? Math.max(nextId, Number(match[1]) + 1) : nextId;
+          }, 1);
+          return {
+            id,
+            name: String(source.name || `Lembar ${index + 1}`),
+            components,
+            wires,
+            dinRails,
+            panelBoxes,
+            nextId: Math.max(Number(source.nextId) || 1, inferredNextId),
+            wireSeq: Number(source.wireSeq) > 0 ? Number(source.wireSeq) : 1,
+            history: [],
+            redoHistory: []
+          };
+        });
+        const inferredNextSheetId = sheets.reduce((nextId, sheet) => {
+          const match = sheet.id.match(/^sheet_(\d+)$/);
+          return match ? Math.max(nextId, Number(match[1]) + 1) : nextId;
+        }, 1);
+        const activeSheetId = sheets.some((sheet) => sheet.id === project.activeSheetId)
+          ? project.activeSheetId
+          : sheets[0].id;
+        return {
+          sheets,
+          activeSheetId,
+          nextSheetId: Math.max(Number(project.nextSheetId) || 1, inferredNextSheetId),
+          titleBlock: project.titleBlock && typeof project.titleBlock === "object" ? project.titleBlock : {}
+        };
+      }
+
+      function applyProjectData(project) {
+        const normalized = normalizeProjectData(project);
+        state.sheets = normalized.sheets;
+        state.activeSheetId = normalized.activeSheetId;
+        state.nextSheetId = normalized.nextSheetId;
+        state.titleBlock = { ...state.titleBlock, ...normalized.titleBlock };
+        state.clipboard = null;
+        state.pasteCount = 0;
+        activateSheetData(getActiveSheet());
+        updateSheetControls();
+        renderAll();
+      }
+
+      function scheduleAutosave() {
+        if (!state.activeSheetId || state.isExporting) return;
+        clearTimeout(state.autosaveTimer);
+        const status = document.getElementById("autosaveStatus");
+        status.textContent = "Menyimpan...";
+        state.autosaveTimer = setTimeout(() => {
+          try {
+            localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(createProjectData()));
+            status.textContent = "Tersimpan";
+            state.autosaveErrorShown = false;
+          } catch (error) {
+            status.textContent = "Gagal simpan";
+            if (!state.autosaveErrorShown) {
+              const reason = error && error.message ? error.message : String(error);
+              showToast("Autosave gagal: " + reason);
+              state.autosaveErrorShown = true;
+            }
+          }
+        }, 800);
+      }
+
+      function restoreAutosavedDraft() {
+        try {
+          const savedDraft = localStorage.getItem(AUTOSAVE_KEY);
+          if (!savedDraft) return;
+          applyProjectData(JSON.parse(savedDraft));
+          showToast("Draf otomatis terakhir berhasil dipulihkan");
+        } catch (error) {
+          const reason = error && error.message ? error.message : String(error);
+          showToast("Draf otomatis tidak dapat dipulihkan: " + reason);
+        }
       }
 
       function saveJson() {
-        const data = JSON.stringify({
-          version: 4,
-          titleBlock: state.titleBlock,
-          components: state.components,
-          wires: state.wires,
-          dinRails: state.dinRails,
-          panelBoxes: state.panelBoxes
-        }, null, 2);
+        const data = JSON.stringify(createProjectData(), null, 2);
         const blob = new Blob([data], { type: "application/json" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
-        a.download = "panel-wiring-v4.json";
+        a.download = "wiringstudio-project-v5.json";
         a.href = url;
         a.click();
         URL.revokeObjectURL(url);
-        showToast("Proyek JSON tersimpan");
+        showToast("Semua lembar proyek berhasil disimpan ke JSON");
       }
 
       document.getElementById("btnSaveJson").addEventListener("click", saveJson);
@@ -3990,20 +4544,14 @@
         const reader = new FileReader();
         reader.onload = () => {
           try {
-            const obj = JSON.parse(reader.result);
-            pushHistory();
-            state.components = obj.components || [];
-            state.wires = obj.wires || [];
-            state.dinRails = obj.dinRails || [];
-            state.panelBoxes = obj.panelBoxes || [];
-            if (obj.titleBlock) Object.assign(state.titleBlock, obj.titleBlock);
-            state.selected = null;
-            renderAll();
-            showToast("Proyek JSON berhasil dimuat");
-          } catch {
-            showToast("File JSON tidak valid");
+            applyProjectData(JSON.parse(reader.result));
+            showToast("Semua lembar proyek berhasil dimuat");
+          } catch (error) {
+            const reason = error && error.message ? error.message : String(error);
+            showToast("Proyek JSON tidak dapat dimuat: " + reason);
           }
         };
+        reader.onerror = () => showToast("File JSON gagal dibaca oleh browser.");
         reader.readAsText(file);
         e.target.value = "";
       });
@@ -4027,7 +4575,7 @@
       document.getElementById("btnDoExportPng").addEventListener("click", exportPngFile);
 
       // Checks Strip Drawer Toggle
-      ["badgeErr", "badgeWarn", "badgeInfo", "badgeOk"].forEach((id) => {
+      ["badgeErr", "badgeWarn", "badgeInfo", "badgeOk", "badgeConnections"].forEach((id) => {
         document.getElementById(id).addEventListener("click", (e) => {
           e.stopPropagation();
           issuesDrawer.classList.toggle("open");
@@ -4044,7 +4592,9 @@
          ========================================================= */
       initAuth();
       loadPreset("dist3p");
+      initializeSheets();
       applyViewTransform();
+      restoreAutosavedDraft();
     })();
   </script>
 </body>
