@@ -97,6 +97,7 @@
       width: 100%; height: 100%;
       display: flex; flex-direction: column; overflow: hidden;
     }
+    #appShell:fullscreen { width: 100vw; height: 100vh; background: var(--bg-app); }
 
     /* ================= TOP TOOLBAR ================= */
     .topbar {
@@ -198,6 +199,16 @@
       flex-wrap: wrap;
       gap: 6px;
     }
+    .checks-zoom {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 4px;
+      padding-left: 10px;
+      border-left: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+    .checks-zoom .btn { height: 24px; padding: 0 6px; }
     .check-pill {
       height: 22px; padding: 0 9px; border-radius: 999px; border: 1px solid transparent;
       font-size: 10.5px; font-weight: 700; cursor: pointer;
@@ -246,15 +257,46 @@
       text-transform: uppercase;
       letter-spacing: 0.4px;
     }
+    .issue-disclaimer {
+      padding: 7px 9px; border-radius: 7px;
+      background: rgba(245, 158, 11, 0.08); color: #fcd34d;
+      font-size: 10px; line-height: 1.4;
+    }
     .issue-title { font-size: 11.5px; font-weight: 700; color: #f8fafc; margin-bottom: 2px; }
     .issue-desc { font-size: 10.5px; color: var(--text-muted); line-height: 1.35; }
 
     /* ================= MAIN 3-COLUMN WORKSPACE ================= */
     .main-grid {
-      flex: 1; min-height: 0;
-      display: grid; grid-template-columns: 248px 1fr 274px;
+      --sidebar-left-width: 248px;
+      --sidebar-right-width: 274px;
+      position: relative; flex: 1; min-height: 0;
+      display: grid; grid-template-columns: var(--sidebar-left-width) minmax(0, 1fr) var(--sidebar-right-width);
       overflow: hidden;
     }
+    .main-grid.left-collapsed { grid-template-columns: 0 minmax(0, 1fr) var(--sidebar-right-width); }
+    .main-grid.right-collapsed { grid-template-columns: var(--sidebar-left-width) minmax(0, 1fr) 0; }
+    .main-grid.left-collapsed > .sidebar,
+    .main-grid.right-collapsed > .props-panel,
+    .main-grid.focus-canvas > .sidebar,
+    .main-grid.focus-canvas > .props-panel {
+      visibility: hidden; pointer-events: none; padding: 0; border: 0; overflow: hidden;
+    }
+    .main-grid.focus-canvas { grid-template-columns: 0 minmax(0, 1fr) 0; }
+    .workspace-splitter {
+      position: absolute; top: 0; bottom: 0; z-index: 40; width: 9px;
+      cursor: col-resize; touch-action: none; outline: none;
+    }
+    .workspace-splitter.left { left: var(--sidebar-left-width); transform: translateX(-50%); }
+    .workspace-splitter.right { right: var(--sidebar-right-width); transform: translateX(50%); }
+    .workspace-splitter::after {
+      content: ""; position: absolute; top: 0; bottom: 0; left: 3px; width: 3px;
+      background: transparent; transition: background .15s;
+    }
+    .workspace-splitter:hover::after, .workspace-splitter:focus-visible::after,
+    .workspace-splitter.dragging::after { background: #3b82f6; }
+    .main-grid.left-collapsed #resizeLeftSidebar,
+    .main-grid.right-collapsed #resizeRightSidebar,
+    .main-grid.focus-canvas .workspace-splitter { display: none; }
 
     /* ================= LEFT SIDEBAR ================= */
     .sidebar {
@@ -325,6 +367,42 @@
       position: relative; background: #f8fafc; overflow: hidden;
       display: flex; align-items: stretch; justify-content: stretch;
     }
+    .workspace-controls {
+      position: absolute; top: 10px; right: 10px; z-index: 20;
+      display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px;
+      max-width: calc(100% - 20px);
+    }
+    .canvas-tool {
+      min-height: 28px; padding: 0 8px; border-radius: 6px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: rgba(15, 23, 42, 0.9); color: #f8fafc;
+      font-size: 10px; font-weight: 700; white-space: nowrap;
+      cursor: pointer; backdrop-filter: blur(6px);
+    }
+    .canvas-tool:hover, .canvas-tool[aria-pressed="true"] {
+      background: #1d4ed8; border-color: #60a5fa;
+    }
+    .canvas-minimap {
+      position: absolute; right: 12px; bottom: 34px; z-index: 15;
+      width: 228px; padding: 8px; display: grid; gap: 5px;
+      background: rgba(15, 23, 42, 0.94); border: 1px solid #475569;
+      border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+    }
+    .canvas-minimap[hidden] { display: none; }
+    .minimap-heading {
+      display: flex; justify-content: space-between; align-items: center;
+      color: #cbd5e1; font-size: 10px; font-weight: 800;
+    }
+    .minimap-close {
+      padding: 0 5px; border: 0; background: transparent; color: #cbd5e1;
+      font: inherit; font-size: 15px; cursor: pointer;
+    }
+    #minimapSvg {
+      width: 100%; aspect-ratio: 220 / 140; display: block;
+      border-radius: 4px; background: #e2e8f0; cursor: crosshair;
+    }
+    #minimapViewport { fill: rgba(59, 130, 246, 0.18); stroke: #2563eb; stroke-width: 2; }
+    .workspace.dark-canvas #minimapSvg { background: #0f172a; }
     .workspace.dark-canvas { background: #0f172a; }
     #wiringSvg {
       width: 100%; height: 100%; display: block; touch-action: none;
@@ -340,6 +418,8 @@
     .terminal-hit { cursor: crosshair; }
     .terminal-hit:hover { fill: rgba(59, 130, 246, 0.25); }
     .wire-hit { cursor: pointer; }
+    .wire-vertex-handle { cursor: move; }
+    .wire-vertex-handle:hover { fill: #bfdbfe; stroke-width: 3; }
     .resize-handle { cursor: ew-resize; }
     .panel-handle[data-dir="n"], .panel-handle[data-dir="s"] { cursor: ns-resize; }
     .panel-handle[data-dir="e"], .panel-handle[data-dir="w"] { cursor: ew-resize; }
@@ -451,22 +531,40 @@
     ::-webkit-scrollbar-thumb:hover { background: #475569; }
 
     @media (max-width: 1180px) {
+      .topbar { padding-right: 8px; }
       .brand-sub { display: none; }
       .tb-spacer { display: none; }
       .tb-group { border-left: none; padding-left: 0; }
       .topbar > .tb-group:last-child { margin-left: auto; }
     }
 
+    @media (min-width: 1181px) and (max-width: 1450px) {
+      .topbar { gap: 4px; padding: 5px 8px; }
+      .tb-group { gap: 3px; padding-left: 4px; }
+      .btn { padding: 0 6px; font-size: 10px; }
+      .tb-select { max-width: 135px; font-size: 10px; }
+      .phase-chip { padding: 4px 6px; font-size: 9px; }
+      .tb-spacer { display: none; }
+      .topbar > .tb-group:last-child { margin-left: auto; }
+    }
+
     @media (max-width: 960px) {
-      .main-grid { grid-template-columns: 200px 1fr 220px; }
+      .main-grid { --sidebar-left-width: 200px; --sidebar-right-width: 220px; grid-template-columns: var(--sidebar-left-width) minmax(0, 1fr) var(--sidebar-right-width); }
+      .main-grid.left-collapsed { grid-template-columns: 0 minmax(0, 1fr) var(--sidebar-right-width); }
+      .main-grid.right-collapsed { grid-template-columns: var(--sidebar-left-width) minmax(0, 1fr) 0; }
       .modal-grid-3, .export-format-grid { grid-template-columns: 1fr; }
+      .workspace-splitter { display: none; }
     }
     @media (max-width: 720px) {
       .main-grid { grid-template-columns: 1fr; grid-template-rows: 170px 1fr 200px; }
+      .main-grid.left-collapsed { grid-template-columns: 1fr; grid-template-rows: 0 minmax(0, 1fr) 200px; }
+      .main-grid.right-collapsed { grid-template-columns: 1fr; grid-template-rows: 170px minmax(0, 1fr) 0; }
+      .main-grid.focus-canvas { grid-template-columns: 1fr; grid-template-rows: 0 minmax(0, 1fr) 0; }
       .sidebar { border-right: none; border-bottom: 1px solid var(--border-subtle); }
       .props-panel { border-left: none; border-top: 1px solid var(--border-subtle); }
       .modal-grid-2 { grid-template-columns: 1fr; }
       .canvas-hint { display: none; }
+      .canvas-minimap { display: none !important; }
     }
   </style>
 </head>
@@ -520,7 +618,7 @@
         </select>
         <button id="btnUndo" class="btn" title="Urungkan (Ctrl+Z)">↶ Undo</button>
         <button id="btnRedo" class="btn" title="Ulangi (Ctrl+Y)">↷ Redo</button>
-        <button id="btnDuplicate" class="btn" title="Duplikasi objek terpilih">⧉ Duplikat</button>
+        <button id="btnDuplicate" class="btn" title="Duplikasi objek terpilih (Ctrl+D)">⧉ Duplikat</button>
       </div>
 
       <div class="tb-group">
@@ -528,13 +626,6 @@
         <button id="btnAddSheet" class="btn" title="Tambah lembar" aria-label="Tambah lembar">＋</button>
         <button id="btnRenameSheet" class="btn" title="Ubah nama lembar" aria-label="Ubah nama lembar">✎</button>
         <button id="btnDeleteSheet" class="btn danger" title="Hapus lembar" aria-label="Hapus lembar">×</button>
-      </div>
-
-      <div class="tb-group">
-        <button id="btnZoomOut" class="btn" title="Perkecil">−</button>
-        <button id="btnZoomReset" class="btn" title="Reset Zoom ke 100%" style="min-width:42px;font-family:'JetBrains Mono',monospace;">100%</button>
-        <button id="btnZoomIn" class="btn" title="Perbesar">+</button>
-        <button id="btnTheme" class="btn" title="Ubah Tema Kanvas">☀️ Terang</button>
       </div>
 
       <div class="tb-spacer"></div>
@@ -556,7 +647,7 @@
         <button id="badgeErr" class="check-pill err">⛔ 0 Bahaya</button>
         <button id="badgeWarn" class="check-pill warn">⚠️ 0 Peringatan</button>
         <button id="badgeInfo" class="check-pill info">ℹ️ 0 Info</button>
-        <button id="badgeOk" class="check-pill ok" style="display:none;">✅ Aman Sesuai PUIL</button>
+        <button id="badgeOk" class="check-pill ok" title="Hasil pemeriksaan otomatis bersifat indikatif, bukan sertifikasi." style="display:none;">✅ Tidak ada isu terdeteksi</button>
         <button id="badgeConnections" class="check-pill info" title="Pemeriksaan visual ini hanya menunjukkan titik kabel yang perlu ditinjau.">🔌 Cek koneksi</button>
       </div>
       <div class="checks-right">
@@ -565,15 +656,21 @@
         <span class="phase-chip"><span class="dot-t"></span>T: <strong id="topT">0W</strong></span>
         <span class="phase-chip">Total: <strong id="topTotal">0.00 kW</strong></span>
         <span class="phase-chip">Imbalance: <strong id="topImb">0%</strong></span>
+        <div class="checks-zoom">
+          <button id="btnZoomOut" class="btn" title="Perkecil">−</button>
+          <button id="btnZoomReset" class="btn" title="Reset Zoom ke 100%" style="min-width:42px;font-family:'JetBrains Mono',monospace;">100%</button>
+          <button id="btnZoomIn" class="btn" title="Perbesar">+</button>
+          <button id="btnTheme" class="btn" title="Ubah Tema Kanvas">☀️ Terang</button>
+        </div>
       </div>
       <div id="issuesDrawer"></div>
     </div>
 
     <!-- MAIN 3-COLUMN GRID -->
-    <div class="main-grid">
+    <div class="main-grid" id="mainGrid">
 
       <!-- LEFT SIDEBAR -->
-      <aside class="sidebar">
+      <aside class="sidebar" id="componentsSidebar">
         <input id="compSearch" class="search-box" type="text" placeholder="🔍 Cari komponen (MCB, RCBO, Timer)..." />
 
         <!-- KATEGORI 1: PROTEKSI & PANEL -->
@@ -868,6 +965,14 @@
 
       <!-- CENTER CANVAS WORKSPACE -->
       <main class="workspace" id="workspace">
+        <div class="workspace-controls" aria-label="Kontrol ruang kerja">
+          <button id="btnToggleComponents" class="canvas-tool" type="button" aria-controls="componentsSidebar" aria-expanded="true" title="Sembunyikan daftar komponen">☷ Komponen</button>
+          <button id="btnToggleProperties" class="canvas-tool" type="button" aria-controls="propsPanel" aria-expanded="true" title="Sembunyikan panel properti">⚙ Properti</button>
+          <button id="btnCanvasFocus" class="canvas-tool" type="button" aria-pressed="false" title="Sembunyikan kedua panel samping">⛶ Fokus kanvas</button>
+          <button id="btnToggleFullscreen" class="canvas-tool" type="button" title="Aktifkan layar penuh browser">⛶ Layar penuh</button>
+          <button id="btnToggleMinimap" class="canvas-tool" type="button" aria-controls="canvasMinimap" aria-expanded="false" title="Tampilkan peta mini untuk navigasi">▣ Peta</button>
+          <button id="btnZoomFit" class="canvas-tool" type="button" title="Muat semua objek ke kanvas (Ctrl+0)">Fit</button>
+        </div>
         <svg id="wiringSvg" viewBox="0 0 1160 740" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <pattern id="gridLight" width="20" height="20" patternUnits="userSpaceOnUse">
@@ -927,13 +1032,29 @@
           </g>
         </svg>
 
+        <div id="canvasMinimap" class="canvas-minimap" hidden>
+          <div class="minimap-heading">
+            <span>Peta mini — klik untuk navigasi</span>
+            <button id="btnCloseMinimap" class="minimap-close" type="button" aria-label="Tutup peta mini">×</button>
+          </div>
+          <svg id="minimapSvg" viewBox="0 0 220 140" role="img" aria-label="Peta mini kanvas; klik atau seret untuk menggeser tampilan">
+            <defs>
+              <clipPath id="minimapClip"><rect x="7" y="7" width="206" height="126" rx="3"></rect></clipPath>
+            </defs>
+            <g id="minimapContent" clip-path="url(#minimapClip)"></g>
+            <rect id="minimapViewport" x="0" y="0" width="0" height="0" rx="2"></rect>
+          </svg>
+        </div>
+
         <div class="canvas-hint" id="canvasHint">
-          Scroll Mouse: Zoom • Shift+Seret / Klik Tengah: Geser Kanvas • R: Putar • Esc: Batal Kabel
+          Scroll: Zoom • Shift+Seret / Klik Tengah: Geser • V pilih / W kabel / X hapus • R putar • Ctrl+D duplikat • Ctrl+0 fit • Esc batal
         </div>
       </main>
 
       <!-- RIGHT PROPERTIES PANEL -->
-      <aside class="props-panel" id="propsPanel"></aside>
+      <aside class="props-panel" id="propsPanel" aria-label="Panel properti"></aside>
+      <div id="resizeLeftSidebar" class="workspace-splitter left" role="separator" aria-orientation="vertical" aria-label="Ubah lebar daftar komponen" tabindex="0"></div>
+      <div id="resizeRightSidebar" class="workspace-splitter right" role="separator" aria-orientation="vertical" aria-label="Ubah lebar panel properti" tabindex="0"></div>
 
     </div>
   </div>
@@ -944,7 +1065,7 @@
       <div class="modal-header">
         <div>
           <div class="modal-title">⬇️ Export Gambar Teknik</div>
-          <div style="font-size:10.5px;color:var(--text-muted);margin-top:2px;">Atur data Kepala Gambar (Etiket ISO/IEC) lalu pilih format file yang diinginkan.</div>
+          <div style="font-size:10.5px;color:var(--text-muted);margin-top:2px;">Isi etiket sesuai proyek sebelum ekspor. Hasil pemeriksaan PUIL bersifat indikatif, bukan sertifikasi.</div>
         </div>
         <button id="btnCloseExport" class="btn danger" style="height:28px;">✕ Tutup</button>
       </div>
@@ -970,51 +1091,51 @@
         <div class="modal-grid-2">
           <div class="prop-field">
             <label class="prop-label">Nama Perusahaan / Bengkel</label>
-            <input id="expCompany" class="prop-input" type="text" />
+            <input id="expCompany" class="prop-input" type="text" placeholder="Nama perusahaan (opsional)" />
           </div>
           <div class="prop-field">
             <label class="prop-label">Alamat / Kontak</label>
-            <input id="expAddress" class="prop-input" type="text" />
+            <input id="expAddress" class="prop-input" type="text" placeholder="Alamat atau kontak (opsional)" />
           </div>
         </div>
         <div class="modal-grid-2">
           <div class="prop-field">
             <label class="prop-label">Nama Proyek</label>
-            <input id="expProject" class="prop-input" type="text" />
+            <input id="expProject" class="prop-input" type="text" placeholder="Nama proyek" />
           </div>
           <div class="prop-field">
             <label class="prop-label">Klien / Lokasi</label>
-            <input id="expClient" class="prop-input" type="text" />
+            <input id="expClient" class="prop-input" type="text" placeholder="Klien atau lokasi" />
           </div>
         </div>
         <div class="modal-grid-2">
           <div class="prop-field">
             <label class="prop-label">Judul Gambar (Drawing Title)</label>
-            <input id="expTitle" class="prop-input" type="text" />
+            <input id="expTitle" class="prop-input" type="text" placeholder="Diagram Panel Listrik" />
           </div>
           <div class="prop-field">
             <label class="prop-label">Sub-Judul / Spesifikasi</label>
-            <input id="expSubtitle" class="prop-input" type="text" />
+            <input id="expSubtitle" class="prop-input" type="text" placeholder="Spesifikasi (opsional)" />
           </div>
         </div>
         <div class="modal-grid-3">
           <div class="prop-field">
             <label class="prop-label">Digambar Oleh</label>
-            <input id="expDrawnBy" class="prop-input" type="text" />
+            <input id="expDrawnBy" class="prop-input" type="text" placeholder="Nama penggambar" />
           </div>
           <div class="prop-field">
             <label class="prop-label">Diperiksa Oleh</label>
-            <input id="expCheckedBy" class="prop-input" type="text" />
+            <input id="expCheckedBy" class="prop-input" type="text" placeholder="Nama pemeriksa" />
           </div>
           <div class="prop-field">
             <label class="prop-label">Disetujui Oleh</label>
-            <input id="expApprovedBy" class="prop-input" type="text" />
+            <input id="expApprovedBy" class="prop-input" type="text" placeholder="Nama penyetuju" />
           </div>
         </div>
         <div class="modal-grid-3">
           <div class="prop-field">
             <label class="prop-label">No. Gambar (DWG No.)</label>
-            <input id="expDwgNo" class="prop-input" type="text" />
+            <input id="expDwgNo" class="prop-input" type="text" placeholder="Nomor gambar (opsional)" />
           </div>
           <div class="prop-field">
             <label class="prop-label">Status Dokumen</label>
@@ -1221,6 +1342,7 @@
         panX: 0,
         panY: 0,
         selected: null, // { kind: 'comp'|'wire'|'din'|'panel', id }
+        multiSelection: [],
         components: [],
         wires: [],
         dinRails: [],
@@ -1244,17 +1366,17 @@
         titleBlock: {
           useEtiket: true,
           paperSize: "A4",
-          company: "PT. TEKNIK LISTRIK NUSANTARA",
-          address: "Jl. Industri Raya No. 45, Jakarta • Telp: (021) 555-8899",
-          project: "INSTALASI PANEL DISTRIBUSI UTAMA",
-          client: "PT. KARYA MANDIRI SEJAHTERA",
-          title: "PANEL DISTRIBUSI UTAMA (SDP)",
-          subtitle: "3 FASA — 380/220V 50Hz • Tata Letak & Pengawatan",
-          drawnBy: "Admin Teknisi",
-          checkedBy: "Ir. Budi Santoso",
-          approvedBy: "Hendra Wijaya",
-          dwgNo: "DWG-EL-001",
-          status: "FOR CONSTRUCTION",
+          company: "",
+          address: "",
+          project: "",
+          client: "",
+          title: "Diagram Panel Listrik",
+          subtitle: "",
+          drawnBy: "",
+          checkedBy: "",
+          approvedBy: "",
+          dwgNo: "",
+          status: "PRELIMINARY",
           page: "01 / 01",
           rev: "00"
         }
@@ -1272,6 +1394,11 @@
       const previewLayer = document.getElementById("previewLayer");
       const propsPanel = document.getElementById("propsPanel");
       const issuesDrawer = document.getElementById("issuesDrawer");
+      const minimapSvg = document.getElementById("minimapSvg");
+      const minimapContent = document.getElementById("minimapContent");
+      const minimapViewport = document.getElementById("minimapViewport");
+      const minimapPanel = document.getElementById("canvasMinimap");
+      let minimapLayout = null;
       propsPanel.addEventListener("input", scheduleAutosave);
       propsPanel.addEventListener("change", scheduleAutosave);
 
@@ -1325,10 +1452,80 @@
       function applyViewTransform() {
         worldGroup.setAttribute("transform", `translate(${state.panX}, ${state.panY}) scale(${state.zoom})`);
         document.getElementById("btnZoomReset").textContent = Math.round(state.zoom * 100) + "%";
+        updateMinimapViewport();
       }
 
+      function renderMinimap() {
+        if (minimapPanel.hidden) return;
+        const bounds = worldGroup.getBBox();
+        const worldBounds = bounds.width > 0 && bounds.height > 0
+          ? bounds
+          : { x: 0, y: 0, width: 1160, height: 740 };
+        const width = 220;
+        const height = 140;
+        const padding = 12;
+        const scale = Math.min(
+          (width - padding * 2) / worldBounds.width,
+          (height - padding * 2) / worldBounds.height
+        );
+        const offsetX = (width - worldBounds.width * scale) / 2 - worldBounds.x * scale;
+        const offsetY = (height - worldBounds.height * scale) / 2 - worldBounds.y * scale;
+        minimapLayout = { bounds: worldBounds, scale, offsetX, offsetY };
+
+        const clone = worldGroup.cloneNode(true);
+        clone.removeAttribute("id");
+        clone.removeAttribute("transform");
+        clone.setAttribute("transform", `translate(${offsetX}, ${offsetY}) scale(${scale})`);
+        clone.setAttribute("pointer-events", "none");
+        clone.querySelectorAll("[id]").forEach((node) => node.removeAttribute("id"));
+        clone.querySelectorAll(".wire-hit, .terminal-hit, .resize-handle, .selection-box, .wire-vertex-handle, title")
+          .forEach((node) => node.remove());
+        minimapContent.innerHTML = "";
+        minimapContent.appendChild(clone);
+        updateMinimapViewport();
+      }
+
+      function updateMinimapViewport() {
+        if (minimapPanel.hidden || !minimapLayout) return;
+        const view = svg.viewBox.baseVal;
+        const { bounds, scale, offsetX, offsetY } = minimapLayout;
+        minimapViewport.setAttribute("x", String(offsetX + (-state.panX / state.zoom - bounds.x) * scale));
+        minimapViewport.setAttribute("y", String(offsetY + (-state.panY / state.zoom - bounds.y) * scale));
+        minimapViewport.setAttribute("width", String(view.width / state.zoom * scale));
+        minimapViewport.setAttribute("height", String(view.height / state.zoom * scale));
+      }
+
+      function panToMinimapPoint(event) {
+        if (!minimapLayout) return;
+        const ctm = minimapSvg.getScreenCTM();
+        if (!ctm) return;
+        const point = minimapSvg.createSVGPoint();
+        point.x = event.clientX;
+        point.y = event.clientY;
+        const local = point.matrixTransform(ctm.inverse());
+        const worldX = (local.x - minimapLayout.offsetX) / minimapLayout.scale;
+        const worldY = (local.y - minimapLayout.offsetY) / minimapLayout.scale;
+        const view = svg.viewBox.baseVal;
+        state.panX = view.width / 2 - worldX * state.zoom;
+        state.panY = view.height / 2 - worldY * state.zoom;
+        applyViewTransform();
+      }
+
+      let minimapDragging = false;
+      minimapSvg.addEventListener("pointerdown", (event) => {
+        minimapDragging = true;
+        minimapSvg.setPointerCapture(event.pointerId);
+        panToMinimapPoint(event);
+        event.preventDefault();
+      });
+      minimapSvg.addEventListener("pointermove", (event) => {
+        if (minimapDragging) panToMinimapPoint(event);
+      });
+      minimapSvg.addEventListener("pointerup", () => { minimapDragging = false; });
+      minimapSvg.addEventListener("pointercancel", () => { minimapDragging = false; });
+
       function zoomAtSvgPoint(factor, svgX, svgY) {
-        const newZoom = Math.min(3.0, Math.max(0.4, state.zoom * factor));
+        const newZoom = Math.min(3.0, Math.max(0.15, state.zoom * factor));
         const scaleRatio = newZoom / state.zoom;
         state.panX = svgX - (svgX - state.panX) * scaleRatio;
         state.panY = svgY - (svgY - state.panY) * scaleRatio;
@@ -1432,6 +1629,7 @@
         state.history = sheet.history || [];
         state.redoHistory = sheet.redoHistory || [];
         state.selected = null;
+        state.multiSelection = [];
         state.drawingWire = null;
       }
 
@@ -1553,6 +1751,7 @@
         state.nextId = restored.nextId;
         state.wireSeq = restored.wireSeq;
         state.selected = null;
+        state.multiSelection = [];
         syncActiveSheetData();
         renderAll();
       }
@@ -1613,6 +1812,20 @@
         return { width: def.width, height: def.height };
       }
 
+      function getComponentBounds(comp, padding = 0) {
+        const size = getCompSize(comp);
+        const rotation = ((comp.rotation || 0) % 360 + 360) % 360;
+        const sideways = rotation === 90 || rotation === 270;
+        const width = sideways ? size.height : size.width;
+        const height = sideways ? size.width : size.height;
+        return {
+          x: comp.x + (size.width - width) / 2 - padding,
+          y: comp.y + (size.height - height) / 2 - padding,
+          width: width + padding * 2,
+          height: height + padding * 2
+        };
+      }
+
       function getRotatedTerminalPos(comp, term) {
         const { width, height } = getCompSize(comp);
         const rot = ((comp.rotation || 0) % 360 + 360) % 360;
@@ -1659,6 +1872,216 @@
           }
         }
         return best;
+      }
+
+      function getOrthogonalRoute(anchor, target, targetCompId = null) {
+        const sourceTerminal = findNearestTerminal(anchor.x, anchor.y, 14);
+        const ignoredCompIds = new Set([sourceTerminal && sourceTerminal.compId, targetCompId].filter(Boolean));
+        const obstacles = state.components
+          .filter((comp) => !ignoredCompIds.has(comp.id))
+          .map((comp) => ({ id: comp.id, bounds: getComponentBounds(comp, 8) }));
+        const routeBounds = {
+          left: Math.min(anchor.x, target.x),
+          right: Math.max(anchor.x, target.x),
+          top: Math.min(anchor.y, target.y),
+          bottom: Math.max(anchor.y, target.y)
+        };
+        const relevantObstacles = obstacles.filter(({ bounds }) =>
+          bounds.x <= routeBounds.right && bounds.x + bounds.width >= routeBounds.left &&
+          bounds.y <= routeBounds.bottom && bounds.y + bounds.height >= routeBounds.top
+        );
+        const dx = Math.abs(target.x - anchor.x);
+        const dy = Math.abs(target.y - anchor.y);
+        const candidates = [];
+
+        if (anchor.x === target.x || anchor.y === target.y) {
+          candidates.push([{ x: target.x, y: target.y }]);
+        } else {
+          const horizontalFirst = [{ x: target.x, y: anchor.y }, { x: target.x, y: target.y }];
+          const verticalFirst = [{ x: anchor.x, y: target.y }, { x: target.x, y: target.y }];
+          if (dx >= dy) candidates.push(horizontalFirst, verticalFirst);
+          else candidates.push(verticalFirst, horizontalFirst);
+        }
+
+        for (const { bounds } of relevantObstacles) {
+          const left = Math.round(bounds.x - 4);
+          const right = Math.round(bounds.x + bounds.width + 4);
+          const top = Math.round(bounds.y - 4);
+          const bottom = Math.round(bounds.y + bounds.height + 4);
+          candidates.push(
+            [{ x: anchor.x, y: top }, { x: target.x, y: top }, { x: target.x, y: target.y }],
+            [{ x: anchor.x, y: bottom }, { x: target.x, y: bottom }, { x: target.x, y: target.y }],
+            [{ x: left, y: anchor.y }, { x: left, y: target.y }, { x: target.x, y: target.y }],
+            [{ x: right, y: anchor.y }, { x: right, y: target.y }, { x: target.x, y: target.y }]
+          );
+        }
+
+        function segmentIntersectsBounds(start, end, bounds) {
+          const right = bounds.x + bounds.width;
+          const bottom = bounds.y + bounds.height;
+          if (start.x === end.x) {
+            return start.x >= bounds.x && start.x <= right &&
+              Math.max(Math.min(start.y, end.y), bounds.y) < Math.min(Math.max(start.y, end.y), bottom);
+          }
+          if (start.y === end.y) {
+            return start.y >= bounds.y && start.y <= bottom &&
+              Math.max(Math.min(start.x, end.x), bounds.x) < Math.min(Math.max(start.x, end.x), right);
+          }
+          return false;
+        }
+
+        function scoreRoute(points) {
+          const blockedBy = new Set();
+          let length = 0;
+          let previous = anchor;
+          for (const point of points) {
+            length += Math.abs(point.x - previous.x) + Math.abs(point.y - previous.y);
+            for (const obstacle of obstacles) {
+              if (segmentIntersectsBounds(previous, point, obstacle.bounds)) {
+                blockedBy.add(obstacle.id);
+              }
+            }
+            previous = point;
+          }
+          return { points, blockedCount: blockedBy.size, length };
+        }
+
+        const best = candidates
+          .map(scoreRoute)
+          .sort((a, b) => a.blockedCount - b.blockedCount || a.length - b.length)[0];
+        return best ? best.points : [{ x: target.x, y: target.y }];
+      }
+
+      function simplifyOrthogonalPoints(points) {
+        const simplified = [];
+        for (const point of points) {
+          if (simplified.length) {
+            const last = simplified[simplified.length - 1];
+            if (last.x === point.x && last.y === point.y) continue;
+          }
+          while (simplified.length >= 2) {
+            const a = simplified[simplified.length - 2];
+            const b = simplified[simplified.length - 1];
+            if ((a.x === b.x && b.x === point.x) || (a.y === b.y && b.y === point.y)) {
+              simplified.pop();
+            } else break;
+          }
+          const last = simplified[simplified.length - 1];
+          if (!last || last.x !== point.x || last.y !== point.y) simplified.push({ x: point.x, y: point.y });
+        }
+        return simplified;
+      }
+
+      function createWireDetourPoints(wire, preferredPoint = null) {
+        let segmentIndex = -1;
+        let segmentScore = preferredPoint ? Infinity : 60;
+        let detourPoint = null;
+        for (let i = 0; i < wire.points.length - 1; i++) {
+          const start = wire.points[i];
+          const end = wire.points[i + 1];
+          const horizontal = start.y === end.y;
+          const vertical = start.x === end.x;
+          if (!horizontal && !vertical) continue;
+          const length = horizontal ? Math.abs(end.x - start.x) : Math.abs(end.y - start.y);
+          if (length < 60) continue;
+
+          let projection;
+          if (!preferredPoint) {
+            projection = horizontal
+              ? { x: (start.x + end.x) / 2, y: start.y }
+              : { x: start.x, y: (start.y + end.y) / 2 };
+          } else if (horizontal) {
+            projection = {
+              x: Math.max(Math.min(start.x, end.x), Math.min(Math.max(start.x, end.x), preferredPoint.x)),
+              y: start.y
+            };
+          } else {
+            projection = {
+              x: start.x,
+              y: Math.max(Math.min(start.y, end.y), Math.min(Math.max(start.y, end.y), preferredPoint.y))
+            };
+          }
+          const score = preferredPoint
+            ? Math.hypot(projection.x - preferredPoint.x, projection.y - preferredPoint.y)
+            : length;
+          if ((preferredPoint && score < segmentScore) || (!preferredPoint && score > segmentScore)) {
+            segmentScore = score;
+            segmentIndex = i;
+            detourPoint = projection;
+          }
+        }
+        if (segmentIndex < 0 || !detourPoint) return null;
+
+        const start = wire.points[segmentIndex];
+        const end = wire.points[segmentIndex + 1];
+        const horizontal = start.y === end.y;
+        const axisValue = horizontal ? detourPoint.x : detourPoint.y;
+        const low = horizontal ? Math.min(start.x, end.x) : Math.min(start.y, end.y);
+        const high = horizontal ? Math.max(start.x, end.x) : Math.max(start.y, end.y);
+        const center = Math.max(low + 20, Math.min(high - 20, snap(axisValue, 5)));
+        const first = center - 15;
+        const second = center + 15;
+        const side = horizontal
+          ? (!preferredPoint || Math.abs(preferredPoint.y - start.y) < 10 || preferredPoint.y >= start.y ? 1 : -1)
+          : (!preferredPoint || Math.abs(preferredPoint.x - start.x) < 10 || preferredPoint.x >= start.x ? 1 : -1);
+        const offset = side * 30;
+        let detour;
+        if (horizontal) {
+          const xs = end.x >= start.x ? [first, second] : [second, first];
+          detour = [
+            start,
+            { x: xs[0], y: start.y },
+            { x: xs[0], y: start.y + offset },
+            { x: xs[1], y: start.y + offset },
+            { x: xs[1], y: start.y },
+            end
+          ];
+        } else {
+          const ys = end.y >= start.y ? [first, second] : [second, first];
+          detour = [
+            start,
+            { x: start.x, y: ys[0] },
+            { x: start.x + offset, y: ys[0] },
+            { x: start.x + offset, y: ys[1] },
+            { x: start.x, y: ys[1] },
+            end
+          ];
+        }
+        return simplifyOrthogonalPoints([
+          ...wire.points.slice(0, segmentIndex),
+          ...detour,
+          ...wire.points.slice(segmentIndex + 2)
+        ]);
+      }
+
+      function createWireBendRemovalPoints(wire) {
+        const index = wire.points.length - 2;
+        if (index < 1) return null;
+        const start = wire.points[index - 1];
+        const end = wire.points[index + 1];
+        const targetTerminal = findNearestTerminal(end.x, end.y, 14);
+        const route = getOrthogonalRoute(start, end, targetTerminal && targetTerminal.compId);
+        return simplifyOrthogonalPoints([
+          ...wire.points.slice(0, index - 1),
+          start,
+          ...route,
+          ...wire.points.slice(index + 2)
+        ]);
+      }
+
+      function createMovedWireBendPoints(originalPoints, index, point) {
+        if (index < 1 || index >= originalPoints.length - 1) return null;
+        const start = originalPoints[index - 1];
+        const end = originalPoints[index + 1];
+        return simplifyOrthogonalPoints([
+          ...originalPoints.slice(0, index - 1),
+          start,
+          { x: point.x, y: start.y },
+          point,
+          { x: end.x, y: point.y },
+          end,
+          ...originalPoints.slice(index + 2)
+        ]);
       }
 
       function analyzeWireConnections() {
@@ -1759,6 +2182,57 @@
         }
       }
 
+      function getComponentTerminalPositions(comp) {
+        return getDef(comp.type).terminals.map((terminal) => ({
+          id: terminal.id,
+          ...getRotatedTerminalPos(comp, terminal)
+        }));
+      }
+
+      function getMultiSelectedComponents() {
+        return state.components.filter((comp) => state.multiSelection.includes(comp.id));
+      }
+
+      function alignMultiSelection(alignment) {
+        const components = getMultiSelectedComponents();
+        if (components.length < 2) {
+          showToast("Pilih minimal dua komponen dengan Ctrl+klik.");
+          return;
+        }
+        if (alignment === "distribute" && components.length < 3) {
+          showToast("Pilih minimal tiga komponen untuk meratakan jarak.");
+          return;
+        }
+
+        const terminalPositions = new Map(components.map((comp) => [comp.id, getComponentTerminalPositions(comp)]));
+        const bounds = components.map((comp) => ({ comp, ...getComponentBounds(comp) }));
+        pushHistory();
+
+        if (alignment === "left" || alignment === "top") {
+          const target = Math.min(...bounds.map((item) => item[alignment === "left" ? "x" : "y"]));
+          for (const item of bounds) {
+            const current = item[alignment === "left" ? "x" : "y"];
+            if (alignment === "left") item.comp.x += target - current;
+            else item.comp.y += target - current;
+          }
+        } else {
+          const ordered = [...bounds].sort((a, b) => a.x - b.x);
+          const totalWidth = ordered.reduce((sum, item) => sum + item.width, 0);
+          const firstX = ordered[0].x;
+          const lastRight = ordered[ordered.length - 1].x + ordered[ordered.length - 1].width;
+          const gap = Math.max(0, (lastRight - firstX - totalWidth) / (ordered.length - 1));
+          let cursor = firstX;
+          for (const item of ordered) {
+            item.comp.x += cursor - item.x;
+            cursor += item.width + gap;
+          }
+        }
+
+        for (const comp of components) updateAttachedWires(comp.id, terminalPositions.get(comp.id));
+        renderAll();
+        showToast(alignment === "distribute" ? "Jarak komponen diratakan." : "Komponen disejajarkan.");
+      }
+
       function snapToDinRail(comp) {
         const def = getDef(comp.type);
         if (!state.dinSnap || !def.dinMount) return;
@@ -1782,6 +2256,64 @@
             }
           }
         }
+      }
+
+      function placeComponentInFreeSpace(comp, preferredX, preferredY) {
+        const gap = 18;
+        const size = getCompSize(comp);
+        const stepX = snap(Math.max(size.width + gap, 80), 10);
+        const stepY = snap(Math.max(size.height + gap, 80), 10);
+        const viewBox = svg.viewBox.baseVal;
+        const minX = -state.panX / state.zoom + gap;
+        const minY = -state.panY / state.zoom + gap;
+        const maxX = (viewBox.width - state.panX) / state.zoom - gap;
+        const maxY = (viewBox.height - state.panY) / state.zoom - gap;
+
+        for (let ring = 0; ring <= 18; ring++) {
+          const offsets = ring === 0 ? [{ dx: 0, dy: 0 }] : [
+            { dx: ring, dy: 0 },
+            { dx: -ring, dy: 0 },
+            { dx: 0, dy: ring },
+            { dx: 0, dy: -ring }
+          ];
+          const seen = new Set(offsets.map(({ dx, dy }) => `${dx},${dy}`));
+          for (let dy = -ring; dy <= ring; dy++) {
+            for (let dx = -ring; dx <= ring; dx++) {
+              if (Math.max(Math.abs(dx), Math.abs(dy)) !== ring) continue;
+              const key = `${dx},${dy}`;
+              if (!seen.has(key)) {
+                offsets.push({ dx, dy });
+                seen.add(key);
+              }
+            }
+          }
+
+          for (const { dx, dy } of offsets) {
+            const candidate = {
+              ...comp,
+              x: snap(preferredX + dx * stepX, 10),
+              y: snap(preferredY + dy * stepY, 10)
+            };
+            snapToDinRail(candidate);
+            const bounds = getComponentBounds(candidate);
+            if (bounds.x < minX || bounds.y < minY ||
+              bounds.x + bounds.width > maxX || bounds.y + bounds.height > maxY) continue;
+
+            const overlaps = state.components.some((existing) => {
+              const other = getComponentBounds(existing);
+              return bounds.x < other.x + other.width + gap &&
+                bounds.x + bounds.width + gap > other.x &&
+                bounds.y < other.y + other.height + gap &&
+                bounds.y + bounds.height + gap > other.y;
+            });
+            if (!overlaps) {
+              comp.x = candidate.x;
+              comp.y = candidate.y;
+              return true;
+            }
+          }
+        }
+        return false;
       }
 
       /* =========================================================
@@ -1910,6 +2442,7 @@
         bWarn.style.display = nWarn > 0 ? "inline-flex" : "none";
         bInfo.style.display = nInfo > 0 ? "inline-flex" : "none";
         bOk.style.display = issues.length === 0 ? "inline-flex" : "none";
+        bOk.textContent = "✅ Tidak ada isu terdeteksi";
         const nConnectionIssues = state.connectionIssues.length;
         bConnections.textContent = state.wires.length === 0
           ? "🔌 Cek koneksi: belum ada kabel"
@@ -1939,7 +2472,7 @@
               <div class="issue-desc">${escapeXml(it.desc)}</div>
             </div>
           `).join("")
-          : `<div class="issue-item info"><div class="issue-title">✅ Tidak ditemukan pelanggaran PUIL pada pemeriksaan ini.</div></div>`;
+          : `<div class="issue-item info"><div class="issue-title">✅ Tidak ada isu terdeteksi pada pemeriksaan ini.</div></div>`;
         const connectionItems = state.connectionIssues.length
           ? state.connectionIssues.map((it) => `
             <div class="issue-item ${it.level}" data-focus-wire="${escapeXml(it.wireId)}">
@@ -1950,6 +2483,7 @@
           : `<div class="issue-item info"><div class="issue-title">${state.wires.length ? "Tidak terdeteksi ujung kabel yang lepas." : "Belum ada kabel untuk diperiksa."}</div></div>`;
         issuesDrawer.innerHTML = `
           <div class="issue-section-heading">Pemeriksaan PUIL</div>
+          <div class="issue-disclaimer">Pemeriksaan otomatis ini terbatas dan bersifat indikatif. Hasilnya bukan sertifikasi atau pengganti pemeriksaan tenaga kompeten dan ketentuan terbaru.</div>
           ${puilItems}
           <div class="issue-section-heading">Pemeriksaan Koneksi Gambar (indikasi)</div>
           ${connectionItems}
@@ -1960,10 +2494,12 @@
             const cid = card.getAttribute("data-focus-comp");
             const wid = card.getAttribute("data-focus-wire");
             if (cid) {
+              state.multiSelection = [cid];
               state.selected = { kind: "comp", id: cid };
               issuesDrawer.classList.remove("open");
               renderAll();
             } else if (wid) {
+              state.multiSelection = [];
               state.selected = { kind: "wire", id: wid };
               issuesDrawer.classList.remove("open");
               renderAll();
@@ -2151,6 +2687,128 @@
             t.textContent = w.code;
           }
         }
+        renderWireIntersectionMarkers();
+
+        const selectedWire = state.selected && state.selected.kind === "wire"
+          ? state.wires.find((wire) => wire.id === state.selected.id)
+          : null;
+        if (selectedWire && selectedWire.points.length > 2) {
+          const handleLayer = el("g", { class: "wire-edit-handles" }, wireLayer);
+          for (let i = 1; i < selectedWire.points.length - 1; i++) {
+            const point = selectedWire.points[i];
+            const handle = el("circle", {
+              class: "wire-vertex-handle",
+              "data-wire-vertex": selectedWire.id,
+              "data-wire-index": i,
+              cx: point.x,
+              cy: point.y,
+              r: 6.5,
+              fill: "#ffffff",
+              stroke: "#2563eb",
+              "stroke-width": 2,
+              "pointer-events": "all"
+            }, handleLayer);
+            const title = el("title", {}, handle);
+            title.textContent = "Seret untuk mengubah siku kabel";
+          }
+        }
+      }
+
+      function renderWireIntersectionMarkers() {
+        const markers = new Map();
+        const wires = state.wires.filter((wire) => wire.points && wire.points.length > 1);
+        const endpoints = (wire) => [wire.points[0], wire.points[wire.points.length - 1]];
+
+        function pointNearSegment(point, start, end) {
+          if (start.y === end.y) {
+            const x = Math.max(Math.min(start.x, end.x), Math.min(Math.max(start.x, end.x), point.x));
+            return Math.abs(point.y - start.y) <= 4 ? { x, y: start.y } : null;
+          }
+          if (start.x === end.x) {
+            const y = Math.max(Math.min(start.y, end.y), Math.min(Math.max(start.y, end.y), point.y));
+            return Math.abs(point.x - start.x) <= 4 ? { x: start.x, y } : null;
+          }
+          return null;
+        }
+
+        function addMarker(point, kind, color) {
+          const x = Math.round(point.x);
+          const y = Math.round(point.y);
+          const key = `${x},${y}`;
+          const current = markers.get(key);
+          if (!current || kind === "junction") markers.set(key, { x, y, kind, color });
+        }
+
+        for (let i = 0; i < wires.length; i++) {
+          for (let j = i + 1; j < wires.length; j++) {
+            const first = wires[i];
+            const second = wires[j];
+            for (const endpoint of endpoints(first)) {
+              for (let k = 0; k < second.points.length - 1; k++) {
+                const point = pointNearSegment(endpoint, second.points[k], second.points[k + 1]);
+                if (point) addMarker(point, "junction", first.color);
+              }
+            }
+            for (const endpoint of endpoints(second)) {
+              for (let k = 0; k < first.points.length - 1; k++) {
+                const point = pointNearSegment(endpoint, first.points[k], first.points[k + 1]);
+                if (point) addMarker(point, "junction", second.color);
+              }
+            }
+
+            for (let a = 0; a < first.points.length - 1; a++) {
+              const a1 = first.points[a], a2 = first.points[a + 1];
+              for (let b = 0; b < second.points.length - 1; b++) {
+                const b1 = second.points[b], b2 = second.points[b + 1];
+                const aHorizontal = a1.y === a2.y;
+                const bHorizontal = b1.y === b2.y;
+                if (aHorizontal === bHorizontal) continue;
+                const horizontalStart = aHorizontal ? a1 : b1;
+                const horizontalEnd = aHorizontal ? a2 : b2;
+                const verticalStart = aHorizontal ? b1 : a1;
+                const verticalEnd = aHorizontal ? b2 : a2;
+                const x = verticalStart.x;
+                const y = horizontalStart.y;
+                if (x < Math.min(horizontalStart.x, horizontalEnd.x) ||
+                  x > Math.max(horizontalStart.x, horizontalEnd.x) ||
+                  y < Math.min(verticalStart.y, verticalEnd.y) ||
+                  y > Math.max(verticalStart.y, verticalEnd.y)) continue;
+
+                const connected = endpoints(first).concat(endpoints(second))
+                  .some((point) => Math.hypot(point.x - x, point.y - y) <= 4);
+                const horizontalWire = aHorizontal ? first : second;
+                addMarker({ x, y }, connected ? "junction" : "crossing", horizontalWire.color);
+              }
+            }
+          }
+        }
+
+        const markerLayer = el("g", { class: "wire-intersection-markers", "pointer-events": "none" }, wireLayer);
+        const background = state.darkCanvas ? "#0f172a" : "#f8fafc";
+        for (const marker of markers.values()) {
+          if (marker.kind === "junction") {
+            const circle = el("circle", {
+              cx: marker.x, cy: marker.y, r: 4.5,
+              fill: marker.color === "PE" ? "#16a34a" : marker.color || "#111827",
+              stroke: background, "stroke-width": 2
+            }, markerLayer);
+            const title = el("title", {}, circle);
+            title.textContent = "Sambungan kabel";
+          } else {
+            const halo = el("circle", {
+              cx: marker.x, cy: marker.y, r: 7, fill: background
+            }, markerLayer);
+            const title = el("title", {}, halo);
+            title.textContent = "Persilangan tanpa sambungan";
+            el("path", {
+              d: `M ${marker.x - 7} ${marker.y} Q ${marker.x} ${marker.y - 8} ${marker.x + 7} ${marker.y}`,
+              fill: "none",
+              stroke: marker.color === "PE" ? "#16a34a" : marker.color || "#111827",
+              "stroke-width": 3,
+              "stroke-linecap": "round"
+            }, markerLayer);
+          }
+        }
       }
 
       function drawMetallicScrew(parent, cx, cy, r = 5.5) {
@@ -2167,7 +2825,8 @@
           const def = getDef(comp.type);
           const { width, height } = getCompSize(comp);
           const rot = ((comp.rotation || 0) % 360 + 360) % 360;
-          const isSel = state.selected && state.selected.kind === "comp" && state.selected.id === comp.id;
+          const isSel = (state.selected && state.selected.kind === "comp" && state.selected.id === comp.id)
+            || state.multiSelection.includes(comp.id);
           const issueLevel = state.puilResult.byComp[comp.id];
 
           const outerG = el("g", {
@@ -2818,6 +3477,7 @@
         if (state.selected.kind === "wire") {
           const w = state.wires.find((x) => x.id === state.selected.id);
           if (!w) { state.selected = null; renderPropertiesPanel(); return; }
+          const wireNeedsReview = state.connectionIssues.some((issue) => issue.wireId === w.id);
           propsPanel.innerHTML = `
             <div class="prop-header">
               <span class="prop-title">〰️ Properti Kabel</span>
@@ -2852,10 +3512,38 @@
                 </div>
               </div>
             </div>
+            <div class="prop-section">
+              <div class="prop-section-title">Routing &amp; Sambungan</div>
+              <div class="calc-row"><span>Status ujung kabel</span><strong style="color:${wireNeedsReview ? "#fbbf24" : "#86efac"};">${wireNeedsReview ? "Perlu ditinjau" : "Tidak ada ujung lepas"}</strong></div>
+              <div class="issue-desc">Seret titik siku biru pada jalur untuk mengubah bentuknya. Tambah detour untuk memberi ruang menghindari objek.</div>
+              <div class="prop-grid-2">
+                <button id="btnWireAddDetour" class="btn" type="button" title="Tambahkan detour siku pada segmen terpanjang">↪ Tambah detour</button>
+                <button id="btnWireRemoveBend" class="btn" type="button" title="Hapus siku terakhir dan sambungkan ulang segmen" ${w.points.length <= 2 ? "disabled" : ""}>− Hapus siku</button>
+              </div>
+            </div>
           `;
           document.getElementById("pWireCode").addEventListener("input", (e) => { w.code = e.target.value; renderWires(); });
           document.getElementById("pWireColor").addEventListener("change", (e) => { pushHistory(); w.color = e.target.value; renderWires(); });
           document.getElementById("pWireWidth").addEventListener("change", (e) => { pushHistory(); w.width = Number(e.target.value); renderWires(); });
+          document.getElementById("btnWireAddDetour").addEventListener("click", () => {
+            const points = createWireDetourPoints(w);
+            if (!points) {
+              showToast("Tidak ada segmen cukup panjang untuk menambahkan detour.");
+              return;
+            }
+            pushHistory();
+            w.points = points;
+            renderAll();
+            showToast("Detour ditambahkan; seret titik biru untuk menyesuaikan rute.");
+          });
+          document.getElementById("btnWireRemoveBend").addEventListener("click", () => {
+            const points = createWireBendRemovalPoints(w);
+            if (!points) return;
+            pushHistory();
+            w.points = points;
+            renderAll();
+            showToast("Siku terakhir dihapus dan jalur disambungkan ulang.");
+          });
           document.getElementById("propDelItem").addEventListener("click", deleteSelected);
           return;
         }
@@ -2864,6 +3552,19 @@
         const comp = state.components.find((c) => c.id === state.selected.id);
         if (!comp) { state.selected = null; renderPropertiesPanel(); return; }
         const def = getDef(comp.type);
+        const multiCount = getMultiSelectedComponents().length;
+        const multiActionsHtml = multiCount > 1 ? `
+          <div class="prop-section">
+            <div class="prop-section-title">Pilihan Grup (${multiCount} komponen)</div>
+            <div class="issue-desc">Ctrl+klik untuk tambah/hapus pilihan. Seret salah satu komponen terpilih untuk memindahkan grup.</div>
+            <div class="prop-grid-2">
+              <button id="btnAlignMultiLeft" class="btn" type="button" title="Sejajarkan tepi kiri komponen">Rata kiri</button>
+              <button id="btnAlignMultiTop" class="btn" type="button" title="Sejajarkan tepi atas komponen">Rata atas</button>
+              <button id="btnDistributeMulti" class="btn" type="button" title="Beri jarak horizontal yang sama">Ratakan jarak</button>
+              <button id="btnClearMulti" class="btn" type="button">Lepas grup</button>
+            </div>
+          </div>
+        ` : "";
 
         let extraHtml = "";
         if (def.isBreaker) {
@@ -3016,6 +3717,7 @@
             <span class="prop-title">${escapeXml(def.label)}</span>
             <button id="propDelItem" class="btn danger" style="height:24px;padding:0 7px;">Hapus</button>
           </div>
+          ${multiActionsHtml}
           <div class="prop-section">
             <div class="prop-section-title">Identitas &amp; Posisi</div>
             <div class="prop-field">
@@ -3040,6 +3742,15 @@
         });
         document.getElementById("pCompRot").addEventListener("click", rotateSelected);
         document.getElementById("propDelItem").addEventListener("click", deleteSelected);
+        if (multiCount > 1) {
+          document.getElementById("btnAlignMultiLeft").addEventListener("click", () => alignMultiSelection("left"));
+          document.getElementById("btnAlignMultiTop").addEventListener("click", () => alignMultiSelection("top"));
+          document.getElementById("btnDistributeMulti").addEventListener("click", () => alignMultiSelection("distribute"));
+          document.getElementById("btnClearMulti").addEventListener("click", () => {
+            state.multiSelection = [comp.id];
+            renderAll();
+          });
+        }
 
         const togBtn = document.getElementById("pCompToggle");
         if (togBtn) {
@@ -3095,6 +3806,7 @@
         renderComponents();
         renderWirePreview();
         renderPropertiesPanel();
+        renderMinimap();
         scheduleAutosave();
       }
 
@@ -3102,11 +3814,9 @@
          16. EXPORT MENU (PDF, SVG, PNG BER-ETIKET) & JSON
          ========================================================= */
       function addComponent(type) {
-        pushHistory();
-        const id = "c_" + state.nextId++;
-        const offset = ((state.nextId * 20) % 140);
-        const cx = snap((520 - state.panX) / state.zoom + offset, 10);
-        const cy = snap((240 - state.panY) / state.zoom + offset, 10);
+        const id = "c_" + state.nextId;
+        const cx = snap((520 - state.panX) / state.zoom, 10);
+        const cy = snap((240 - state.panY) / state.zoom, 10);
         const def = getDef(type);
 
         const item = {
@@ -3148,8 +3858,15 @@
           item.stripLabels = ["C1", "N1", "C2", "N2", "C3", "N3", "C4", "N4"];
         }
 
-        snapToDinRail(item);
+        if (!placeComponentInFreeSpace(item, cx, cy)) {
+          showToast("Tidak ada ruang kosong di kanvas. Zoom atau geser kanvas, lalu coba lagi.");
+          return;
+        }
+
+        pushHistory();
+        state.nextId++;
         state.components.push(item);
+        state.multiSelection = [];
         state.selected = { kind: "comp", id };
         setMode("select");
         renderAll();
@@ -3162,6 +3879,7 @@
         const x = snap((340 - state.panX) / state.zoom, 10);
         const y = snap((300 - state.panY) / state.zoom, 10);
         state.dinRails.push({ id, x, y, length: 360, orientation: "horizontal", label: "DIN RAIL" });
+        state.multiSelection = [];
         state.selected = { kind: "din", id };
         setMode("select");
         renderAll();
@@ -3174,6 +3892,7 @@
         const x = snap((260 - state.panX) / state.zoom, 10);
         const y = snap((120 - state.panY) / state.zoom, 10);
         state.panelBoxes.push({ id, x, y, w: 600, h: 500, label: "BOX PANEL" });
+        state.multiSelection = [];
         state.selected = { kind: "panel", id };
         setMode("select");
         renderAll();
@@ -3216,13 +3935,18 @@
         if (!state.selected) return;
         pushHistory();
         const { kind, id } = state.selected;
-        if (kind === "comp") state.components = state.components.filter((c) => c.id !== id);
+        const deletingGroup = kind === "comp" && state.multiSelection.length > 1;
+        if (deletingGroup) {
+          const selectedIds = new Set(state.multiSelection);
+          state.components = state.components.filter((comp) => !selectedIds.has(comp.id));
+        } else if (kind === "comp") state.components = state.components.filter((c) => c.id !== id);
         else if (kind === "wire") state.wires = state.wires.filter((w) => w.id !== id);
         else if (kind === "din") state.dinRails = state.dinRails.filter((r) => r.id !== id);
         else if (kind === "panel") state.panelBoxes = state.panelBoxes.filter((b) => b.id !== id);
         state.selected = null;
+        state.multiSelection = [];
         renderAll();
-        showToast("Item dihapus");
+        showToast(deletingGroup ? "Komponen terpilih dihapus" : "Item dihapus");
       }
 
       function getSelectedItem() {
@@ -3254,30 +3978,44 @@
           showToast("Belum ada objek yang disalin");
           return;
         }
-        pushHistory();
         const { kind } = state.clipboard;
         const item = JSON.parse(JSON.stringify(state.clipboard.item));
-        const offset = 20 * (++state.pasteCount);
+        const nextPasteCount = state.pasteCount + 1;
+        const offset = 20 * nextPasteCount;
         const idPrefix = kind === "comp" ? "c_" : kind === "wire" ? "w_" : kind === "din" ? "din_" : "box_";
-        item.id = idPrefix + state.nextId++;
+        item.id = idPrefix + state.nextId;
         if (kind === "wire") {
           item.points = item.points.map((point) => ({ x: point.x + offset, y: point.y + offset }));
-          if (item.code) item.code += "-S" + state.wireSeq++;
-          state.wires.push(item);
         } else {
           item.x += offset;
           item.y += offset;
           if (item.label) item.label += " (salinan)";
-          if (kind === "comp") state.components.push(item);
-          else if (kind === "din") state.dinRails.push(item);
-          else state.panelBoxes.push(item);
+          if (kind === "comp" && !placeComponentInFreeSpace(item, item.x, item.y)) {
+            showToast("Tidak ada ruang kosong untuk duplikat. Zoom atau geser kanvas, lalu coba lagi.");
+            return;
+          }
         }
+
+        pushHistory();
+        state.pasteCount = nextPasteCount;
+        state.nextId++;
+        if (kind === "wire") {
+          if (item.code) item.code += "-S" + state.wireSeq++;
+          state.wires.push(item);
+        } else if (kind === "comp") state.components.push(item);
+        else if (kind === "din") state.dinRails.push(item);
+        else state.panelBoxes.push(item);
+        state.multiSelection = [];
         state.selected = { kind, id: item.id };
         renderAll();
         showToast("Salinan objek ditambahkan");
       }
 
       function duplicateSelected() {
+        if (!state.selected || !getSelectedItem()) {
+          showToast("Pilih objek yang akan diduplikasi");
+          return;
+        }
         copySelected();
         if (state.clipboard) pasteCopied();
       }
@@ -3346,21 +4084,25 @@
           }
         }
 
-        // Helper internal: samakan jalur siku 90° antara preview dan klik
-        function computeOrthoSegment(anchor, tx, ty, isTerminalTarget) {
-          if (isTerminalTarget) {
-            if (tx === anchor.x || ty === anchor.y) {
-              return [{ x: tx, y: ty }];
-            }
-            if (Math.abs(tx - anchor.x) >= Math.abs(ty - anchor.y)) {
-              return [{ x: tx, y: anchor.y }, { x: tx, y: ty }];
-            }
-            return [{ x: anchor.x, y: ty }, { x: tx, y: ty }];
+        const wireVertexEl = e.target.closest("[data-wire-vertex]");
+        if (wireVertexEl) {
+          const wireId = wireVertexEl.getAttribute("data-wire-vertex");
+          const index = Number(wireVertexEl.getAttribute("data-wire-index"));
+          const wire = state.wires.find((item) => item.id === wireId);
+          if (wire && Number.isInteger(index) && index > 0 && index < wire.points.length - 1) {
+            state.multiSelection = [];
+            state.selected = { kind: "wire", id: wireId };
+            state.dragAction = {
+              type: "moveWireBend",
+              wire,
+              index,
+              originalPoints: wire.points.map((point) => ({ x: point.x, y: point.y })),
+              moved: false
+            };
+            svg.setPointerCapture(e.pointerId);
+            e.preventDefault();
           }
-          if (Math.abs(tx - anchor.x) >= Math.abs(ty - anchor.y)) {
-            return [{ x: tx, y: anchor.y }];
-          }
-          return [{ x: anchor.x, y: ty }];
+          return;
         }
 
         // 3. Cek Klik Terminal (otomatis tarik kabel!)
@@ -3374,6 +4116,7 @@
           const pt = getRotatedTerminalPos(comp, tObj);
 
           if (!state.drawingWire) {
+            state.multiSelection = [];
             setMode("wire");
             state.drawingWire = {
               committed: [{ x: pt.x, y: pt.y }],
@@ -3384,9 +4127,10 @@
             };
             renderWirePreview();
           } else {
+            state.multiSelection = [];
             const committed = state.drawingWire.committed;
             const anchor = committed[committed.length - 1];
-            const seg = computeOrthoSegment(anchor, pt.x, pt.y, true);
+            const seg = getOrthogonalRoute(anchor, pt, cid);
             committed.push(...seg);
             state.drawingWire.points = [...committed];
             finishWire();
@@ -3412,7 +4156,7 @@
           } else {
             const committed = state.drawingWire.committed;
             const anchor = committed[committed.length - 1];
-            const seg = computeOrthoSegment(anchor, tx, ty, Boolean(nearT));
+            const seg = getOrthogonalRoute(anchor, { x: tx, y: ty }, nearT && nearT.compId);
             committed.push(...seg);
             state.drawingWire.points = [...committed];
             if (nearT) {
@@ -3426,12 +4170,13 @@
 
         // 5. Interaksi Khusus pada Bagian Komponen (Tuas MCB, Tombol Test T, Timer, CLR Meter)
         const toggleEl = e.target.closest("[data-toggle-comp]");
-        if (toggleEl && state.mode === "select") {
+        if (toggleEl && state.mode === "select" && !(e.ctrlKey || e.metaKey)) {
           const cid = toggleEl.getAttribute("data-toggle-comp");
           const comp = state.components.find((c) => c.id === cid);
           if (comp) {
             pushHistory();
             comp.isOn = comp.isOn === false;
+            state.multiSelection = [cid];
             state.selected = { kind: "comp", id: cid };
             renderAll();
             showToast(`${comp.label || getDef(comp.type).label}: ${comp.isOn ? "ON" : "OFF"}`);
@@ -3439,12 +4184,13 @@
           }
         }
         const testRcdEl = e.target.closest("[data-test-rcd]");
-        if (testRcdEl && state.mode === "select") {
+        if (testRcdEl && state.mode === "select" && !(e.ctrlKey || e.metaKey)) {
           const cid = testRcdEl.getAttribute("data-test-rcd");
           const comp = state.components.find((c) => c.id === cid);
           if (comp) {
             pushHistory();
             comp.isOn = false;
+            state.multiSelection = [cid];
             state.selected = { kind: "comp", id: cid };
             renderAll();
             showToast("⚡ Simulasi Tombol TEST (T): Perangkat TRIP ke OFF!");
@@ -3452,7 +4198,7 @@
           }
         }
         const timerSwEl = e.target.closest("[data-cycle-timer]");
-        if (timerSwEl && state.mode === "select") {
+        if (timerSwEl && state.mode === "select" && !(e.ctrlKey || e.metaKey)) {
           const cid = timerSwEl.getAttribute("data-cycle-timer");
           const comp = state.components.find((c) => c.id === cid);
           if (comp) {
@@ -3460,6 +4206,7 @@
             const order = ["OFF", "AUTO", "ON"];
             const next = order[(order.indexOf(comp.timerMode || "AUTO") + 1) % 3];
             comp.timerMode = next;
+            state.multiSelection = [cid];
             state.selected = { kind: "comp", id: cid };
             renderAll();
             showToast(`Timer Panasonic: Mode ${next}`);
@@ -3467,12 +4214,13 @@
           }
         }
         const clrMeterEl = e.target.closest("[data-reset-meter]");
-        if (clrMeterEl && state.mode === "select") {
+        if (clrMeterEl && state.mode === "select" && !(e.ctrlKey || e.metaKey)) {
           const cid = clrMeterEl.getAttribute("data-reset-meter");
           const comp = state.components.find((c) => c.id === cid);
           if (comp) {
             pushHistory();
             comp.meterKwh = "00.00";
+            state.multiSelection = [cid];
             state.selected = { kind: "comp", id: cid };
             renderAll();
             showToast("Watt Meter TOMZN: Counter kWh di-reset ke 00.00");
@@ -3488,9 +4236,11 @@
             pushHistory();
             state.wires = state.wires.filter((w) => w.id !== wid);
             if (state.selected && state.selected.id === wid) state.selected = null;
+            state.multiSelection = [];
             renderAll();
             showToast("Kabel dihapus");
           } else {
+            state.multiSelection = [];
             state.selected = { kind: "wire", id: wid };
             renderAll();
           }
@@ -3505,25 +4255,55 @@
             pushHistory();
             state.components = state.components.filter((c) => c.id !== cid);
             if (state.selected && state.selected.id === cid) state.selected = null;
+            state.multiSelection = [];
             renderAll();
             showToast("Komponen dihapus");
             return;
           }
           const comp = state.components.find((c) => c.id === cid);
           if (comp) {
+            if (e.ctrlKey || e.metaKey) {
+              const selectedIds = new Set(state.multiSelection);
+              if (selectedIds.has(cid)) selectedIds.delete(cid);
+              else selectedIds.add(cid);
+              state.multiSelection = Array.from(selectedIds);
+              state.selected = state.multiSelection.length
+                ? { kind: "comp", id: selectedIds.has(cid) ? cid : state.multiSelection[state.multiSelection.length - 1] }
+                : null;
+              renderAll();
+              return;
+            }
+            if (!state.multiSelection.includes(cid) || state.multiSelection.length < 2) {
+              state.multiSelection = [cid];
+            }
             state.selected = { kind: "comp", id: cid };
-            const def = getDef(comp.type);
-            const oldTerms = def.terminals.map((t) => ({ id: t.id, ...getRotatedTerminalPos(comp, t) }));
-            state.dragAction = {
-              type: "moveComp",
-              comp,
-              offsetX: wPt.x - comp.x,
-              offsetY: wPt.y - comp.y,
-              origX: comp.x,
-              origY: comp.y,
-              oldTerms,
-              moved: false
-            };
+            const group = getMultiSelectedComponents();
+            if (group.length > 1) {
+              state.dragAction = {
+                type: "moveMultiComp",
+                startX: wPt.x,
+                startY: wPt.y,
+                comps: group.map((item) => ({
+                  comp: item,
+                  origX: item.x,
+                  origY: item.y,
+                  oldTerms: getComponentTerminalPositions(item)
+                })),
+                moved: false
+              };
+            } else {
+              const oldTerms = getComponentTerminalPositions(comp);
+              state.dragAction = {
+                type: "moveComp",
+                comp,
+                offsetX: wPt.x - comp.x,
+                offsetY: wPt.y - comp.y,
+                origX: comp.x,
+                origY: comp.y,
+                oldTerms,
+                moved: false
+              };
+            }
             renderAll();
           }
           return;
@@ -3537,12 +4317,14 @@
             pushHistory();
             state.dinRails = state.dinRails.filter((r) => r.id !== rid);
             if (state.selected && state.selected.id === rid) state.selected = null;
+            state.multiSelection = [];
             renderAll();
             showToast("DIN Rail dihapus");
             return;
           }
           const rail = state.dinRails.find((r) => r.id === rid);
           if (rail) {
+            state.multiSelection = [];
             state.selected = { kind: "din", id: rid };
             state.dragAction = {
               type: "moveDin",
@@ -3564,12 +4346,14 @@
             pushHistory();
             state.panelBoxes = state.panelBoxes.filter((b) => b.id !== bid);
             if (state.selected && state.selected.id === bid) state.selected = null;
+            state.multiSelection = [];
             renderAll();
             showToast("Batas panel dihapus");
             return;
           }
           const box = state.panelBoxes.find((b) => b.id === bid);
           if (box) {
+            state.multiSelection = [];
             state.selected = { kind: "panel", id: bid };
             state.dragAction = {
               type: "movePanel",
@@ -3585,6 +4369,7 @@
 
         // 10. Klik Area Kosong -> Kosongkan Pilihan
         state.selected = null;
+        state.multiSelection = [];
         renderAll();
       });
 
@@ -3600,22 +4385,7 @@
           const tx = nearT ? nearT.x : snap(wPt.x, 5);
           const ty = nearT ? nearT.y : snap(wPt.y, 5);
 
-          let previewSeg;
-          if (nearT) {
-            if (tx === anchor.x || ty === anchor.y) {
-              previewSeg = [{ x: tx, y: ty }];
-            } else if (Math.abs(tx - anchor.x) >= Math.abs(ty - anchor.y)) {
-              previewSeg = [{ x: tx, y: anchor.y }, { x: tx, y: ty }];
-            } else {
-              previewSeg = [{ x: anchor.x, y: ty }, { x: tx, y: ty }];
-            }
-          } else {
-            if (Math.abs(tx - anchor.x) >= Math.abs(ty - anchor.y)) {
-              previewSeg = [{ x: tx, y: anchor.y }];
-            } else {
-              previewSeg = [{ x: anchor.x, y: ty }];
-            }
-          }
+          const previewSeg = getOrthogonalRoute(anchor, { x: tx, y: ty }, nearT && nearT.compId);
           state.drawingWire.points = [...committed, ...previewSeg];
           renderWirePreview();
         }
@@ -3634,6 +4404,24 @@
           snapToDinRail(da.comp);
           updateAttachedWires(da.comp.id, da.oldTerms);
           renderComponents();
+          renderWires();
+        } else if (da.type === "moveMultiComp") {
+          if (!da.moved) { pushHistory(); da.moved = true; }
+          const dx = snap(wPt.x - da.startX, 10);
+          const dy = snap(wPt.y - da.startY, 10);
+          for (const item of da.comps) {
+            item.comp.x = snap(item.origX + dx, 10);
+            item.comp.y = snap(item.origY + dy, 10);
+            snapToDinRail(item.comp);
+          }
+          for (const item of da.comps) updateAttachedWires(item.comp.id, item.oldTerms);
+          renderComponents();
+          renderWires();
+        } else if (da.type === "moveWireBend") {
+          if (!da.moved) { pushHistory(); da.moved = true; }
+          const point = { x: snap(wPt.x, 5), y: snap(wPt.y, 5) };
+          const updatedPoints = createMovedWireBendPoints(da.originalPoints, da.index, point);
+          if (updatedPoints) da.wire.points = updatedPoints;
           renderWires();
         } else if (da.type === "moveDin") {
           if (!da.moved) { pushHistory(); da.moved = true; }
@@ -3700,12 +4488,29 @@
           finishWire();
           return;
         }
+        const wireHitEl = e.target.closest("[data-wire-hit]");
+        if (wireHitEl) {
+          const wire = state.wires.find((item) => item.id === wireHitEl.getAttribute("data-wire-hit"));
+          const points = wire && createWireDetourPoints(wire, clientToWorld(e.clientX, e.clientY));
+          if (!wire || !points) {
+            showToast("Pilih segmen kabel yang cukup panjang untuk menambahkan detour.");
+            return;
+          }
+          pushHistory();
+          wire.points = points;
+          state.multiSelection = [];
+          state.selected = { kind: "wire", id: wire.id };
+          renderAll();
+          showToast("Detour ditambahkan pada kabel.");
+          return;
+        }
         // Double click pada komponen Label -> langsung prompt edit cepat
         const compEl = e.target.closest("[data-comp-id]");
         if (compEl) {
           const cid = compEl.getAttribute("data-comp-id");
           const comp = state.components.find((c) => c.id === cid);
           if (comp) {
+            state.multiSelection = [cid];
             state.selected = { kind: "comp", id: cid };
             renderPropertiesPanel();
             const inp = document.getElementById("pCompLabel");
@@ -3752,6 +4557,7 @@
             width: state.drawingWire.width,
             code: ""
           });
+          state.multiSelection = [];
           state.selected = { kind: "wire", id: wid };
         }
         state.drawingWire = null;
@@ -3782,12 +4588,14 @@
         state.panY = 0;
         applyViewTransform();
       });
+      document.getElementById("btnZoomFit").addEventListener("click", fitContentToCanvas);
 
       /* =========================================================
          14. PRESET RANGKAIAN BAWAAN
          ========================================================= */
       function loadPreset(name) {
         state.selected = null;
+        state.multiSelection = [];
         state.drawingWire = null;
         if (name === "empty") {
           state.components = [];
@@ -3858,6 +4666,125 @@
       document.getElementById("btnRenameSheet").addEventListener("click", renameSheet);
       document.getElementById("btnDeleteSheet").addEventListener("click", deleteSheet);
 
+      const mainGrid = document.getElementById("mainGrid");
+      const componentsToggle = document.getElementById("btnToggleComponents");
+      const propertiesToggle = document.getElementById("btnToggleProperties");
+      const canvasFocusToggle = document.getElementById("btnCanvasFocus");
+      const fullscreenToggle = document.getElementById("btnToggleFullscreen");
+      const minimapToggle = document.getElementById("btnToggleMinimap");
+      const appShell = document.getElementById("appShell");
+      function syncWorkspaceControls() {
+        const focused = mainGrid.classList.contains("focus-canvas");
+        const componentsVisible = !focused && !mainGrid.classList.contains("left-collapsed");
+        const propertiesVisible = !focused && !mainGrid.classList.contains("right-collapsed");
+        componentsToggle.setAttribute("aria-expanded", String(componentsVisible));
+        componentsToggle.title = componentsVisible ? "Sembunyikan daftar komponen" : "Tampilkan daftar komponen";
+        componentsToggle.textContent = componentsVisible ? "☷ Komponen" : "☷ Tampilkan komponen";
+        propertiesToggle.setAttribute("aria-expanded", String(propertiesVisible));
+        propertiesToggle.title = propertiesVisible ? "Sembunyikan panel properti" : "Tampilkan panel properti";
+        propertiesToggle.textContent = propertiesVisible ? "⚙ Properti" : "⚙ Tampilkan properti";
+        canvasFocusToggle.setAttribute("aria-pressed", String(focused));
+        canvasFocusToggle.title = focused ? "Kembalikan panel samping" : "Sembunyikan kedua panel samping";
+        canvasFocusToggle.textContent = focused ? "⛶ Keluar fokus" : "⛶ Fokus kanvas";
+      }
+
+      function toggleWorkspacePanel(side) {
+        const collapsedClass = side === "left" ? "left-collapsed" : "right-collapsed";
+        if (mainGrid.classList.contains("focus-canvas")) {
+          mainGrid.classList.remove("focus-canvas");
+          mainGrid.classList.toggle("left-collapsed", side !== "left");
+          mainGrid.classList.toggle("right-collapsed", side !== "right");
+        } else {
+          mainGrid.classList.toggle(collapsedClass);
+        }
+        syncWorkspaceControls();
+      }
+
+      componentsToggle.addEventListener("click", () => toggleWorkspacePanel("left"));
+      propertiesToggle.addEventListener("click", () => toggleWorkspacePanel("right"));
+      canvasFocusToggle.addEventListener("click", () => {
+        mainGrid.classList.toggle("focus-canvas");
+        syncWorkspaceControls();
+      });
+      fullscreenToggle.addEventListener("click", async () => {
+        try {
+          if (document.fullscreenElement === appShell) await document.exitFullscreen();
+          else if (appShell.requestFullscreen) await appShell.requestFullscreen();
+          else throw new Error("Fullscreen API tidak didukung browser ini.");
+        } catch (error) {
+          console.error("Gagal mengubah mode layar penuh:", error);
+          showToast("Mode layar penuh tidak dapat diaktifkan oleh browser.");
+        }
+      });
+      document.addEventListener("fullscreenchange", () => {
+        const isFullscreen = document.fullscreenElement === appShell;
+        fullscreenToggle.textContent = isFullscreen ? "⛶ Keluar layar penuh" : "⛶ Layar penuh";
+        fullscreenToggle.title = isFullscreen ? "Keluar dari layar penuh" : "Aktifkan layar penuh browser";
+        fullscreenToggle.setAttribute("aria-pressed", String(isFullscreen));
+      });
+      function setMinimapVisible(visible) {
+        minimapPanel.hidden = !visible;
+        minimapToggle.setAttribute("aria-expanded", String(visible));
+        minimapToggle.setAttribute("aria-pressed", String(visible));
+        minimapToggle.title = visible ? "Sembunyikan peta mini" : "Tampilkan peta mini untuk navigasi";
+        if (visible) renderMinimap();
+      }
+      minimapToggle.addEventListener("click", () => setMinimapVisible(minimapPanel.hidden));
+      document.getElementById("btnCloseMinimap").addEventListener("click", () => setMinimapVisible(false));
+
+      function setSidebarWidth(side, value) {
+        const gridWidth = mainGrid.getBoundingClientRect().width;
+        const leftWidth = parseFloat(getComputedStyle(mainGrid).getPropertyValue("--sidebar-left-width")) || 248;
+        const rightWidth = parseFloat(getComputedStyle(mainGrid).getPropertyValue("--sidebar-right-width")) || 274;
+        const minWidth = side === "left" ? 180 : 210;
+        const otherWidth = side === "left" ? rightWidth : leftWidth;
+        const maxWidth = Math.max(minWidth, Math.min(side === "left" ? 380 : 420, gridWidth - 440 - otherWidth));
+        const width = Math.round(Math.max(minWidth, Math.min(maxWidth, value)));
+        mainGrid.style.setProperty(side === "left" ? "--sidebar-left-width" : "--sidebar-right-width", width + "px");
+        return width;
+      }
+
+      function configureSidebarSplitter(splitterId, side) {
+        const splitter = document.getElementById(splitterId);
+        let dragStart = null;
+        const isCollapsed = () => mainGrid.classList.contains("focus-canvas")
+          || mainGrid.classList.contains(side === "left" ? "left-collapsed" : "right-collapsed");
+        const initialWidth = () => parseFloat(getComputedStyle(mainGrid).getPropertyValue(
+          side === "left" ? "--sidebar-left-width" : "--sidebar-right-width"
+        )) || (side === "left" ? 248 : 274);
+
+        splitter.addEventListener("pointerdown", (event) => {
+          if (event.button !== 0 || isCollapsed()) return;
+          dragStart = { x: event.clientX, width: initialWidth() };
+          splitter.classList.add("dragging");
+          splitter.setPointerCapture(event.pointerId);
+          event.preventDefault();
+        });
+        splitter.addEventListener("pointermove", (event) => {
+          if (!dragStart) return;
+          const delta = event.clientX - dragStart.x;
+          const width = setSidebarWidth(side, dragStart.width + (side === "left" ? delta : -delta));
+          splitter.setAttribute("aria-valuenow", String(width));
+        });
+        const endResize = () => {
+          dragStart = null;
+          splitter.classList.remove("dragging");
+        };
+        splitter.addEventListener("pointerup", endResize);
+        splitter.addEventListener("pointercancel", endResize);
+        splitter.addEventListener("keydown", (event) => {
+          if (isCollapsed() || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
+          const direction = event.key === "ArrowRight" ? 1 : -1;
+          const delta = side === "left" ? direction : -direction;
+          const width = setSidebarWidth(side, initialWidth() + delta * 10);
+          splitter.setAttribute("aria-valuenow", String(width));
+          event.preventDefault();
+        });
+      }
+      configureSidebarSplitter("resizeLeftSidebar", "left");
+      configureSidebarSplitter("resizeRightSidebar", "right");
+      syncWorkspaceControls();
+
       document.getElementById("presetSelect").addEventListener("change", (e) => {
         pushHistory();
         loadPreset(e.target.value);
@@ -3927,6 +4854,12 @@
         } else if ((e.ctrlKey || e.metaKey) && k === "v") {
           e.preventDefault();
           pasteCopied();
+        } else if ((e.ctrlKey || e.metaKey) && k === "d") {
+          e.preventDefault();
+          duplicateSelected();
+        } else if ((e.ctrlKey || e.metaKey) && k === "0") {
+          e.preventDefault();
+          fitContentToCanvas();
         } else if (k === "v") {
           setMode("select");
         } else if (k === "w") {
@@ -3980,8 +4913,9 @@
           expand(r.x, r.y - 16); expand(r.x + rw, r.y + rh);
         });
         state.components.forEach((c) => {
-          const { width, height } = getCompSize(c);
-          expand(c.x - 10, c.y - 10); expand(c.x + width + 10, c.y + height + 26);
+          const bounds = getComponentBounds(c);
+          expand(bounds.x - 10, bounds.y - 10);
+          expand(bounds.x + bounds.width + 10, bounds.y + bounds.height + 26);
         });
         state.wires.forEach((w) => w.points.forEach((p) => expand(p.x, p.y)));
 
@@ -3993,6 +4927,22 @@
           w: Math.max(200, (maxX - minX) + pad * 2),
           h: Math.max(150, (maxY - minY) + pad * 2)
         };
+      }
+
+      function fitContentToCanvas() {
+        const bounds = getWorldContentBounds();
+        const viewBox = svg.viewBox.baseVal;
+        const margin = 40;
+        const fitScale = Math.min(
+          (viewBox.width - margin * 2) / bounds.w,
+          (viewBox.height - margin * 2) / bounds.h,
+          3
+        );
+        state.zoom = Math.max(0.15, fitScale);
+        state.panX = (viewBox.width - bounds.w * state.zoom) / 2 - bounds.x * state.zoom;
+        state.panY = (viewBox.height - bounds.h * state.zoom) / 2 - bounds.y * state.zoom;
+        applyViewTransform();
+        if (fitScale < 0.15) showToast("Kanvas terlalu luas untuk muat seluruhnya pada zoom minimum.");
       }
 
       function buildExportSvgString(includeEtiket) {
@@ -4025,7 +4975,7 @@
         const puilBg = nErr > 0 ? "#fee2e2" : nWarn > 0 ? "#fef3c7" : "#dcfce7";
         const puilStroke = nErr > 0 ? "#dc2626" : nWarn > 0 ? "#d97706" : "#16a34a";
         const puilTextCol = nErr > 0 ? "#b91c1c" : nWarn > 0 ? "#b45309" : "#15803d";
-        const puilText = nErr > 0 ? `⛔ ${nErr} BAHAYA PUIL` : nWarn > 0 ? `⚠ ${nWarn} PERINGATAN` : "✓ PUIL TERVERIFIKASI";
+        const puilText = nErr > 0 ? `⛔ ${nErr} BAHAYA PUIL` : nWarn > 0 ? `⚠ ${nWarn} PERINGATAN` : "✓ TANPA TEMUAN — INDIKATIF";
 
         const areaX = 78, areaY = 42, areaW = 999, areaH = 584;
         const b = getWorldContentBounds();
@@ -4194,11 +5144,11 @@
             <!-- Zona 5: Status, No. Gambar, Halaman & Ukuran Kertas -->
             <rect x="882" y="0" width="125" height="102" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
             <rect x="882" y="0" width="125" height="24" fill="#eff6ff" stroke="#0f172a" stroke-width="0.9"/>
-            <text x="944.5" y="15" text-anchor="middle" font-size="7.8" font-weight="800" fill="#1d4ed8">${escapeXml(tb.status || "FOR CONSTRUCTION")}</text>
+            <text x="944.5" y="15" text-anchor="middle" font-size="7.8" font-weight="800" fill="#1d4ed8">${escapeXml(tb.status || "PRELIMINARY")}</text>
 
             <rect x="882" y="24" width="125" height="36" fill="#ffffff" stroke="#0f172a" stroke-width="0.9"/>
             <text x="944.5" y="35.5" text-anchor="middle" font-size="6.8" font-weight="800" fill="#64748b">NO. GAMBAR (DWG NO.)</text>
-            <text x="944.5" y="51.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a" font-family="'JetBrains Mono', monospace">${escapeXml(tb.dwgNo || "DWG-EL-001")}</text>
+            <text x="944.5" y="51.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a" font-family="'JetBrains Mono', monospace">${escapeXml(tb.dwgNo || "—")}</text>
 
             <rect x="882" y="60" width="75" height="42" fill="#f8fafc" stroke="#0f172a" stroke-width="0.9"/>
             <text x="919.5" y="74" text-anchor="middle" font-size="6.8" font-weight="800" fill="#64748b">HALAMAN</text>
@@ -4215,16 +5165,16 @@
         const tb = state.titleBlock;
         tb.useEtiket = document.getElementById("expUseEtiket").checked;
         tb.paperSize = document.getElementById("expPaperSize").value;
-        tb.company = document.getElementById("expCompany").value.trim() || "ELECTRICAL WIRING STUDIO";
+        tb.company = document.getElementById("expCompany").value.trim();
         tb.address = document.getElementById("expAddress").value.trim();
         tb.project = document.getElementById("expProject").value.trim();
         tb.client = document.getElementById("expClient").value.trim();
-        tb.title = document.getElementById("expTitle").value.trim() || "PANEL DISTRIBUSI";
+        tb.title = document.getElementById("expTitle").value.trim() || "Diagram Panel Listrik";
         tb.subtitle = document.getElementById("expSubtitle").value.trim();
         tb.drawnBy = document.getElementById("expDrawnBy").value.trim();
         tb.checkedBy = document.getElementById("expCheckedBy").value.trim();
         tb.approvedBy = document.getElementById("expApprovedBy").value.trim();
-        tb.dwgNo = document.getElementById("expDwgNo").value.trim() || "DWG-EL-001";
+        tb.dwgNo = document.getElementById("expDwgNo").value.trim();
         tb.status = document.getElementById("expStatus").value;
         tb.page = document.getElementById("expPage").value.trim() || "01 / 01";
         tb.rev = document.getElementById("expRev").value.trim() || "00";
@@ -4244,8 +5194,8 @@
         document.getElementById("expDrawnBy").value = tb.drawnBy || "";
         document.getElementById("expCheckedBy").value = tb.checkedBy || "";
         document.getElementById("expApprovedBy").value = tb.approvedBy || "";
-        document.getElementById("expDwgNo").value = tb.dwgNo || "DWG-EL-001";
-        document.getElementById("expStatus").value = tb.status || "FOR CONSTRUCTION";
+        document.getElementById("expDwgNo").value = tb.dwgNo || "";
+        document.getElementById("expStatus").value = tb.status || "PRELIMINARY";
         document.getElementById("expPage").value = tb.page || "01 / 01";
         document.getElementById("expRev").value = tb.rev || "00";
         document.getElementById("etiketFieldsBox").style.opacity = tb.useEtiket !== false ? "1" : "0.45";
@@ -4330,6 +5280,7 @@
             state.nextId = sheet.nextId || 1;
             state.wireSeq = sheet.wireSeq || 1;
             state.selected = null;
+            state.multiSelection = [];
             state.titleBlock.subtitle = `${sheet.name} — ${savedState.titleSubtitle || ""}`;
             state.titleBlock.page = `${String(index + 1).padStart(2, "0")} / ${String(state.sheets.length).padStart(2, "0")}`;
             renderAll();
@@ -4411,6 +5362,31 @@
         };
       }
 
+      function normalizeTitleBlockData(titleBlock) {
+        if (!titleBlock || typeof titleBlock !== "object") return {};
+        const normalized = { ...titleBlock };
+        const sampleValues = {
+          company: "PT. TEKNIK LISTRIK NUSANTARA",
+          address: "Jl. Industri Raya No. 45, Jakarta • Telp: (021) 555-8899",
+          project: "INSTALASI PANEL DISTRIBUSI UTAMA",
+          client: "PT. KARYA MANDIRI SEJAHTERA",
+          title: "PANEL DISTRIBUSI UTAMA (SDP)",
+          subtitle: "3 FASA — 380/220V 50Hz • Tata Letak & Pengawatan",
+          drawnBy: "Admin Teknisi",
+          checkedBy: "Ir. Budi Santoso",
+          approvedBy: "Hendra Wijaya",
+          dwgNo: "DWG-EL-001"
+        };
+        const isUntouchedSample = Object.keys(sampleValues).every((key) => titleBlock[key] === sampleValues[key]);
+        for (const [key, value] of Object.entries(sampleValues)) {
+          if (normalized[key] === value) normalized[key] = key === "title" ? "Diagram Panel Listrik" : "";
+        }
+        if (isUntouchedSample && normalized.status === "FOR CONSTRUCTION") {
+          normalized.status = "PRELIMINARY";
+        }
+        return normalized;
+      }
+
       function normalizeProjectData(project) {
         if (!project || typeof project !== "object") throw new Error("Struktur proyek tidak valid.");
         const usedIds = new Set();
@@ -4474,7 +5450,7 @@
           sheets,
           activeSheetId,
           nextSheetId: Math.max(Number(project.nextSheetId) || 1, inferredNextSheetId),
-          titleBlock: project.titleBlock && typeof project.titleBlock === "object" ? project.titleBlock : {}
+          titleBlock: normalizeTitleBlockData(project.titleBlock)
         };
       }
 
