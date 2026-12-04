@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Panduan pengguna Electrical Wiring Studio untuk menggambar dan mendokumentasikan diagram panel listrik.">
+  <title>Panduan Pengguna — Electrical Wiring Studio</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #64748b;
+      --blue: #2563eb;
+      --cyan: #38bdf8;
+      --line: #dbe3ef;
+      --paper: #fff;
+      --soft: #f3f7fc;
+      --navy: #091426;
+      --gold: #f5bb45;
+    }
+    * { box-sizing: border-box; }
+    html { background: #e8edf5; }
+    body {
+      max-width: 210mm;
+      margin: 24px auto;
+      color: var(--ink);
+      background: var(--paper);
+      font: 10.2pt/1.58 "Segoe UI", Arial, sans-serif;
+      box-shadow: 0 16px 55px #13213a22;
+    }
+    a { color: #1555bf; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { line-height: 1.18; }
+    h1 { font-size: 30pt; letter-spacing: -.035em; }
+    h2 { margin: 0 0 14px; font-size: 21pt; letter-spacing: -.025em; }
+    h3 { margin: 20px 0 7px; font-size: 12.5pt; }
+    p { margin-bottom: 10px; }
+    ul, ol { padding-left: 21px; }
+    li { margin: 4px 0; }
+    .page {
+      position: relative;
+      min-height: 297mm;
+      padding: 18mm 19mm 20mm;
+      page-break-after: always;
+      overflow: hidden;
+    }
+    .page:last-child { page-break-after: auto; }
+    .kicker {
+      margin-bottom: 9px;
+      color: var(--blue);
+      font-size: 8pt;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .lead { max-width: 680px; color: #475569; font-size: 12pt; }
+    .small { color: var(--muted); font-size: 8.5pt; }
+    .rule { height: 1px; margin: 15px 0; background: var(--line); }
+    .pill {
+      display: inline-block;
+      padding: 4px 9px;
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      color: #1d4ed8;
+      background: #eff6ff;
+      font-size: 8pt;
+      font-weight: 700;
+    }
+    .callout {
+      margin: 15px 0;
+      padding: 12px 14px;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--blue);
+      border-radius: 7px;
+      background: #eff6ff;
+    }
+    .callout.warning {
+      border-color: #f4d18c;
+      border-left-color: #e59b16;
+      background: #fff8e8;
+    }
+    .callout strong { display: block; margin-bottom: 3px; }
+    figure { margin: 14px 0 20px; }
+    figure svg { display: block; width: 100%; height: auto; border-radius: 11px; }
+    figcaption { margin-top: 6px; color: var(--muted); font-size: 8pt; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .card {
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fff;
+    }
+    .card h3 { margin-top: 0; }
+    .numbered { counter-reset: step; list-style: none; padding: 0; }
+    .numbered li {
+      position: relative;
+      min-height: 32px;
+      margin: 8px 0;
+      padding: 4px 0 4px 40px;
+    }
+    .numbered li::before {
+      position: absolute;
+      left: 0; top: 0;
+      width: 28px; height: 28px;
+      display: grid; place-items: center;
+      border-radius: 50%;
+      color: white; background: var(--blue);
+      font-weight: 800;
+      counter-increment: step;
+      content: counter(step);
+    }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0 15px; }
+    th, td { padding: 8px 9px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: #24334d; background: #f1f5f9; font-size: 8.5pt; }
+    td { font-size: 9pt; }
+    code, pre { font-family: Consolas, "Courier New", monospace; }
+    pre {
+      white-space: pre-wrap;
+      padding: 14px;
+      border: 1px solid #273851;
+      border-radius: 9px;
+      color: #e2e8f0;
+      background: #101b2d;
+      font-size: 8pt;
+      line-height: 1.52;
+    }
+    .footer {
+      position: absolute;
+      right: 19mm; bottom: 9mm; left: 19mm;
+      display: flex; justify-content: space-between;
+      padding-top: 6px;
+      border-top: 1px solid var(--line);
+      color: #8290a5;
+      font-size: 7.5pt;
+    }
+    .cover {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #f8fafc;
+      background:
+        radial-gradient(ellipse at 82% 25%, #1d4ed84f, transparent 39%),
+        linear-gradient(145deg, #07111f 0%, #0c1a31 55%, #102b4b 100%);
+    }
+    .cover .kicker { color: #7dd3fc; }
+    .cover h1 { max-width: 650px; margin: 12px 0 14px; font-size: 38pt; }
+    .cover .lead { max-width: 540px; color: #cbd5e1; }
+    .cover-top { display: flex; align-items: center; gap: 10px; color: #dbeafe; font-size: 9pt; font-weight: 800; letter-spacing: .08em; }
+    .logo {
+      display: grid; place-items: center; width: 39px; height: 39px;
+      border: 1px solid #60a5fa77; border-radius: 12px;
+      color: #07111f; background: linear-gradient(135deg, #fde68a, #f59e0b);
+      font-size: 22px;
+    }
+    .cover-copy { position: absolute; top: 59mm; left: 19mm; z-index: 1; }
+    .cover-art { position: absolute; right: 5mm; bottom: 28mm; left: 5mm; opacity: .92; }
+    .cover-bottom { position: relative; z-index: 1; display: flex; justify-content: space-between; color: #a9bad0; font-size: 8.5pt; }
+    .cover .pill { border-color: #68b7ff55; color: #bfdbfe; background: #11315a88; }
+    .toc { list-style: none; padding: 0; }
+    .toc li { display: flex; gap: 10px; align-items: baseline; padding: 8px 0; border-bottom: 1px dotted #b8c5d5; }
+    .toc b { min-width: 28px; color: var(--blue); }
+    .toc span { flex: 1; }
+    .muted-box { padding: 10px 12px; border-radius: 8px; background: var(--soft); }
+    .key {
+      display: inline-block;
+      min-width: 24px;
+      margin: 2px 3px 2px 0;
+      padding: 2px 6px;
+      border: 1px solid #cbd5e1;
+      border-bottom-width: 2px;
+      border-radius: 5px;
+      background: #fff;
+      font: 8.5pt Consolas, monospace;
+      text-align: center;
+    }
+    @media print {
+      html { background: #fff; }
+      body { max-width: none; margin: 0; box-shadow: none; }
+      .page { width: 210mm; height: 297mm; min-height: 0; }
+      a { color: inherit; text-decoration: none; }
+      @page { size: A4; margin: 0; }
+    }
+    @media screen and (max-width: 720px) {
+      body { margin: 0; }
+      .page { min-height: 0; padding: 28px 22px 52px; }
+      .footer { right: 22px; bottom: 18px; left: 22px; }
+      .two-col, .three-col { grid-template-columns: 1fr; }
+      .cover-art { bottom: 90px; }
+    }
+  </style>
+</head>
+<body>
+  <section class="page cover">
+    <div class="cover-top">
+      <span class="logo">⚡</span>
+      <span>ELECTRICAL WIRING STUDIO<br><small style="font-weight:500;letter-spacing:.03em;color:#9fb5d0">PANEL LISTRIK &amp; VALIDASI PUIL</small></span>
+    </div>
+    <div class="cover-copy">
+      <div class="kicker">Panduan pengguna · Edisi 1.0</div>
+      <h1>Rancang.<br>Periksa.<br>Dokumentasikan.</h1>
+      <p class="lead">Panduan praktis untuk mengenal ruang kerja, menyusun diagram panel, mengelola proyek, dan menyiapkan hasil gambar dari Electrical Wiring Studio.</p>
+      <span class="pill">PEMULA · OPERATOR · DRAFTER</span>
+    </div>
+    <svg class="cover-art" viewBox="0 0 900 390" role="img" aria-label="Ilustrasi panel listrik, jalur kabel, dan komponen diagram">
+      <defs>
+        <linearGradient id="frame" x2="1" y2="1"><stop stop-color="#18385c"/><stop offset="1" stop-color="#0b172a"/></linearGradient>
+        <linearGradient id="breaker" x2="1"><stop stop-color="#dce8f4"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#a8bacd"/></linearGradient>
+        <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#6ba6da" opacity=".22"/></pattern>
+        <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <rect x="92" y="26" width="710" height="315" rx="18" fill="url(#frame)" stroke="#4b7097" stroke-width="2"/>
+      <rect x="108" y="42" width="678" height="283" rx="10" fill="url(#dots)" stroke="#35587d"/>
+      <rect x="150" y="95" width="575" height="202" rx="8" fill="none" stroke="#7ea2c8" stroke-dasharray="7 7" opacity=".75"/>
+      <text x="169" y="87" fill="#b9d1ea" font-size="12" font-family="Arial" letter-spacing="2">PANEL DISTRIBUSI · VISUALISASI</text>
+      <path d="M170 134H695V194H560V260M170 218H410V167H495V260M170 278H320V247H640" fill="none" stroke="#e8a34b" stroke-width="5" stroke-linejoin="round" filter="url(#glow)"/>
+      <path d="M170 152H250V237H385M170 293H690V215" fill="none" stroke="#50b9eb" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M170 170H365V190H520V260" fill="none" stroke="#d7e5f4" stroke-width="4" stroke-linejoin="round"/>
+      <g transform="translate(260 124)">
+        <rect width="56" height="93" rx="7" fill="url(#breaker)" stroke="#7c93aa"/>
+        <circle cx="14" cy="12" r="4" fill="#9aaec3"/><circle cx="42" cy="12" r="4" fill="#9aaec3"/>
+        <rect x="10" y="28" width="36" height="9" rx="3" fill="#d9e8f6"/><rect x="13" y="48" width="30" height="18" rx="4" fill="#17283c"/>
+        <text x="28" y="82" text-anchor="middle" fill="#294462" font-size="9" font-family="Arial" font-weight="700">MCB</text>
+      </g>
+      <g transform="translate(370 124)">
+        <rect width="56" height="93" rx="7" fill="url(#breaker)" stroke="#7c93aa"/>
+        <circle cx="14" cy="12" r="4" fill="#9aaec3"/><circle cx="42" cy="12" r="4" fill="#9aaec3"/>
+        <rect x="10" y="28" width="36" height="9" rx="3" fill="#d9e8f6"/><rect x="13" y="48" width="30" height="18" rx="4" fill="#17283c"/>
+        <text x="28" y="82" text-anchor="middle" fill="#294462" font-size="9" font-family="Arial" font-weight="700">RCBO</text>
+      </g>
+      <g transform="translate(530 224)">
+        <rect width="76" height="60" rx="9" fill="#263951" stroke="#7c93aa" stroke-width="2"/>
+        <rect x="25" y="12" width="26" height="29" rx="6" fill="#111c2c" stroke="#f87171"/>
+        <circle cx="38" cy="27" r="6" fill="#ef4444"/>
+        <text x="38" y="53" text-anchor="middle" fill="#d8e6f4" font-size="8" font-family="Arial">MCCB</text>
+      </g>
+      <g fill="#eaf4ff" stroke="#4199d2" stroke-width="2">
+        <circle cx="170" cy="134" r="6"/><circle cx="170" cy="152" r="6"/><circle cx="170" cy="170" r="6"/>
+        <circle cx="695" cy="194" r="6"/><circle cx="560" cy="260" r="6"/>
+      </g>
+      <g transform="translate(685 80)">
+        <rect width="27" height="66" rx="6" fill="#133b64" stroke="#58b8ed"/>
+        <path d="M8 13h11M8 26h11M8 39h11M8 52h11" stroke="#a9d8f5" stroke-width="2"/>
+      </g>
+      <text x="450" y="370" text-anchor="middle" fill="#9fb8d5" font-size="11" font-family="Arial" letter-spacing="2">KOMPONEN · KABEL · DATA PROYEK · EXPORT</text>
+    </svg>
+    <div class="cover-bottom"><span>Electrical Wiring Studio</span><span>Panduan ringkas penggunaan aplikasi</span></div>
+  </section>
+
+  <section class="page">
+    <div class="kicker">Mulai dari sini</div>
+    <h2>Isi buku panduan</h2>
+    <p class="lead">Buku ini membantu pengguna memahami fitur aplikasi dan alur kerja dasar. Mulailah dari pengenalan antarmuka, lalu ikuti latihan singkat sebelum menyiapkan gambar.</p>
+    <ol class="toc">
+      <li><b>01</b><span>Kenali Electrical Wiring Studio</span><small>Tujuan, pengguna, dan batasan</small></li>
+      <li><b>02</b><span>Mengenal ruang kerja</span><small>Toolbar, kanvas, panel komponen, panel properti</small></li>
+      <li><b>03</b><span>Memulai lembar gambar</span><small>Preset, navigasi, zoom, dan lembar</small></li>
+      <li><b>04</b><span>Menyusun diagram</span><small>Tambah, pilih, pindah, putar, dan hapus objek</small></li>
+      <li><b>05</b><span>Menggambar jalur kabel</span><small>Mode kabel, warna, ketebalan, dan sambungan</small></li>
+      <li><b>06</b><span>Mengisi properti dan membaca pemeriksaan</span><small>Data komponen, ringkasan beban, indikasi PUIL</small></li>
+      <li><b>07</b><span>Menyimpan dan mengekspor proyek</span><small>Autosave, JSON, PDF, SVG, PNG</small></li>
+      <li><b>08</b><span>Latihan pertama</span><small>Urutan kerja untuk satu diagram sederhana</small></li>
+      <li><b>09</b><span>Tips, pintasan, dan pemecahan masalah</span><small>Kerja lebih cepat dan solusi umum</small></li>
+      <li><b>10</b><span>Keselamatan, batasan, dan prompt buku</span><small>Catatan penting dan prompt siap salin</small></li>
+    </ol>
+    <div class="callout warning">
+      <strong>Catatan keselamatan</strong>
+      Electrical Wiring Studio adalah alat bantu gambar dan visualisasi. Hasil pemeriksaan di aplikasi bersifat indikatif dan bukan sertifikasi, persetujuan desain, atau instruksi pemasangan instalasi nyata.
+    </div>
+    <p class="small">Edisi: 1.0 · Tanggal: Desember 2026 · Nama aplikasi dan urutan fitur dapat berubah mengikuti versi website.</p>
+    <div class="footer"><span>PANDUAN PENGGUNA · ELECTRICAL WIRING STUDIO</span><span>02</span></div>
+  </section>
+
+  <section class="page">
+    <div class="kicker">01 · Pengenalan</div>
+    <h2>Kenali Electrical Wiring Studio</h2>
+    <p class="lead">Electrical Wiring Studio adalah aplikasi berbasis web untuk menyusun dan memvisualisasikan diagram panel listrik. Pengguna menempatkan komponen pada kanvas, menghubungkannya dengan jalur kabel, mengisi label/properti, lalu menyimpan atau mengekspor hasil.</p>
+    <div class="two-col">
+      <div class="card"><h3>Cocok untuk</h3><ul><li>Membuat draf visual panel dan distribusi.</li><li>Mengatur posisi komponen dan jalur kabel.</li><li>Mencatat beban, fasa, rating, dan identitas proyek.</li><li>Menyimpan berkas proyek untuk dilanjutkan kembali.</li></ul></div>
+      <div class="card"><h3>Bukan pengganti</h3><ul><li>Perhitungan teknik lengkap dan verifikasi lapangan.</li><li>Penilaian tenaga profesional yang berwenang.</li><li>Standar, regulasi, inspeksi, atau sertifikasi resmi.</li><li>Perangkat lunak CAD/analisis yang tervalidasi.</li></ul></div>
+    </div>
+    <h3>Gambaran alur kerja</h3>
+    <figure>
+      <svg viewBox="0 0 820 185" role="img" aria-label="Alur kerja: pilih preset, susun komponen, tarik kabel, tinjau, simpan dan ekspor">
+        <defs><linearGradient id="flowBg" x2="1"><stop stop-color="#eff6ff"/><stop offset="1" stop-color="#e0f2fe"/></linearGradient></defs>
+        <rect width="820" height="185" rx="14" fill="url(#flowBg)"/>
+        <path d="M146 91H677" stroke="#9bb6d7" stroke-width="4" stroke-dasharray="7 7"/>
+        <g font-family="Arial" text-anchor="middle">
+          <g transform="translate(80 46)"><circle cx="28" cy="30" r="28" fill="#2563eb"/><text x="28" y="38" fill="white" font-size="24">1</text><text x="28" y="83" fill="#172033" font-size="12" font-weight="700">PILIH PRESET</text><text x="28" y="101" fill="#64748b" font-size="10">atau mulai kosong</text></g>
+          <g transform="translate(235 46)"><circle cx="28" cy="30" r="28" fill="#2563eb"/><text x="28" y="38" fill="white" font-size="24">2</text><text x="28" y="83" fill="#172033" font-size="12" font-weight="700">SUSUN OBJEK</text><text x="28" y="101" fill="#64748b" font-size="10">komponen &amp; rel</text></g>
+          <g transform="translate(390 46)"><circle cx="28" cy="30" r="28" fill="#0284c7"/><text x="28" y="38" fill="white" font-size="24">3</text><text x="28" y="83" fill="#172033" font-size="12" font-weight="700">HUBUNGKAN</text><text x="28" y="101" fill="#64748b" font-size="10">jalur kabel</text></g>
+          <g transform="translate(545 46)"><circle cx="28" cy="30" r="28" fill="#0284c7"/><text x="28" y="38" fill="white" font-size="24">4</text><text x="28" y="83" fill="#172033" font-size="12" font-weight="700">TINJAU</text><text x="28" y="101" fill="#64748b" font-size="10">properti &amp; indikator</text></g>
+          <g transform="translate(700 46)"><circle cx="28" cy="30" r="28" fill="#0f766e"/><text x="28" y="38" fill="white" font-size="24">5</text><text x="28" y="83" fill="#172033" font-size="12" font-weight="700">SIMPAN / EXPORT</text><text x="28" y="101" fill="#64748b" font-size="10">JSON atau gambar</text></g>
+        </g>
+      </svg>
+      <figcaption>Gambar 1. Alur umum penggunaan. Detail desain dan pemeriksaan harus tetap ditinjau oleh orang yang kompeten.</figcaption>
+    </figure>
+    <div class="callout">
+      <strong>Login aplikasi</strong>
+      Jika halaman menampilkan form masuk, gunakan kredensial aplikasi yang diberikan pengelola. Jangan memasukkan kata sandi GitHub ke form tersebut. Login halaman ini bukan bukti autentikasi GitHub dan tidak menjadikan file website privat.
+    </div>
+    <div class="footer"><span>PANDUAN PENGGUNA · PENGENALAN</span><span>03</span></div>
+  </section>
+
+  <section class="page">
+    <div class="kicker">02 · Antarmuka</div>
+    <h2>Mengenal ruang kerja</h2>
+    <p>Ruang kerja memiliki tiga area utama. Gunakan ilustrasi ini sebagai peta: lokasi tombol dapat menyesuaikan ukuran layar dan versi aplikasi.</p>
+    <figure>
+      <svg viewBox="0 0 860 440" role="img" aria-label="Ilustrasi antarmuka aplikasi dengan toolbar, status pemeriksaan, daftar komponen, kanvas, dan panel properti">
+        <rect width="860" height="440" rx="14" fill="#0b1424"/>
+        <rect x="12" y="12" width="836" height="39" rx="7" fill="#111e31"/>
+        <text x="26" y="36" fill="#e2e8f0" font-size="14" font-family="Arial" font-weight="700">⚡ Electrical Wiring Studio</text>
+        <g font-family="Arial" font-size="9" fill="#e2e8f0">
+          <rect x="255" y="21" width="42" height="20" rx="4" fill="#22334a"/><text x="263" y="34">Pilih</text>
+          <rect x="302" y="21" width="45" height="20" rx="4" fill="#22334a"/><text x="310" y="34">Kabel</text>
+          <rect x="352" y="21" width="65" height="20" rx="4" fill="#22334a"/><text x="358" y="34">Simpan</text>
+          <rect x="422" y="21" width="56" height="20" rx="4" fill="#166534"/><text x="430" y="34">Export</text>
+        </g>
+        <rect x="12" y="58" width="836" height="31" rx="6" fill="#111e31"/>
+        <text x="26" y="78" fill="#fca5a5" font-size="10" font-family="Arial">CEK PUIL: indikator bahaya / peringatan / info</text>
+        <text x="545" y="78" fill="#cbd5e1" font-size="10" font-family="Arial">R · S · T · Total daya · Imbalance · Zoom</text>
+        <rect x="12" y="97" width="180" height="330" rx="7" fill="#111e31"/>
+        <text x="25" y="119" fill="#dbeafe" font-size="11" font-family="Arial" font-weight="700">DAFTAR KOMPONEN</text>
+        <rect x="23" y="129" width="158" height="25" rx="5" fill="#091426" stroke="#334155"/>
+        <text x="33" y="146" fill="#7f91a9" font-size="9" font-family="Arial">Cari MCB, RCBO, Timer...</text>
+        <g font-family="Arial" font-size="9" fill="#e2e8f0">
+          <rect x="23" y="164" width="73" height="49" rx="5" fill="#1e2c40"/><text x="33" y="184">MCB 1P</text><text x="33" y="201" fill="#94a3b8">Proteksi</text>
+          <rect x="103" y="164" width="78" height="49" rx="5" fill="#1e2c40"/><text x="113" y="184">RCBO 2P</text><text x="113" y="201" fill="#94a3b8">Proteksi</text>
+          <rect x="23" y="220" width="73" height="49" rx="5" fill="#1e2c40"/><text x="33" y="240">Watt meter</text><text x="33" y="257" fill="#94a3b8">Instrumen</text>
+          <rect x="103" y="220" width="78" height="49" rx="5" fill="#1e2c40"/><text x="113" y="240">DIN Rail</text><text x="113" y="257" fill="#94a3b8">Tata letak</text>
+          <text x="25" y="298" fill="#9fb2ca">Pengaturan kabel</text>
+          <circle cx="36" cy="317" r="5" fill="#111827"/><text x="47" y="320">R</text><circle cx="69" cy="317" r="5" fill="#92400e"/><text x="80" y="320">S</text><circle cx="104" cy="317" r="5" fill="#64748b"/><text x="115" y="320">T</text>
+          <text x="25" y="349" fill="#9fb2ca">Warna, tebal kabel, snap</text>
+        </g>
+        <rect x="201" y="97" width="458" height="330" rx="7" fill="#f8fafc"/>
+        <path d="M213 111h434M213 131h434M213 151h434M213 171h434M213 191h434M213 211h434M213 231h434M213 251h434M213 271h434M213 291h434M213 311h434M213 331h434M213 351h434M213 371h434M213 391h434M213 411h434" stroke="#dfe7f1" stroke-width="1"/>
+        <path d="M225 117v294M245 117v294M265 117v294M285 117v294M305 117v294M325 117v294M345 117v294M365 117v294M385 117v294M405 117v294M425 117v294M445 117v294M465 117v294M485 117v294M505 117v294M525 117v294M545 117v294M565 117v294M585 117v294M605 117v294M625 117v294M645 117v294" stroke="#e7edf5" stroke-width="1"/>
+        <rect x="260" y="151" width="335" height="225" rx="5" fill="none" stroke="#64748b" stroke-dasharray="5 4"/>
+        <path d="M276 213h280v56H433v58M277 340h190v-57h90" fill="none" stroke="#b7791f" stroke-width="4"/>
+        <rect x="330" y="192" width="43" height="63" rx="5" fill="#fff" stroke="#64748b"/><rect x="339" y="222" width="25" height="11" rx="3" fill="#334155"/>
+        <rect x="395" y="192" width="43" height="63" rx="5" fill="#fff" stroke="#64748b"/><rect x="404" y="222" width="25" height="11" rx="3" fill="#334155"/>
+        <rect x="480" y="295" width="56" height="44" rx="6" fill="#334155" stroke="#64748b"/><text x="508" y="321" text-anchor="middle" fill="#fff" font-size="9" font-family="Arial">MCCB</text>
+        <text x="310" y="167" fill="#1e293b" font-size="10" font-family="Arial" font-weight="700">KANVAS DIAGRAM</text>
+        <rect x="668" y="97" width="180" height="330" rx="7" fill="#111e31"/>
+        <text x="683" y="119" fill="#dbeafe" font-size="11" font-family="Arial" font-weight="700">PANEL PROPERTI</text>
+        <rect x="680" y="132" width="156" height="89" rx="6" fill="#1b2b40"/>
+        <text x="691" y="151" fill="#cbd5e1" font-size="9" font-family="Arial">Ringkasan panel</text>
+        <text x="691" y="170" fill="#94a3b8" font-size="8" font-family="Arial">Fasa R / S / T</text>
+        <text x="691" y="188" fill="#94a3b8" font-size="8" font-family="Arial">Total daya • komponen</text>
+        <rect x="680" y="230" width="156" height="42" rx="6" fill="#1b2b40"/>
+        <text x="691" y="247" fill="#cbd5e1" font-size="9" font-family="Arial">Properti objek terpilih</text>
+        <text x="691" y="262" fill="#94a3b8" font-size="8" font-family="Arial">Edit nilai dan label</text>
+        <rect x="680" y="284" width="156" height="39" rx="6" fill="#14532d"/>
+        <text x="691" y="308" fill="#dcfce7" font-size="9" font-family="Arial">Aksi cepat / Export</text>
+        <g font-family="Arial" font-size="9" font-weight="700">
+          <circle cx="180" cy="112" r="11" fill="#38bdf8"/><text x="180" y="116" text-anchor="middle" fill="#082f49">A</text>
+          <circle cx="430" cy="107" r="11" fill="#38bdf8"/><text x="430" y="111" text-anchor="middle" fill="#082f49">B</text>
+          <circle cx="190" cy="216" r="11" fill="#38bdf8"/><text x="190" y="220" text-anchor="middle" fill="#082f49">C</text>
+          <circle cx="647" cy="112" r="11" fill="#38bdf8"/><text x="647" y="116" text-anchor="middle" fill="#082f49">D</text>
+        </g>
+      </svg>
+      <figcaption>Gambar 2. Ilustrasi antarmuka (bukan tangkapan layar piksel-per-piksel). A: toolbar dan indikator, B: kanvas, C: pustaka komponen, D: ringkasan/properti.</figcaption>
+    </figure>
+    <div class="two-col">
+      <div class="muted-box"><b>Toolbar atas</b><br>Pilih mode, preset, undo/redo, duplikat, atur lembar, simpan/muat, export, dan keluar.</div>
+      <div class="muted-box"><b>Strip status</b><br>Ringkasan indikator, beban per fasa, total, imbalance, zoom, dan tema kanvas.</div>
+      <div class="muted-box"><b>Sidebar kiri</b><br>Cari dan tambahkan komponen; atur warna/ketebalan kabel dan magnet DIN Snap.</div>
+      <div class="muted-box"><b>Kanvas &amp; panel kanan</b><br>Susun diagram di tengah; pilih objek untuk membaca atau mengubah propertinya di kanan.</div>
+    </div>
+    <div class="footer"><span>PANDUAN PENGGUNA · RUANG KERJA</span><span>04</span></div>
+  </section>
+
+  <section class="page">
+    <div class="kicker">03 · Persiapan</div>
+    <h2>Memulai lembar gambar</h2>
+    <ol class="numbered">
+      <li>Buka website Electrical Wiring Studio dan tunggu aplikasi selesai dimuat.</li>
+      <li>Jika form login muncul, gunakan akses aplikasi yang diberikan pengelola. Jangan masukkan kredensial akun GitHub.</li>
+      <li>Pada pilihan preset, pilih <b>Distribusi 3 Fasa</b> untuk memulai dari contoh, atau <b>Kanvas Kosong</b> untuk merancang sendiri.</li>
+      <li>Atur tampilan dengan zoom, tombol Fit, atau scroll. Geser kanvas memakai Shift+seret atau klik tengah lalu seret.</li>
+      <li>Tambahkan lembar dengan tombol <b>+</b>. Gunakan pilihan lembar untuk berpindah; tombol edit untuk mengganti nama.</li>
+    </ol>
+    <h3>Navigasi dan tampilan</h3>
+    <table>
+      <thead><tr><th>Kontrol</th><th>Fungsi</th><th>Kapan digunakan</th></tr></thead>
+      <tbody>
+        <tr><td>Scroll mouse</td><td>Zoom masuk/keluar pada kanvas.</td><td>Melihat detail atau seluruh tata letak.</td></tr>
+        <tr><td>Shift + seret / klik tengah + seret</td><td>Menggeser tampilan kanvas.</td><td>Berpindah ke area gambar yang lain.</td></tr>
+        <tr><td>Fit / Ctrl+0</td><td>Menyesuaikan semua objek ke area kanvas.</td><td>Mencari kembali diagram yang jauh dari tampilan.</td></tr>
+        <tr><td>Fokus kanvas</td><td>Menyembunyikan kedua panel samping.</td><td>Memperbesar area kerja sementara.</td></tr>
+        <tr><td>Peta</td><td>Membuka peta mini untuk navigasi.</td><td>Menemukan area saat gambar menjadi lebar.</td></tr>
+        <tr><td>Terang/Gelap</td><td>Mengubah tema kanvas.</td><td>Memilih kontras yang nyaman dilihat.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout warning">
+      <strong>Perhatian saat memilih preset</strong>
+      Memuat preset mengganti konten lembar kerja aktif. Simpan atau ekspor proyek yang ingin dipertahankan sebelum mengganti preset.
+    </div>
+    <h3>Mengelola beberapa lembar</h3>
+    <p>Tambah lembar untuk memisahkan bagian diagram atau variasi desain. Beri nama yang mudah dikenali, misalnya “Panel Utama” atau “Distribusi Lantai 1”. Simpan proyek JSON secara berkala agar seluruh lembar dapat dibuka kembali.</p>
+    <div class="footer"><span>PANDUAN PENGGUNA · MEMULAI</span><span>05</span></div>
+  </section>
+
+  <section class="page">
+    <div class="kicker">04 · Komposisi</div>
+    <h2>Menyusun diagram</h2>
+    <h3>Tambah dan atur komponen</h3>
+    <ol class="numbered">
+      <li>Gunakan kolom pencarian di panel kiri untuk menemukan komponen, misalnya MCB, RCBO, timer, atau watt meter.</li>
+      <li>Klik kartu komponen untuk menambahkannya ke kanvas. Komponen baru akan ditempatkan di ruang kerja.</li>
+      <li>Pilih mode <b>Pilih</b>, lalu klik dan seret objek untuk mengatur posisinya.</li>
+      <li>Klik objek agar panel kanan menampilkan propertinya. Ubah label atau nilai yang relevan dengan rancangan Anda.</li>
+      <li>Tambahkan DIN Rail dan batas panel bila diperlukan. Dengan Magnet DIN Snap aktif, komponen dapat menempel ke rel saat digeser di dekatnya.</li>
+    </ol>
+    <div class="three-col">
+      <div class="card"><h3>Proteksi</h3><p>MCB 1P/2P/3P, MCCB, RCCB, RCBO, ELCB, serta fuse holder.</p></div>
+      <div class="card"><h3>Panel &amp; utilitas</h3><p>DIN Rail, batas panel, stop kontak DIN, busbar netral, grounding, terminal block.</p></div>
+      <div class="card"><h3>Instrumen &amp; label</h3><p>Watt meter, timer, label jalur, dan komponen lain yang tersedia di pustaka.</p></div>
+    </div>
+    <h3>Pilih, putar, salin, dan hapus</h3>
+    <ul>
+      <li><b>Putar:</b> pilih objek lalu tekan tombol Putar atau <span class="key">R</span>.</li>
+      <li><b>Duplikat:</b> pilih objek lalu gunakan Duplikat atau <span class="key">Ctrl</span> + <span class="key">D</span>.</li>
+      <li><b>Undo/Redo:</b> gunakan tombol toolbar atau <span class="key">Ctrl</span> + <span class="key">Z</span> / <span class="key">Ctrl</span> + <span class="key">Y</span>.</li>
+      <li><b>Hapus:</b> pilih objek lalu Delete/Backspace, atau aktifkan mode Hapus dan klik objek.</li>
+      <li><b>Beberapa objek:</b> Ctrl+klik untuk menambah pilihan; gunakan perataan/ratakan jarak yang tersedia pada panel properti.</li>
+      <li><b>Batalkan tindakan aktif:</b> tekan <span class="key">Esc</span>.</li>
+    </ul>
+    <figure>
+      <svg viewBox="0 0 820 205" role="img" aria-label="Ilustrasi pustaka komponen, objek yang dipilih, dan panel properti">
+        <rect width="820" height="205" rx="13" fill="#f1f5f9"/>
+        <rect x="20" y="20" width="204" height="165" rx="9" fill="#111e31"/>
+        <text x="38" y="47" fill="#dbeafe" font-family="Arial" font-size="13" font-weight="700">PANEL KOMPONEN</text>
+        <rect x="36" y="60" width="172" height="25" rx="5" fill="#091426" stroke="#334155"/>
+        <text x="48" y="77" fill="#94a3b8" font-family="Arial" font-size="10">Cari: MCB</text>
+        <rect x="37" y="97" width="78" height="68" rx="6" fill="#1e2c40" stroke="#60a5fa"/>
+        <rect x="67" y="105" width="18" height="36" rx="4" fill="#f8fafc"/>
+        <rect x="70" y="120" width="12" height="9" rx="3" fill="#334155"/>
+        <text x="76" y="155" text-anchor="middle" fill="#e2e8f0" font-family="Arial" font-size="10">MCB 1P</text>
+        <path d="M240 101h94" stroke="#3b82f6" stroke-width="3"/><path d="m326 92 14 9-14 9" fill="none" stroke="#3b82f6" stroke-width="3"/>
+        <rect x="348" y="20" width="225" height="165" rx="9" fill="#fff" stroke="#cbd5e1"/>
+        <text x="365" y="47" fill="#172033" font-family="Arial" font-size="13" font-weight="700">KANVAS</text>
+        <rect x="383" y="66" width="52" height="81" rx="6" fill="#f8fafc" stroke="#2563eb" stroke-width="2"/>
+        <rect x="395" y="93" width="28" height="13" rx="4" fill="#334155"/>
+        <circle cx="383" cy="66" r="4" fill="#2563eb"/><circle cx="435" cy="147" r="4" fill="#2563eb"/>
+        <text x="451" y="92" fill="#64748b" font-family="Arial" font-size="10">Pilih objek</text>
+        <text x="451" y="109" fill="#64748b" font-family="Arial" font-size="10">untuk edit</text>
+        <path d="M585 101h74" stroke="#3b82f6" stroke-width="3"/><path d="m651 92 14 9-14 9" fill="none" stroke="#3b82f6" stroke-width="3"/>
+        <rect x="675" y="20" width="125" height="165" rx="9" fill="#111e31"/>
+        <text x="690" y="47" fill="#dbeafe" font-family="Arial" font-size="12" font-weight="700">PROPERTI</text>
+        <rect x="690" y="60" width="94" height="28" rx="5" fill="#1e2c40"/>
+        <text x="699" y="78" fill="#94a3b8" font-family="Arial" font-size="9">Label beban</text>
+        <rect x="690" y="97" width="94" height="28" rx="5" fill="#1e2c40"/>
+        <text x="699" y="115" fill="#94a3b8" font-family="Arial" font-size="9">Rating / fasa</text>
+        <rect x="690" y="134" width="94" height="28" rx="5" fill="#1e2c40"/>
+        <text x="699" y="152" fill="#94a3b8" font-family="Arial" font-size="9">Rotasi / hapus</text>
+      </svg>
+      <figcaption>Gambar 3. Cara berpikir sederhana: pilih komponen → tempatkan di kanvas → pilih komponen lagi untuk mengatur propertinya.</figcaption>
+    </figure>
+    <div class="footer"><span>PANDUAN PENGGUNA · KOMPONEN</span><span>06</span></div>
+  </section>
+
+  <section class="page">
+    <div class="kicker">05 · Pengawatan</div>
+    <h2>Menggambar jalur kabel</h2>
+    <ol class="numbered">
+      <li>Pilih warna/jalur di panel kiri: R, S, T, N, PE, atau Ctrl.</li>
+      <li>Pilih ketebalan garis yang sesuai untuk visualisasi gambar.</li>
+      <li>Aktifkan mode <b>Kabel</b> atau tekan <span class="key">W</span>.</li>
+      <li>Klik terminal/titik awal pada objek, lalu klik titik akhir. Rute dibuat siku-siku secara otomatis.</li>
+      <li>Jika perlu mengubah rute, pilih kabel lalu edit properti atau tambahkan/hapus siku yang tersedia.</li>
+      <li>Periksa titik koneksi yang ditandai aplikasi. Indikator koneksi membantu peninjauan visual dan tidak membuktikan kelayakan listrik.</li>
+    </ol>
+    <figure>
+      <svg viewBox="0 0 820 235" role="img" aria-label="Ilustrasi kabel siku-siku berwarna yang menghubungkan terminal dua komponen">
+        <defs><pattern id="wiregrid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#cbd5e1"/></pattern></defs>
+        <rect width="820" height="235" rx="13" fill="#f8fafc"/>
+        <rect x="12" y="12" width="796" height="211" rx="8" fill="url(#wiregrid)"/>
+        <rect x="122" y="66" width="110" height="115" rx="11" fill="#fff" stroke="#64748b" stroke-width="2"/>
+        <rect x="148" y="92" width="58" height="20" rx="6" fill="#334155"/>
+        <text x="177" y="150" text-anchor="middle" fill="#334155" font-family="Arial" font-size="13" font-weight="700">MCB</text>
+        <circle cx="177" cy="66" r="8" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+        <circle cx="177" cy="181" r="8" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+        <rect x="590" y="66" width="110" height="115" rx="11" fill="#fff" stroke="#64748b" stroke-width="2"/>
+        <rect x="616" y="92" width="58" height="20" rx="6" fill="#334155"/>
+        <text x="645" y="150" text-anchor="middle" fill="#334155" font-family="Arial" font-size="13" font-weight="700">BEBAN</text>
+        <circle cx="645" cy="66" r="8" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+        <circle cx="645" cy="181" r="8" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+        <path d="M177 66V40H645V66" fill="none" stroke="#92400e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M177 181V202H645V181" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="354" y="26" width="104" height="25" rx="12" fill="#fff7ed" stroke="#fed7aa"/>
+        <text x="406" y="43" text-anchor="middle" fill="#9a3412" font-family="Arial" font-size="11" font-weight="700">Jalur fase</text>
+        <rect x="354" y="190" width="104" height="25" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+        <text x="406" y="207" text-anchor="middle" fill="#1d4ed8" font-family="Arial" font-size="11" font-weight="700">Jalur netral</text>
+      </svg>
+      <figcaption>Gambar 4. Contoh visual pengawatan siku-siku. Warna merupakan pembeda jalur pada diagram; pastikan selalu mengikuti standar dan rancangan yang telah diverifikasi.</figcaption>
+    </figure>
+    <div class="two-col">
+      <div class="card"><h3>Mode Kabel</h3><p>Mode ini digunakan untuk membuat koneksi. Pilih warna jalur sebelum menggambar supaya diagram mudah dibaca.</p></div>
+      <div class="card"><h3>Mode Hapus</h3><p>Gunakan dengan hati-hati. Jika salah menghapus atau memindah objek, gunakan Undo untuk kembali.</p></div>
+    </div>
+    <div class="callout warning">
+      <strong>Warna dan ketebalan bukan ukuran teknik</strong>
+      Ketebalan garis pada layar adalah gaya visual. Jangan menganggapnya sebagai ukuran penampang konduktor atau spesifikasi kabel instalasi.
+    </div>
+    <div class="footer"><span>PANDUAN PENGGUNA · JALUR KABEL</span><span>07</span></div>
+  </section>
+
+  <section class="page">
+    <div class="kicker">06 · Data &amp; peninjauan</div>
+    <h2>Properti dan pemeriksaan</h2>
+    <h3>Mengedit properti</h3>
+    <p>Klik komponen, kabel, DIN Rail, atau batas panel untuk membuka pengaturan terkait di panel kanan. Jenis objek menentukan bidang yang muncul. Contoh properti komponen dapat mencakup label, fasa, rating arus, beban, kurva, atau ukuran kabel yang dicatat pada objek.</p>
+    <p>Pada objek Label Jalur, pilih mode <b>Incoming</b> untuk sistem tegangan dan limit suplai, <b>Label Saja</b> untuk anotasi visual yang tidak dihitung sebagai beban, atau <b>Beban Aktif</b> untuk mencatat tegangan kerja, fasa, arus/daya, dan faktor daya unit. Arus atau watt yang dimasukkan akan disinkronkan dengan nilai lainnya. Jika kabel label tersambung ke terminal keluaran pemutus, rating proteksi dan fasa pemutus akan digunakan otomatis; beban label menggantikan nilai beban pada pemutus tersebut agar tidak terhitung ganda. Mode Incoming membandingkan kapasitas sumber dengan estimasi beban seluruh panel.</p>
+    <p>Tegangan sistem yang disediakan mencakup 230/400 V; opsi 220/380 V kompatibel dan 415 V juga tersedia. Pemeriksaan kapasitas tetap indikatif dan bergantung pada data nameplate, koneksi kabel, faktor daya, serta konfigurasi yang dimasukkan pengguna.</p>
+    <p>Komponen <b>Trafo Daya 3 Phasa</b> menyediakan preset 50–2000 kVA dan lima terminal bawah: L1, L2, L3, N, dan PE. Mode 3 fasa aktif bila ketiga pin fasa tersambung; satu pin fasa bersama N mengaktifkan mode 1 fasa 230 V. Dalam mode 1 fasa, trafo 3 fasa menggunakan 1/3 kapasitas nominal. Panel menghitung arus nominal trafo (In), Isc (kA = In × 100 / Uk% / 1000), arus fasa, serta arus netral dari jumlah vektor R-S-T; untuk satu fasa, I_N = I_fasa. Uk% awal 6% dapat diedit mengikuti nameplate. Isc adalah estimasi di terminal sekunder dan belum memperhitungkan impedansi kabel/jaringan. Koneksi fasa yang tidak lengkap akan diberi peringatan, sedangkan fase kosong tidak memicu pemeriksaan ketidakseimbangan saat mode 1 fasa aktif.</p>
+    <p>Untuk batas panel, periksa nama dan dimensi. Untuk DIN Rail, periksa label, panjang, dan orientasi. Untuk kabel, periksa kode/jalur, warna, ketebalan visual, dan bentuk rute.</p>
+    <h3>Membaca ringkasan dan indikator</h3>
+    <ul>
+      <li>Ringkasan menampilkan beban per fasa, total daya, keseimbangan, jumlah komponen, dan jalur kabel.</li>
+      <li>Strip pemeriksaan menampilkan jumlah temuan yang dikelompokkan sebagai bahaya, peringatan, atau informasi bila ada.</li>
+      <li>Klik indikator untuk melihat detail temuan. Gunakan informasi tersebut sebagai daftar hal yang perlu diperiksa ulang.</li>
+      <li>Pemeriksaan koneksi membantu mengidentifikasi titik yang perlu ditinjau secara visual; ia bukan validasi fisik rangkaian.</li>
+    </ul>
+    <div class="callout warning">
+      <strong>Arti “cek PUIL” di aplikasi</strong>
+      Hasil otomatis bersifat indikatif, bukan sertifikasi dan bukan jaminan bahwa diagram memenuhi PUIL atau peraturan terkini. Aplikasi tidak menggantikan perhitungan lengkap, pemeriksaan komponen yang benar-benar digunakan, maupun review tenaga kompeten.
+    </div>
+    <h3>Tinjauan sebelum menyimpan</h3>
+    <ol>
+      <li>Periksa nama/label komponen dan beban agar mudah dipahami.</li>
+      <li>Periksa kembali penempatan, urutan jalur, dan titik sambung secara visual.</li>
+      <li>Tinjau semua indikator dan jangan mengabaikan temuan tanpa alasan teknis yang jelas.</li>
+      <li>Pastikan data proyek dan lembar yang aktif sudah benar.</li>
+      <li>Minta review pihak yang kompeten sebelum menjadikan gambar sebagai dokumen kerja.</li>
+    </ol>
+    <div class="muted-box"><b>Ingat:</b> angka yang ditampilkan berasal dari data/properti yang dimasukkan pengguna dan model aplikasi. Angka tersebut bukan hasil pengukuran instalasi nyata.</div>
+    <div class="footer"><span>PANDUAN PENGGUNA · PROPERTI &amp; PEMERIKSAAN</span><span>08</span></div>
+  </section>
+
+  <section class="page">
+    <div class="kicker">07 · Berkas proyek</div>
+    <h2>Menyimpan dan mengekspor</h2>
+    <div class="two-col">
+      <div class="card">
+        <h3>Autosave browser</h3>
+        <p>Draf disimpan otomatis di browser/perangkat ini. Status toolbar menunjukkan proses simpan dan bila berhasil. Autosave lokal bukan salinan cadangan yang aman untuk dipindahkan ke perangkat lain.</p>
+      </div>
+      <div class="card">
+        <h3>Simpan / Muat JSON</h3>
+        <p><b>Simpan</b> mengunduh file proyek JSON yang memuat lembar dan data proyek. Simpan file tersebut di lokasi yang Anda ingat. <b>Muat</b> membuka file JSON tersimpan untuk melanjutkan pekerjaan.</p>
+      </div>
+    </div>
+    <h3>Langkah aman menyimpan proyek</h3>
+    <ol class="numbered">
+      <li>Tunggu status autosave menunjukkan tersimpan setelah perubahan.</li>
+      <li>Klik <b>Simpan</b> untuk mengunduh salinan JSON, terutama sebelum mengganti preset atau menutup browser.</li>
+      <li>Beri nama file yang mudah dicari, misalnya <code>Panel-Utama-Revisi-01.json</code>.</li>
+      <li>Untuk melanjutkan pada perangkat/browser lain, gunakan <b>Muat</b> dan pilih file JSON itu.</li>
+      <li>Ekspor salinan final ke format yang sesuai kebutuhan distribusi.</li>
+    </ol>
+    <div class="footer"><span>PANDUAN PENGGUNA · SIMPAN PROYEK</span><span>09</span></div>
+  </section>
+
+  <section class="page">
+    <div class="kicker">07 · Berkas proyek (lanjutan)</div>
+    <h2>Format dan etiket export</h2>
+    <h3>Format keluaran</h3>
+    <table>
+      <thead><tr><th>Format</th><th>Kegunaan umum</th><th>Catatan</th></tr></thead>
+      <tbody>
+        <tr><td><b>PDF</b></td><td>Cetak, kirim untuk ditinjau, atau arsip dokumen.</td><td>Pilih kertas A4/A3 landscape; dapat menyertakan bingkai dan etiket. Tiap lembar proyek menjadi halaman.</td></tr>
+        <tr><td><b>SVG</b></td><td>Diagram vektor untuk peninjauan atau penyuntingan lanjutan di aplikasi yang mendukung SVG.</td><td>Format vektor; hasil akhir tetap perlu diperiksa pada aplikasi tujuan.</td></tr>
+        <tr><td><b>PNG</b></td><td>Pratinjau gambar atau berbagi cepat.</td><td>Format gambar raster beresolusi tinggi.</td></tr>
+        <tr><td><b>JSON</b></td><td>Menyimpan/memulihkan proyek untuk diedit lagi.</td><td>Ini berkas data proyek, bukan gambar siap cetak.</td></tr>
+      </tbody>
+    </table>
+    <h3>Etiket gambar</h3>
+    <p>Sebelum export, isi data yang relevan: perusahaan/bengkel, alamat/kontak, nama proyek, klien/lokasi, judul, subjudul, penggambar, pemeriksa, penyetuju, nomor gambar, status, halaman, dan revisi. Kolom yang tidak relevan dapat dibiarkan kosong. Periksa kembali ejaan dan identitas sebelum membagikan hasil.</p>
+    <figure>
+      <svg viewBox="0 0 820 160" role="img" aria-label="Tiga kartu pilihan format PDF, SVG, dan PNG">
+        <rect width="820" height="160" rx="13" fill="#eef4fb"/>
+        <g font-family="Arial">
+          <rect x="22" y="22" width="245" height="116" rx="10" fill="#fff" stroke="#dbe3ef"/>
+          <rect x="40" y="42" width="46" height="54" rx="6" fill="#fee2e2"/><text x="63" y="76" text-anchor="middle" fill="#dc2626" font-size="19" font-weight="700">PDF</text>
+          <text x="100" y="57" fill="#172033" font-size="14" font-weight="700">Siap cetak</text><text x="100" y="78" fill="#64748b" font-size="10">Kertas A4 / A3</text><text x="100" y="94" fill="#64748b" font-size="10">Sertakan etiket</text>
+          <rect x="287" y="22" width="245" height="116" rx="10" fill="#fff" stroke="#dbe3ef"/>
+          <rect x="305" y="42" width="46" height="54" rx="6" fill="#dbeafe"/><text x="328" y="76" text-anchor="middle" fill="#2563eb" font-size="19" font-weight="700">SVG</text>
+          <text x="365" y="57" fill="#172033" font-size="14" font-weight="700">Vektor</text><text x="365" y="78" fill="#64748b" font-size="10">Skala fleksibel</text><text x="365" y="94" fill="#64748b" font-size="10">Untuk aplikasi kompatibel</text>
+          <rect x="552" y="22" width="245" height="116" rx="10" fill="#fff" stroke="#dbe3ef"/>
+          <rect x="570" y="42" width="46" height="54" rx="6" fill="#dcfce7"/><text x="593" y="76" text-anchor="middle" fill="#16a34a" font-size="19" font-weight="700">PNG</text>
+          <text x="630" y="57" fill="#172033" font-size="14" font-weight="700">Gambar HD</text><text x="630" y="78" fill="#64748b" font-size="10">Pratinjau / berbagi</text><text x="630" y="94" fill="#64748b" font-size="10">Raster</text>
+        </g>
+      </svg>
+      <figcaption>Gambar 5. Pilih format berdasarkan kebutuhan: edit lanjutan, cetak, berbagi, atau penyimpanan untuk dilanjutkan.</figcaption>
+    </figure>
+    <div class="footer"><span>PANDUAN PENGGUNA · EXPORT</span><span>10</span></div>
+  </section>
+
+  <section class="page">
+    <div class="kicker">08 · Praktik</div>
+    <h2>Latihan pertama</h2>
+    <p>Latihan ini mengenalkan alur kerja dasar tanpa bermaksud menjadi rancangan instalasi siap bangun.</p>
+    <ol class="numbered">
+      <li>Pilih preset <b>Kanvas Kosong</b> atau buat lembar latihan terpisah.</li>
+      <li>Tambahkan satu batas panel dan satu DIN Rail dari pustaka komponen.</li>
+      <li>Tambahkan satu komponen proteksi dan satu komponen beban/label yang tersedia.</li>
+      <li>Geser objek agar tertata. Klik tiap objek dan isi label latihan yang mudah dikenali.</li>
+      <li>Pilih warna jalur yang tersedia, aktifkan mode Kabel, lalu buat koneksi visual antara terminal yang sesuai pada contoh latihan.</li>
+      <li>Periksa ringkasan dan indikator di bagian atas. Catat bahwa hasil tersebut indikatif.</li>
+      <li>Simpan proyek sebagai JSON; buka menu Export dan buat PDF untuk mempelajari hasil cetaknya.</li>
+    </ol>
+    <div class="callout">
+      <strong>Tujuan latihan</strong>
+      Mengenali kontrol, bukan menentukan rating, ukuran kabel, proteksi, ataupun sambungan instalasi nyata. Untuk parameter teknik, gunakan sumber/standar yang berlaku dan review profesional.
+    </div>
+    <h3>Checklist sebelum membagikan gambar</h3>
+    <div class="two-col">
+      <div class="card"><p>☐ Nama proyek, judul, dan revisi benar.</p><p>☐ Semua label dapat dibaca.</p><p>☐ Tidak ada objek tertinggal di luar bingkai.</p></div>
+      <div class="card"><p>☐ Indikator ditinjau dan dipahami.</p><p>☐ Etiket sesuai status dokumen.</p><p>☐ File JSON cadangan disimpan.</p></div>
+    </div>
+    <h3>Contoh urutan finalisasi</h3>
+    <p><span class="pill">SUSUN</span> → <span class="pill">TINJAU</span> → <span class="pill">SIMPAN JSON</span> → <span class="pill">ISI ETIKET</span> → <span class="pill">EXPORT</span> → <span class="pill">REVIEW</span></p>
+    <p>Gunakan format file dengan nama dan revisi yang konsisten. Jika desain berubah, simpan revisi baru alih-alih menimpa satu-satunya salinan yang ada.</p>
+    <div class="footer"><span>PANDUAN PENGGUNA · LATIHAN</span><span>11</span></div>
+  </section>
+
+  <section class="page">
+    <div class="kicker">09 · Bantuan cepat</div>
+    <h2>Pintasan keyboard</h2>
+    <h3>Pintasan keyboard</h3>
+    <table>
+      <thead><tr><th>Pintasan</th><th>Fungsi</th></tr></thead>
+      <tbody>
+        <tr><td><span class="key">V</span></td><td>Mode Pilih.</td></tr>
+        <tr><td><span class="key">W</span></td><td>Mode Kabel.</td></tr>
+        <tr><td><span class="key">X</span></td><td>Mode Hapus.</td></tr>
+        <tr><td><span class="key">R</span></td><td>Putar objek terpilih.</td></tr>
+        <tr><td><span class="key">Ctrl</span> + <span class="key">D</span></td><td>Duplikasi objek terpilih.</td></tr>
+        <tr><td><span class="key">Ctrl</span> + <span class="key">Z</span> / <span class="key">Ctrl</span> + <span class="key">Y</span></td><td>Undo / Redo.</td></tr>
+        <tr><td><span class="key">Ctrl</span> + <span class="key">0</span></td><td>Fit seluruh konten ke kanvas.</td></tr>
+        <tr><td><span class="key">Esc</span></td><td>Membatalkan aksi kabel aktif/menutup tampilan modal tertentu.</td></tr>
+        <tr><td><span class="key">Delete</span> / <span class="key">Backspace</span></td><td>Menghapus objek terpilih; tanpa objek terpilih dapat mengaktifkan mode Hapus.</td></tr>
+      </tbody>
+    </table>
+    <div class="footer"><span>PANDUAN PENGGUNA · PINTASAN</span><span>12</span></div>
+  </section>
+
+  <section class="page">
+    <div class="kicker">09 · Bantuan cepat (lanjutan)</div>
+    <h2>Pemecahan masalah</h2>
+    <table>
+      <thead><tr><th>Kendala</th><th>Yang dapat dicoba</th></tr></thead>
+      <tbody>
+        <tr><td>Diagram tidak terlihat di kanvas.</td><td>Gunakan tombol Fit atau Ctrl+0; periksa juga peta mini dan posisi/zoom.</td></tr>
+        <tr><td>Objek tidak dapat diedit.</td><td>Pastikan mode Pilih aktif, lalu klik objek untuk memunculkan properti.</td></tr>
+        <tr><td>Kabel tidak mulai/tersambung.</td><td>Pastikan mode Kabel aktif dan klik terminal dengan tepat. Cek indikator koneksi untuk titik yang perlu ditinjau.</td></tr>
+        <tr><td>Perubahan tidak ada setelah membuka ulang.</td><td>Autosave berada di browser/perangkat yang sama. Gunakan file JSON untuk cadangan atau pindah perangkat.</td></tr>
+        <tr><td>File proyek gagal dimuat.</td><td>Pilih file JSON proyek yang benar dan pastikan file tidak rusak/terpotong. Simpan salinan sumber asli.</td></tr>
+        <tr><td>Hasil export kurang sesuai.</td><td>Gunakan Fit, tinjau ukuran kertas A4/A3, etiket, status, dan pratinjau hasil sebelum membagikan.</td></tr>
+        <tr><td>Tombol pintasan mengetik ke kolom.</td><td>Pintasan kanvas tidak berjalan saat fokus berada di input, pilihan, atau area teks. Klik area kosong kanvas dahulu.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout warning">
+      <strong>Cadangkan pekerjaan</strong>
+      Penyimpanan otomatis browser tidak sama dengan backup. Unduh berkas JSON secara berkala dan simpan di lokasi yang aman.
+    </div>
+    <div class="footer"><span>PANDUAN PENGGUNA · PEMECAHAN MASALAH</span><span>13</span></div>
+  </section>
+
+  <section class="page">
+    <div class="kicker">11 · Glosarium</div>
+    <h2>Istilah Singkat</h2>
+    <table>
+      <thead><tr><th>Istilah</th><th>Arti dalam aplikasi</th></tr></thead>
+      <tbody>
+        <tr><td>MCB</td><td>Miniature Circuit Breaker — pemutus daya kecil untuk proteksi rangkaian.</td></tr>
+        <tr><td>MCCB</td><td>Molded Case Circuit Breaker — pemutus daya untuk arus lebih besar.</td></tr>
+        <tr><td>RCCB / ELCB</td><td>Residual Current Circuit Breaker / Earth Leakage Circuit Breaker — pemutus arus bocor.</td></tr>
+        <tr><td>RCBO</td><td>Residual Current Circuit Breaker with Overcurrent — gabungan MCB dan RCCB.</td></tr>
+        <tr><td>SPD</td><td>Surge Protective Device — penangkal lonjakan tegangan / penangkal petir.</td></tr>
+        <tr><td>Trafo Daya 3 Phasa</td><td>Transformator distribusi dengan terminal L1, L2, L3, N, dan PE.</td></tr>
+        <tr><td>DIN Rail</td><td>Rel standar untuk memasang komponen panel listrik.</td></tr>
+        <tr><td>Busbar</td><td>Saluran konduktor untuk distribusi daya netral atau fasa.</td></tr>
+        <tr><td>Terminal Block</td><td>Blok klem untuk menyambung beberapa kabel secara teratur.</td></tr>
+        <tr><td>Fasa R / S / T</td><td>Tiga fasa sistem listrik 3 fasa (R, S, T).</td></tr>
+        <tr><td>N (Netral)</td><td>Konduktor netral dalam sistem listrik.</td></tr>
+        <tr><td>PE (Grounding)</td><td>Konduktor pelindung / grounding.</td></tr>
+        <tr><td>In</td><td>Arus nominal trafo.</td></tr>
+        <tr><td>Isc</td><td>Arus singkat estimasi pada terminal sekunder trafo.</td></tr>
+        <tr><td>Uk%</td><td>Persentase impedansi singkat trafo dari nameplate.</td></tr>
+        <tr><td>PFI / Faktor Daya</td><td>Perbandingan daya aktif dengan daya sken.</td></tr>
+        <tr><td>PUIL</td><td>Prasyarat Umum Instalasi Listrik — standar instalasi listrik di Indonesia.</td></tr>
+        <tr><td>Preset</td><td>Templat rangkaian bawaan, misalnya Distribusi 3 Fasa atau Kanvas Kosong.</td></tr>
+        <tr><td>JSON</td><td>Format berkas proyek untuk simpan dan muat kembali di aplikasi.</td></tr>
+        <tr><td>Autosave</td><td>Penyimpanan draft otomatis di browser perangkat Anda.</td></tr>
+        <tr><td>Export</td><td>Mengeluarkan hasil gambar ke format PDF, SVG, atau PNG.</td></tr>
+        <tr><td>Title Block</td><td>Bingkai identitas dokumen dengan data proyek dan revisi.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout">
+      <strong>Catatan:</strong> Istilah di atas disesuaikan dengan konteks aplikasi Electrical Wiring Studio. Definisi teknis penuh harus merujuk ke standar dan sumber resmi yang berlaku.
+    </div>
+    <div class="footer"><span>PANDUAN PENGGUNA · GLOSARIUM</span><span>15</span></div>
+  </section>
+
+  <section class="page">
+    <div class="kicker">10 · Keselamatan</div>
+    <h2>Batasan dan tanggung jawab</h2>
+    <h3>Keselamatan dan penggunaan yang bertanggung jawab</h3>
+    <ul>
+      <li>Aplikasi ditujukan untuk menggambar dan memvisualisasikan diagram, bukan untuk memberikan petunjuk pemasangan listrik.</li>
+      <li>Jangan menggunakan gambar atau nilai aplikasi sebagai satu-satunya dasar pembelian, pemasangan, pengoperasian, atau pengujian instalasi.</li>
+      <li>Semua rancangan nyata harus ditentukan dan diperiksa oleh tenaga kompeten sesuai peraturan dan standar yang berlaku.</li>
+      <li>Jangan menganggap status tanpa isu sebagai sertifikasi atau jaminan aman.</li>
+      <li>Perlakukan proyek sebagai dokumen kerja: beri judul, revisi, tanggal, dan pihak peninjau yang relevan.</li>
+    </ul>
+    <div class="callout warning">
+      <strong>Peringatan penting</strong>
+      Penerapan pada instalasi nyata hanya boleh dilakukan oleh tenaga yang kompeten sesuai bidang kerja dan ketentuan yang berlaku.
+    </div>
+    <h3>Prompt siap salin untuk mengembangkan buku panduan</h3>
+    <p>Prompt lengkap untuk membuat atau menyunting naskah buku tersedia pada berkas <a href="PROMPT_BUKU_PANDUAN.txt">PROMPT_BUKU_PANDUAN.txt</a>. Prompt tersebut mencakup struktur bab, fitur aplikasi, arahan desain visual, akurasi teknis, dan batasan keselamatan.</p>
+    <pre hidden>Anda adalah penulis dokumentasi produk dan editor teknis berbahasa Indonesia.
+Buat buku panduan pengguna umum yang jelas, ramah pemula, akurat, dan siap
+ditata menjadi PDF untuk aplikasi “Electrical Wiring Studio — Panel Listrik
+&amp; Validasi PUIL”, sebuah aplikasi web untuk menggambar dan memvisualisasikan
+diagram panel listrik.
+
+TUJUAN PEMBACA
+Pengguna umum, operator, drafter pemula, dan pihak yang perlu membaca hasil
+gambar. Jangan mengasumsikan pembaca ahli kelistrikan.
+
+FITUR YANG BOLEH DIJELASKAN
+- Preset Distribusi 3 Fasa dan Kanvas Kosong.
+- Toolbar mode Pilih, Kabel, Hapus, Putar, Undo, Redo, Duplikat.
+- Banyak lembar; tambah, ganti nama, dan hapus lembar.
+- Pustaka komponen dengan pencarian (mis. MCB, MCCB, RCCB, RCBO, ELCB,
+  busbar, grounding, timer, terminal block, watt meter, fuse holder, label,
+  DIN Rail, dan batas panel).
+- Kanvas dengan zoom, Fit, geser, tema, fokus kanvas, layar penuh, dan peta mini.
+- Pengaturan warna/ketebalan visual kabel, kabel siku-siku, dan DIN Snap.
+- Panel properti, ringkasan beban, indikator temuan, dan pemeriksaan koneksi.
+- Autosave browser, simpan/muat proyek JSON, ekspor PDF/SVG/PNG, serta etiket.
+- Pintasan: V, W, X, R, Ctrl+D, Ctrl+Z, Ctrl+Y, Ctrl+0, Esc,
+  Delete/Backspace.
+
+STRUKTUR BUKU
+1. Sampul modern dan judul.
+2. Tentang aplikasi, sasaran pembaca, dan batas penggunaan.
+3. Daftar isi dan cara memakai panduan.
+4. Peta antarmuka: toolbar, status, sidebar komponen, kanvas, panel properti.
+5. Langkah mulai: akses, preset, zoom, navigasi, dan lembar kerja.
+6. Menambah, memilih, memindah, memutar, menggandakan, serta menghapus objek.
+7. Menggambar kabel dan mengatur tampilan jalur.
+8. Mengisi properti dan membaca ringkasan/indikator.
+9. Menyimpan, memuat, backup JSON, mengisi etiket, dan ekspor.
+10. Tutorial latihan sederhana yang hanya berfokus pada penggunaan UI.
+11. Tabel pintasan, tips, checklist, dan pemecahan masalah.
+12. Keselamatan, keterbatasan, glosarium singkat, dan penutup.
+
+VISUAL
+Rancang sampul premium bertema engineering: navy gelap, biru elektrik,
+cyan, aksen kuning; tampilkan ilustrasi panel, komponen, dan jalur kabel.
+Tambahkan gambar/diagram berlabel untuk (a) peta antarmuka, (b) alur kerja,
+(c) pemilihan komponen dan panel properti, (d) jalur kabel siku-siku,
+serta (e) pilihan format export. Beri caption, nomor gambar, dan teks
+alternatif. Gunakan tangkapan layar asli hanya bila tersedia dan mutakhir.
+Jika hanya ilustrasi, beri label “ilustrasi”, jangan mengaku sebagai screenshot.
+Gunakan tata letak konsisten, ruang putih, hierarki heading, nomor halaman,
+daftar isi, kotak tips/peringatan, dan kontras yang mudah dibaca.
+
+ATURAN AKURASI & KESELAMATAN
+- Jangan mengarang fitur, perintah, standar, hasil analisis, atau spesifikasi.
+- Jika detail UI tidak diketahui, tandai sebagai “perlu diverifikasi”.
+- Tegaskan bahwa fitur cek PUIL/koneksi hanya indikatif, bukan sertifikasi,
+  bukan validasi lengkap, dan bukan jaminan keselamatan.
+- Tegaskan bahwa aplikasi adalah alat gambar/visualisasi, bukan instruksi
+  instalasi; instalasi nyata harus ditangani tenaga kompeten sesuai ketentuan.
+- Jangan menampilkan kata sandi, token, rahasia, atau informasi akses.
+- Jelaskan login aplikasi tidak otomatis berarti login GitHub atau membuat
+  file GitHub Pages menjadi privat.
+- Jangan menyuruh pengguna mengerjakan instalasi bertegangan.
+
+GAYA & HASIL
+Gunakan bahasa Indonesia sederhana, kalimat aktif, langkah bernomor, contoh
+UI yang konkret, dan definisi singkat istilah teknis. Hindari klaim pemasaran
+berlebihan. Hasilkan naskah lengkap dengan caption gambar, teks alternatif,
+checklist, dan prompt bantuan troubleshooting. Akhiri dengan catatan bahwa
+isi buku harus diperiksa ulang terhadap versi website sebelum diterbitkan.</pre>
+    <h3>Catatan pembaruan</h3>
+    <p>Periksa kembali nama tombol, perilaku fitur, dan versi website sebelum menerbitkan atau membagikan edisi berikutnya. Ilustrasi dalam panduan ini menjelaskan tata letak dan alur fitur, bukan tangkapan layar persis.</p>
+    <div class="footer"><span>PANDUAN PENGGUNA · PENUTUP</span><span>14</span></div>
+  </section>
+</body>
+</html>

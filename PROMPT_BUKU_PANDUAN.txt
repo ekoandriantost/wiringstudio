@@ -1,0 +1,117 @@
+Bertindaklah sebagai penulis dokumentasi produk, editor teknis, dan desainer buku panduan. Buat buku panduan penggunaan berbahasa Indonesia untuk pengguna umum aplikasi berikut:
+
+Nama: Electrical Wiring Studio — Panel Listrik & Validasi PUIL
+Website: https://wiringstudio.github.io/wiringstudio/
+
+TUJUAN
+Buat panduan yang menarik, mudah dipahami pemula, dan benar-benar membantu pengguna mengenal antarmuka serta menggunakan fitur aplikasi. Periksa website secara langsung sebelum menulis. Jelaskan berdasarkan fitur yang benar-benar terlihat; jangan mengarang fungsi atau perilaku.
+
+FITUR YANG PERLU DIPERIKSA DAN DIJELASKAN
+- Preset Distribusi 3 Fasa dan Kanvas Kosong.
+- Toolbar Pilih, Kabel, Hapus, Putar, Undo, Redo, dan Duplikat.
+- Lembar gambar: memilih, menambah, mengganti nama, dan menghapus lembar.
+- Pencarian dan pustaka komponen, termasuk komponen proteksi, DIN Rail, batas panel, instrumen, serta label.
+- Kanvas: zoom, Fit, geser, tema, fokus kanvas, layar penuh, dan peta mini.
+- Pengaturan warna serta ketebalan visual kabel, kabel siku-siku, dan DIN Snap.
+- Panel properti, ringkasan beban, indikator temuan, dan pemeriksaan koneksi.
+- Autosave browser, simpan/muat proyek JSON, ekspor PDF/SVG/PNG, dan pengisian etiket.
+- Pintasan keyboard yang benar-benar tersedia di aplikasi.
+
+SUSUN BUKU DENGAN BAGIAN BERIKUT
+1. Sampul depan yang profesional dan menarik.
+2. Halaman judul, edisi/tanggal, dan cara menggunakan buku.
+3. Daftar isi.
+4. Pengenalan aplikasi, sasaran pengguna, serta batas penggunaan.
+5. Peta antarmuka dan penjelasan setiap area.
+6. Panduan memulai: preset, navigasi kanvas, zoom, dan lembar kerja.
+7. Panduan menambah, memilih, memindah, mengedit, memutar, menggandakan, serta menghapus objek.
+8. Panduan menggambar dan mengatur tampilan jalur kabel.
+9. Cara mengisi properti dan membaca ringkasan serta indikator pemeriksaan.
+10. Cara menyimpan, memuat, mencadangkan, dan mengekspor proyek.
+11. Tutorial latihan sederhana yang hanya mengajarkan penggunaan antarmuka.
+12. Pintasan keyboard, checklist sebelum membagikan gambar, dan pemecahan masalah.
+13. Glosarium istilah dan penutup.
+
+GAMBAR DAN DESAIN
+- Buat sampul bertema engineering yang modern dan keren, dengan warna navy, biru elektrik, cyan, dan aksen kuning.
+- Sertakan gambar tampilan aplikasi dan gambar fitur penting: peta antarmuka, pustaka komponen, kanvas, panel properti, pengawatan, pemeriksaan, serta pilihan ekspor.
+- Utamakan tangkapan layar asli dari website. Beri nomor gambar, caption, penanda/arahan yang jelas, dan teks alternatif.
+- Jika tidak dapat mengambil screenshot asli, buat ilustrasi antarmuka dan beri label “Ilustrasi”; jangan menyebutnya screenshot.
+- Gunakan tata letak yang konsisten, mudah dibaca, ramah pemula, dan siap dicetak/dijadikan PDF. Sertakan nomor halaman, judul bab, kotak tips/peringatan, serta ruang putih yang cukup.
+
+AKURASI DAN KESELAMATAN
+- Jangan menampilkan, menebak, atau meminta kata sandi, token, maupun informasi login.
+- Jangan menganggap login aplikasi sebagai login GitHub. Jangan menyatakan file di GitHub Pages bersifat privat.
+- Tegaskan berulang kali dengan bahasa yang wajar bahwa aplikasi adalah alat bantu menggambar dan memvisualisasikan diagram.
+- Pemeriksaan PUIL dan koneksi di aplikasi bersifat indikatif; bukan sertifikasi, bukan validasi teknik lengkap, dan bukan jaminan keselamatan.
+- Jangan menjadikan panduan sebagai instruksi pemasangan instalasi listrik. Rancangan nyata wajib ditinjau dan dikerjakan oleh tenaga kompeten sesuai peraturan dan standar yang berlaku.
+- Bila website tidak dapat dibuka atau suatu fitur tidak dapat dipastikan, jangan mengarang. Tandai sebagai “perlu diverifikasi” dan jelaskan bagian yang perlu saya lengkapi.
+
+HASIL AKHIR
+Buat naskah buku panduan lengkap, bukan sekadar kerangka. Tulis langkah-langkah dengan bahasa Indonesia sederhana dan contoh yang sesuai dengan aplikasi. Sertakan sampul, daftar isi, gambar/ilustrasi beserta caption, checklist, glosarium, dan halaman penutup. Jika bisa membuat file, siapkan versi PDF atau dokumen yang siap diekspor; jika tidak, berikan naskah terstruktur yang mudah dipindahkan ke Word atau Canva.Anda adalah penulis dokumentasi produk dan editor teknis berbahasa Indonesia.
+Buat buku panduan pengguna umum yang jelas, ramah pemula, akurat, dan siap
+ditata menjadi PDF untuk aplikasi “Electrical Wiring Studio — Panel Listrik
+& Validasi PUIL”, sebuah aplikasi web untuk menggambar dan memvisualisasikan
+diagram panel listrik.
+
+TUJUAN PEMBACA
+Pengguna umum, operator, drafter pemula, dan pihak yang perlu membaca hasil
+gambar. Jangan mengasumsikan pembaca ahli kelistrikan.
+
+FITUR YANG BOLEH DIJELASKAN
+- Preset Distribusi 3 Fasa dan Kanvas Kosong.
+- Toolbar mode Pilih, Kabel, Hapus, Putar, Undo, Redo, Duplikat.
+- Banyak lembar; tambah, ganti nama, dan hapus lembar.
+- Pustaka komponen dengan pencarian (mis. MCB, MCCB, RCCB, RCBO, ELCB,
+  busbar, grounding, timer, terminal block, watt meter, fuse holder, label,
+  DIN Rail, dan batas panel).
+- Kanvas dengan zoom, Fit, geser, tema, fokus kanvas, layar penuh, dan peta mini.
+- Pengaturan warna/ketebalan visual kabel, kabel siku-siku, dan DIN Snap.
+- Panel properti, ringkasan beban, indikator temuan, dan pemeriksaan koneksi.
+- Autosave browser, simpan/muat proyek JSON, ekspor PDF/SVG/PNG, serta etiket.
+- Pintasan: V, W, X, R, Ctrl+D, Ctrl+Z, Ctrl+Y, Ctrl+0, Esc,
+  Delete/Backspace.
+
+STRUKTUR BUKU
+1. Sampul modern dan judul.
+2. Tentang aplikasi, sasaran pembaca, dan batas penggunaan.
+3. Daftar isi dan cara memakai panduan.
+4. Peta antarmuka: toolbar, status, sidebar komponen, kanvas, panel properti.
+5. Langkah mulai: akses, preset, zoom, navigasi, dan lembar kerja.
+6. Menambah, memilih, memindah, memutar, menggandakan, serta menghapus objek.
+7. Menggambar kabel dan mengatur tampilan jalur.
+8. Mengisi properti dan membaca ringkasan/indikator.
+9. Menyimpan, memuat, backup JSON, mengisi etiket, dan ekspor.
+10. Tutorial latihan sederhana yang hanya berfokus pada penggunaan UI.
+11. Tabel pintasan, tips, checklist, dan pemecahan masalah.
+12. Keselamatan, keterbatasan, glosarium singkat, dan penutup.
+
+VISUAL
+Rancang sampul premium bertema engineering: navy gelap, biru elektrik,
+cyan, aksen kuning; tampilkan ilustrasi panel, komponen, dan jalur kabel.
+Tambahkan gambar/diagram berlabel untuk (a) peta antarmuka, (b) alur kerja,
+(c) pemilihan komponen dan panel properti, (d) jalur kabel siku-siku,
+serta (e) pilihan format export. Beri caption, nomor gambar, dan teks
+alternatif. Gunakan tangkapan layar asli hanya bila tersedia dan mutakhir.
+Jika hanya ilustrasi, beri label “ilustrasi”, jangan mengaku sebagai screenshot.
+Gunakan tata letak konsisten, ruang putih, hierarki heading, nomor halaman,
+daftar isi, kotak tips/peringatan, dan kontras yang mudah dibaca.
+
+ATURAN AKURASI & KESELAMATAN
+- Jangan mengarang fitur, perintah, standar, hasil analisis, atau spesifikasi.
+- Jika detail UI tidak diketahui, tandai sebagai “perlu diverifikasi”.
+- Tegaskan bahwa fitur cek PUIL/koneksi hanya indikatif, bukan sertifikasi,
+  bukan validasi lengkap, dan bukan jaminan keselamatan.
+- Tegaskan bahwa aplikasi adalah alat gambar/visualisasi, bukan instruksi
+  instalasi; instalasi nyata harus ditangani tenaga kompeten sesuai ketentuan.
+- Jangan menampilkan kata sandi, token, rahasia, atau informasi akses.
+- Jelaskan login aplikasi tidak otomatis berarti login GitHub atau membuat
+  file GitHub Pages menjadi privat.
+- Jangan menyuruh pengguna mengerjakan instalasi bertegangan.
+
+GAYA & HASIL
+Gunakan bahasa Indonesia sederhana, kalimat aktif, langkah bernomor, contoh
+UI yang konkret, dan definisi singkat istilah teknis. Hindari klaim pemasaran
+berlebihan. Hasilkan naskah lengkap dengan caption gambar, teks alternatif,
+checklist, dan prompt bantuan troubleshooting. Akhiri dengan catatan bahwa
+isi buku harus diperiksa ulang terhadap versi website sebelum diterbitkan.

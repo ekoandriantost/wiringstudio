@@ -463,6 +463,21 @@
     }
     .prop-input:focus, .prop-select:focus { border-color: var(--accent); }
     .prop-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .prop-mode-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 3px;
+      border: 1px solid var(--border-subtle); border-radius: 999px; background: #111827;
+    }
+    .prop-mode-tab {
+      min-width: 0; padding: 6px 3px; border: 0; border-radius: 999px;
+      background: transparent; color: var(--text-muted); font: inherit; font-size: 9.5px; white-space: nowrap; cursor: pointer;
+    }
+    .prop-mode-tab.active { background: #334155; color: #f8fafc; font-weight: 700; }
+    .prop-textarea {
+      width: 100%; min-height: 82px; resize: vertical; padding: 8px; border-radius: 6px;
+      border: 1px solid var(--border-strong); background: #111827; color: #f8fafc;
+      font: inherit; font-size: 11.5px; line-height: 1.45;
+    }
+    .prop-textarea:focus { outline: none; border-color: var(--accent); }
     .calc-box {
       background: #111827; border: 1px solid var(--border-subtle);
       border-radius: 8px; padding: 8px; display: flex; flex-direction: column; gap: 5px;
@@ -636,6 +651,7 @@
         <span id="autosaveStatus" class="phase-chip" title="Draf disimpan otomatis di browser ini">Auto: aktif</span>
         <input id="fileJsonInput" type="file" accept=".json" style="display:none;" />
         <button id="btnOpenExport" class="btn success" title="Pilih Format Export (PDF, SVG, PNG)">⬇️ Export ▾</button>
+        <button id="btnPanduan" class="btn" title="Buka Buku Panduan Pengguna">📖 Panduan</button>
         <button id="btnLogout" class="btn danger" title="Keluar dari Sesi">🚪 Keluar</button>
       </div>
     </header>
@@ -673,13 +689,13 @@
       <aside class="sidebar" id="componentsSidebar">
         <input id="compSearch" class="search-box" type="text" placeholder="🔍 Cari komponen (MCB, RCBO, Timer)..." />
 
-        <!-- KATEGORI 1: PROTEKSI & PANEL -->
+        <!-- KATEGORI 1: PROTEKSI 1 FASA (1P & 2P) -->
         <div>
           <div class="cat-header">
-            <span>1. Proteksi &amp; Panel</span>
-            <span class="cat-badge">17 Item</span>
+            <span>1. Proteksi 1P &amp; 2P</span>
+            <span class="cat-badge">4 Item</span>
           </div>
-          <div class="palette-grid" id="paletteGrid">
+          <div class="palette-grid" id="paletteGrid1P">
 
             <button class="comp-card" data-add="mcb1p" data-search="mcb 1p 1 pole 1 fasa acti9 ic60n schneider breaker">
               <div class="comp-thumb">
@@ -716,6 +732,72 @@
               <span class="comp-name">MCB 2P</span>
               <span class="comp-sub">Domae • 2 Pole</span>
             </button>
+
+            <button class="comp-card" data-add="rccb2p" data-search="rccb 2p elcb iid schneider 30ma arus bocor">
+              <div class="comp-thumb">
+                <svg viewBox="0 0 46 58" width="30" height="36">
+                  <rect x="18" y="0" width="10" height="3.5" rx="1" fill="#facc15"/>
+                  <rect x="3" y="3" width="40" height="52" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+                  <text x="8" y="11" font-size="5" font-weight="800" fill="#2563eb">N</text>
+                  <circle cx="16" cy="9" r="2.6" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8"/>
+                  <circle cx="33" cy="9" r="2.6" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8"/>
+                  <rect x="9" y="21" width="9" height="5" rx="1" fill="#e2e8f0" stroke="#64748b" stroke-width="0.8"/>
+                  <text x="31" y="24" text-anchor="middle" font-size="4.4" font-weight="800" fill="#009530">iID</text>
+                  <rect x="10" y="36" width="26" height="7" rx="1.5" fill="#334155"/>
+                  <circle cx="16" cy="49.5" r="2.6" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8"/>
+                  <circle cx="33" cy="49.5" r="2.6" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8"/>
+                </svg>
+              </div>
+              <span class="comp-name">RCCB 2P</span>
+              <span class="comp-sub">Acti9 iID • 30mA</span>
+            </button>
+
+            <button class="comp-card" data-add="rcbo2p" data-search="rcbo 2p mcb rcd schneider acti9 30ma overload bocor">
+              <div class="comp-thumb">
+                <svg viewBox="0 0 46 58" width="30" height="36">
+                  <rect x="18" y="0" width="10" height="3.5" rx="1" fill="#facc15"/>
+                  <rect x="3" y="3" width="40" height="52" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+                  <circle cx="14" cy="9" r="2.6" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8"/>
+                  <circle cx="32" cy="9" r="2.6" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8"/>
+                  <rect x="8" y="21" width="9" height="5" rx="1" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+                  <text x="30" y="24.5" text-anchor="middle" font-size="4.2" font-weight="800" fill="#009530">RCBO</text>
+                  <rect x="10" y="36" width="26" height="7" rx="1.5" fill="#334155"/>
+                  <circle cx="14" cy="49.5" r="2.6" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8"/>
+                  <circle cx="32" cy="49.5" r="2.6" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8"/>
+                </svg>
+              </div>
+              <span class="comp-name">RCBO 2P</span>
+              <span class="comp-sub">MCB + RCD 30mA</span>
+            </button>
+            <button class="comp-card" data-add="spd1p" data-search="spd surge protective device penangkal petir arrester tomzn tov1 1p 2p 40ka">
+              <div class="comp-thumb">
+                <svg viewBox="0 0 46 58" width="30" height="36">
+                  <rect x="3" y="3" width="40" height="52" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+                  <circle cx="14" cy="9" r="2.6" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8"/>
+                  <circle cx="32" cy="9" r="2.6" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8"/>
+                  <rect x="4" y="15" width="18" height="30" rx="1.5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+                  <rect x="24" y="15" width="18" height="30" rx="1.5" fill="#2563eb"/>
+                  <rect x="8" y="25" width="10" height="4.5" rx="1" fill="#16a34a"/>
+                  <rect x="27" y="25" width="12" height="4.5" rx="1" fill="#ffffff"/>
+                  <text x="33" y="28.3" text-anchor="middle" font-size="3.2" font-weight="800" fill="#0f172a">N-PE</text>
+                  <text x="13" y="38" text-anchor="middle" font-size="3.5" font-weight="800" fill="#1e293b">TOV1</text>
+                  <text x="33" y="38" text-anchor="middle" font-size="3.5" font-weight="800" fill="#ffffff">40kA</text>
+                  <circle cx="32" cy="49.5" r="2.6" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8"/>
+                </svg>
+              </div>
+              <span class="comp-name">SPD 1P+N</span>
+              <span class="comp-sub">TOMZN • 40kA</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- KATEGORI 2: PROTEKSI & DAYA 3 FASA (3P & 4P) -->
+        <div>
+          <div class="cat-header">
+            <span>2. Proteksi &amp; Daya 3P</span>
+            <span class="cat-badge">4 Item</span>
+          </div>
+          <div class="palette-grid" id="paletteGrid3P">
 
             <button class="comp-card" data-add="mcb3p" data-search="mcb 3p 3 pole 3 fasa domae schneider breaker c16 c32 c63">
               <div class="comp-thumb">
@@ -756,43 +838,6 @@
               <span class="comp-sub">Main Breaker</span>
             </button>
 
-            <button class="comp-card" data-add="rccb2p" data-search="rccb 2p elcb iid schneider 30ma arus bocor">
-              <div class="comp-thumb">
-                <svg viewBox="0 0 46 58" width="30" height="36">
-                  <rect x="18" y="0" width="10" height="3.5" rx="1" fill="#facc15"/>
-                  <rect x="3" y="3" width="40" height="52" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-                  <text x="8" y="11" font-size="5" font-weight="800" fill="#2563eb">N</text>
-                  <circle cx="16" cy="9" r="2.6" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8"/>
-                  <circle cx="33" cy="9" r="2.6" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8"/>
-                  <rect x="9" y="21" width="9" height="5" rx="1" fill="#e2e8f0" stroke="#64748b" stroke-width="0.8"/>
-                  <text x="31" y="24" text-anchor="middle" font-size="4.4" font-weight="800" fill="#009530">iID</text>
-                  <rect x="10" y="36" width="26" height="7" rx="1.5" fill="#334155"/>
-                  <circle cx="16" cy="49.5" r="2.6" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8"/>
-                  <circle cx="33" cy="49.5" r="2.6" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8"/>
-                </svg>
-              </div>
-              <span class="comp-name">RCCB 2P</span>
-              <span class="comp-sub">Acti9 iID • 30mA</span>
-            </button>
-
-            <button class="comp-card" data-add="rcbo2p" data-search="rcbo 2p mcb rcd schneider acti9 30ma overload bocor">
-              <div class="comp-thumb">
-                <svg viewBox="0 0 46 58" width="30" height="36">
-                  <rect x="18" y="0" width="10" height="3.5" rx="1" fill="#facc15"/>
-                  <rect x="3" y="3" width="40" height="52" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-                  <circle cx="14" cy="9" r="2.6" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8"/>
-                  <circle cx="32" cy="9" r="2.6" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8"/>
-                  <rect x="8" y="21" width="9" height="5" rx="1" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
-                  <text x="30" y="24.5" text-anchor="middle" font-size="4.2" font-weight="800" fill="#009530">RCBO</text>
-                  <rect x="10" y="36" width="26" height="7" rx="1.5" fill="#334155"/>
-                  <circle cx="14" cy="49.5" r="2.6" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8"/>
-                  <circle cx="32" cy="49.5" r="2.6" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8"/>
-                </svg>
-              </div>
-              <span class="comp-name">RCBO 2P</span>
-              <span class="comp-sub">MCB + RCD 30mA</span>
-            </button>
-
             <button class="comp-card" data-add="elcb4p" data-search="elcb rccb 4p 3 fasa arus bocor 30ma 300ma">
               <div class="comp-thumb">
                 <svg viewBox="0 0 60 58" width="36" height="36">
@@ -806,6 +851,30 @@
               <span class="comp-name">ELCB 4P</span>
               <span class="comp-sub">3 Fasa + Netral</span>
             </button>
+
+            <button class="comp-card" data-add="transformer3p" data-search="trafo daya transformer 3 phasa 3 phase 50 2000 kva">
+              <div class="comp-thumb">
+                <svg viewBox="0 0 72 52" width="42" height="30">
+                  <rect x="3" y="3" width="66" height="42" rx="5" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+                  <text x="36" y="15" text-anchor="middle" font-size="7" font-weight="800" fill="#0f172a">TRAFO 3~</text>
+                  <path d="M17 28c0-6 7-6 7 0s7 6 7 0m-14 0c0 6 7 6 7 0s7-6 7 0M34 28c0-6 7-6 7 0s7 6 7 0m-14 0c0 6 7 6 7 0s7-6 7 0M51 28c0-6 7-6 7 0s7 6 7 0m-14 0c0 6 7 6 7 0s7-6 7 0" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+                  <line x1="13" y1="49" x2="59" y2="49" stroke="#334155" stroke-width="2"/>
+                </svg>
+              </div>
+              <span class="comp-name">Trafo Daya 3 Phasa</span>
+              <span class="comp-sub">50–2000 kVA • Auto mode</span>
+            </button>
+
+          </div>
+        </div>
+
+        <!-- KOMPONEN PANEL, INSTRUMEN & TATA LETAK (DI LUAR KATEGORI PROTEKSI) -->
+        <div>
+          <div class="cat-header">
+            <span>Panel &amp; Aksesoris</span>
+            <span class="cat-badge">10 Item</span>
+          </div>
+          <div class="palette-grid" id="paletteGridOther">
 
             <button class="comp-card" data-add="din_socket" data-search="stop kontak din rail schneider a9a15310 socket colokan 16a">
               <div class="comp-thumb">
@@ -849,6 +918,22 @@
               <span class="comp-sub">Terminal PE</span>
             </button>
 
+            <button class="comp-card" data-add="terminal_block" data-search="terminal block strip barrier 8 way baut sambungan">
+              <div class="comp-thumb">
+                <svg viewBox="0 0 64 36" width="38" height="24">
+                  <rect x="2" y="4" width="60" height="28" rx="2.5" fill="#18181b" stroke="#52525b" stroke-width="1.4"/>
+                  <rect x="6" y="15" width="52" height="6" fill="#f1f5f9"/>
+                  <line x1="17" y1="4" x2="17" y2="32" stroke="#09090b" stroke-width="2"/>
+                  <line x1="32" y1="4" x2="32" y2="32" stroke="#09090b" stroke-width="2"/>
+                  <line x1="47" y1="4" x2="47" y2="32" stroke="#09090b" stroke-width="2"/>
+                  <circle cx="11" cy="10" r="2.5" fill="#cbd5e1"/><circle cx="24.5" cy="10" r="2.5" fill="#cbd5e1"/><circle cx="39.5" cy="10" r="2.5" fill="#cbd5e1"/><circle cx="53" cy="10" r="2.5" fill="#cbd5e1"/>
+                  <circle cx="11" cy="26" r="2.5" fill="#cbd5e1"/><circle cx="24.5" cy="26" r="2.5" fill="#cbd5e1"/><circle cx="39.5" cy="26" r="2.5" fill="#cbd5e1"/><circle cx="53" cy="26" r="2.5" fill="#cbd5e1"/>
+                </svg>
+              </div>
+              <span class="comp-name">Terminal Block</span>
+              <span class="comp-sub">Strip 8-Way</span>
+            </button>
+
             <button class="comp-card" data-add="timer_panasonic" data-search="timer din rail panasonic tb38809ne7 tb 38809 time switch jam otomatis" style="grid-column: span 2;">
               <div class="comp-thumb">
                 <svg viewBox="0 0 54 58" width="34" height="36">
@@ -868,22 +953,6 @@
               <span class="comp-sub">TB 38809NE7 • S1-S2 / L2-L1</span>
             </button>
 
-            <button class="comp-card" data-add="terminal_block" data-search="terminal block strip barrier 8 way baut sambungan">
-              <div class="comp-thumb">
-                <svg viewBox="0 0 64 36" width="38" height="24">
-                  <rect x="2" y="4" width="60" height="28" rx="2.5" fill="#18181b" stroke="#52525b" stroke-width="1.4"/>
-                  <rect x="6" y="15" width="52" height="6" fill="#f1f5f9"/>
-                  <line x1="17" y1="4" x2="17" y2="32" stroke="#09090b" stroke-width="2"/>
-                  <line x1="32" y1="4" x2="32" y2="32" stroke="#09090b" stroke-width="2"/>
-                  <line x1="47" y1="4" x2="47" y2="32" stroke="#09090b" stroke-width="2"/>
-                  <circle cx="11" cy="10" r="2.5" fill="#cbd5e1"/><circle cx="24.5" cy="10" r="2.5" fill="#cbd5e1"/><circle cx="39.5" cy="10" r="2.5" fill="#cbd5e1"/><circle cx="53" cy="10" r="2.5" fill="#cbd5e1"/>
-                  <circle cx="11" cy="26" r="2.5" fill="#cbd5e1"/><circle cx="24.5" cy="26" r="2.5" fill="#cbd5e1"/><circle cx="39.5" cy="26" r="2.5" fill="#cbd5e1"/><circle cx="53" cy="26" r="2.5" fill="#cbd5e1"/>
-                </svg>
-              </div>
-              <span class="comp-name">Terminal Block</span>
-              <span class="comp-sub">Strip 8-Way</span>
-            </button>
-
             <button class="comp-card" data-add="watt_meter" data-search="watt meter kwh meter volt ampere tomzn din rail digital">
               <div class="comp-thumb">
                 <svg viewBox="0 0 46 58" width="30" height="36">
@@ -901,7 +970,7 @@
               <span class="comp-sub">TOMZN • V/A/W/kWh</span>
             </button>
 
-            <button class="comp-card" data-add="fuse_holder" data-search="fuse holder sekring din rail fort rt18 32x 10x38 32a" style="grid-column: span 2;">
+            <button class="comp-card" data-add="fuse_holder" data-search="fuse holder sekring din rail fort rt18 32x 10x38 32a">
               <div class="comp-thumb">
                 <svg viewBox="0 0 38 58" width="24" height="36">
                   <rect x="7" y="2" width="24" height="54" rx="2.5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
@@ -1191,6 +1260,25 @@
 
   <div id="toast"></div>
 
+  <!-- ================= MODAL BUKU PANDUAN ================= -->
+  <div id="panduanModal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Buku Panduan Pengguna">
+    <div class="modal-card" style="max-width: 900px; max-height: 95vh;">
+      <div class="modal-header">
+        <div class="modal-title">📖 Buku Panduan Pengguna</div>
+        <button id="btnClosePanduan" class="btn danger" title="Tutup panduan">✕ Tutup</button>
+      </div>
+      <div id="panduanContent" style="padding: 16px; overflow-y: auto; max-height: 75vh; font-size: 13px; line-height: 1.6; color: var(--text-main); background: #0f172a; border-radius: 0 0 12px 12px;">
+        <div style="padding: 24px; text-align: center; color: var(--text-muted);">
+          Memuat panduan...
+        </div>
+      </div>
+      <div style="padding: 12px 16px; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; font-size: 10.5px; color: var(--text-muted);">
+        <span>Electrical Wiring Studio · Panduan Pengguna</span>
+        <span>Edisi 1.1 · Desember 2026</span>
+      </div>
+    </div>
+  </div>
+
   <script>
     (() => {
       "use strict";
@@ -1214,6 +1302,7 @@
       };
 
       const PHASE_COLORS = { R: "#111827", S: "#92400e", T: "#64748b", "3P": "#2563eb" };
+      const TRANSFORMER_KVA_PRESETS = [50, 63, 100, 125, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000];
 
       const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -1250,6 +1339,15 @@
             { id: "out1", x: 25, y: 128 }, { id: "out2", x: 55, y: 128 }, { id: "out3", x: 85, y: 128 }
           ]
         },
+        transformer3p: {
+          label: "Trafo Daya 3 Phasa", width: 240, height: 140,
+          dinMount: false, isTransformer: true, poles: 3,
+          terminals: [
+            { id: "L1", x: 20, y: 130 }, { id: "L2", x: 70, y: 130 },
+            { id: "L3", x: 120, y: 130 }, { id: "N", x: 170, y: 130 },
+            { id: "PE", x: 220, y: 130 }
+          ]
+        },
         rccb2p: {
           label: "RCCB 2P (Acti9 iID)", width: 70, height: 110,
           dinMount: true, hasRcd: true, poles: 2,
@@ -1264,6 +1362,15 @@
           terminals: [
             { id: "N_in", x: 20, y: 10 }, { id: "L_in", x: 50, y: 10 },
             { id: "N_out", x: 20, y: 100 }, { id: "L_out", x: 50, y: 100 }
+          ]
+        },
+        spd1p: {
+          label: "SPD 1P+N (TOMZN TOV1-C)", width: 70, height: 110,
+          dinMount: true, isSpd: true, poles: 2,
+          terminals: [
+            { id: "L", x: 20, y: 10 },
+            { id: "PE", x: 50, y: 10 },
+            { id: "N", x: 50, y: 100 }
           ]
         },
         elcb4p: {
@@ -1362,7 +1469,10 @@
         isExporting: false,
         nextId: 1,
         wireSeq: 1,
-        puilResult: { issues: [], byComp: {}, phaseW: { R: 0, S: 0, T: 0 }, totalW: 0, imbalance: 0 },
+        puilResult: {
+          issues: [], byComp: {}, phaseW: { R: 0, S: 0, T: 0 },
+          phaseVA: { R: 0, S: 0, T: 0 }, totalVA: 0, totalW: 0, imbalance: 0
+        },
         titleBlock: {
           useEtiket: true,
           paperSize: "A4",
@@ -1799,15 +1909,24 @@
         return COMP_DEFS[type] || COMP_DEFS.mcb1p;
       }
 
-      function getLabelWidth(text) {
-        const len = (text || "").length;
-        return Math.max(80, snap(len * 7.5 + 32, 10));
+      function getLabelWidth(text, fontSize = 12) {
+        const lines = String(text || "").split(/\r?\n/);
+        const longestLine = Math.max(...lines.map((line) => line.length), 0);
+        return Math.max(80, snap(longestLine * 7.5 * (fontSize / 12) + 32, 10));
+      }
+
+      function getLabelHeight(text, fontSize = 12) {
+        return Math.max(32, String(text || "").split(/\r?\n/).length * fontSize * 1.35 + 14);
       }
 
       function getCompSize(comp) {
         const def = getDef(comp.type);
         if (comp.type === "label") {
-          return { width: getLabelWidth(comp.label), height: def.height };
+          const fontSize = Number(comp.labelFontSize) || 12;
+          return {
+            width: getLabelWidth(comp.label, fontSize),
+            height: getLabelHeight(comp.label, fontSize)
+          };
         }
         return { width: def.width, height: def.height };
       }
@@ -1859,6 +1978,228 @@
           }
         }
         return list;
+      }
+
+      function getConnectedTerminalIds(comp) {
+        const terminals = getComponentTerminalPositions(comp);
+        const allTerminals = getAllTerminalPoints();
+        const wires = state.wires.filter((wire) => wire.points && wire.points.length >= 2);
+        const endpoints = (wire) => [wire.points[0], wire.points[wire.points.length - 1]];
+        const connected = new Set();
+
+        function pointToSegmentDistance(point, start, end) {
+          const dx = end.x - start.x;
+          const dy = end.y - start.y;
+          const lengthSquared = dx * dx + dy * dy;
+          if (lengthSquared === 0) return Math.hypot(point.x - start.x, point.y - start.y);
+          const progress = Math.max(0, Math.min(1, ((point.x - start.x) * dx + (point.y - start.y) * dy) / lengthSquared));
+          return Math.hypot(point.x - (start.x + progress * dx), point.y - (start.y + progress * dy));
+        }
+
+        for (const terminal of terminals) {
+          const queue = wires.filter((wire) =>
+            endpoints(wire).some((point) => Math.hypot(point.x - terminal.x, point.y - terminal.y) <= 14)
+          );
+          const visited = new Set();
+          let reachesAnotherComponent = false;
+
+          while (queue.length && !reachesAnotherComponent) {
+            const wire = queue.shift();
+            if (visited.has(wire.id)) continue;
+            visited.add(wire.id);
+
+            for (const endpoint of endpoints(wire)) {
+              if (allTerminals.some((other) =>
+                other.compId !== comp.id && Math.hypot(endpoint.x - other.x, endpoint.y - other.y) <= 14
+              )) {
+                reachesAnotherComponent = true;
+                break;
+              }
+
+              for (const otherWire of wires) {
+                if (otherWire.id === wire.id || visited.has(otherWire.id)) continue;
+                const touchesOther = endpoints(otherWire).some((otherEndpoint) =>
+                  Math.hypot(endpoint.x - otherEndpoint.x, endpoint.y - otherEndpoint.y) <= 8
+                );
+                const joinsSegment = otherWire.points.slice(1).some((point, index) =>
+                  pointToSegmentDistance(endpoint, otherWire.points[index], point) <= 4
+                );
+                if (touchesOther || joinsSegment) queue.push(otherWire);
+              }
+            }
+          }
+
+          if (reachesAnotherComponent) connected.add(terminal.id);
+        }
+
+        return connected;
+      }
+
+      function getTransformerConnection(comp) {
+        const connectedTerminals = getConnectedTerminalIds(comp);
+        const phases = ["L1", "L2", "L3"].filter((phase) => connectedTerminals.has(phase));
+        if (phases.length === 3) return { mode: "threePhase", phases, neutralConnected: connectedTerminals.has("N") };
+        if (phases.length === 1 && connectedTerminals.has("N")) {
+          return { mode: "singlePhase", phases, phase: phases[0], neutralConnected: true };
+        }
+        if (phases.length === 0 && !connectedTerminals.has("N")) {
+          return { mode: "unconnected", phases, neutralConnected: false };
+        }
+        return { mode: "incomplete", phases, neutralConnected: connectedTerminals.has("N") };
+      }
+
+      function getLabelMode(comp) {
+        if (comp.labelMode) return comp.labelMode;
+        return Number(comp.loadAmp) > 0 || Number(comp.loadWatt) > 0 || Number(comp.protectionA) > 0
+          ? "active"
+          : "annotation";
+      }
+
+      function getLabelOperatingVoltage(comp) {
+        if (!comp.loadVoltageAuto && Number(comp.loadVoltage) > 0) return Number(comp.loadVoltage);
+        return getLabelPhase(comp) === "3P" ? 400 : 230;
+      }
+
+      function getLabelPhase(comp) {
+        const breakers = getConnectedBreakersForLabel(comp);
+        const linkedPhase = breakers.length === 1
+          ? breakers[0].phase || (getDef(breakers[0].type).poles >= 3 ? "3P" : "R")
+          : null;
+        if (comp.phaseManual) return comp.phase || "R";
+        if (comp.phase && comp.phase !== "R") return comp.phase;
+        if (linkedPhase && linkedPhase !== "R") return linkedPhase;
+        return comp.phase || linkedPhase || "R";
+      }
+
+      function getLabelPowerFactor(comp) {
+        return Math.max(0.1, Math.min(1, Number(comp.powerFactor) || 0.85));
+      }
+
+      function getLabelLoadEntryMode(comp) {
+        return comp.loadEntryMode || (Number(comp.loadAmp) > 0 ? "current" : "power");
+      }
+
+      function getLabelLoadCurrent(comp) {
+        const watt = Number(comp.loadWatt) || 0;
+        const enteredAmp = Number(comp.loadAmp) || 0;
+        if (getLabelLoadEntryMode(comp) === "current" && enteredAmp > 0) return enteredAmp;
+        const phaseFactor = getLabelPhase(comp) === "3P" ? Math.sqrt(3) : 1;
+        if (watt > 0) return watt / (phaseFactor * getLabelOperatingVoltage(comp) * getLabelPowerFactor(comp));
+        if (enteredAmp > 0) return enteredAmp;
+        return watt / (phaseFactor * getLabelOperatingVoltage(comp) * getLabelPowerFactor(comp));
+      }
+
+      function getLabelLoadWatt(comp) {
+        const enteredWatt = Number(comp.loadWatt) || 0;
+        const phaseFactor = getLabelPhase(comp) === "3P" ? Math.sqrt(3) : 1;
+        if (getLabelLoadEntryMode(comp) === "power" && enteredWatt > 0) return enteredWatt;
+        if (getLabelLoadEntryMode(comp) === "power" && Number(comp.loadAmp) > 0) {
+          return phaseFactor * getLabelOperatingVoltage(comp) * getLabelLoadCurrent(comp) * getLabelPowerFactor(comp);
+        }
+        return phaseFactor * getLabelOperatingVoltage(comp) * getLabelLoadCurrent(comp) * getLabelPowerFactor(comp);
+      }
+
+      function getConnectedBreakersForLabel(label) {
+        const labelTerminal = getAllTerminalPoints().find((point) =>
+          point.compId === label.id && point.termId === "p"
+        );
+        if (!labelTerminal) return [];
+
+        const wires = state.wires.filter((wire) => wire.points && wire.points.length >= 2);
+        const endpoints = (wire) => [wire.points[0], wire.points[wire.points.length - 1]];
+        const startWires = wires.filter((wire) =>
+          endpoints(wire).some((point) => Math.hypot(point.x - labelTerminal.x, point.y - labelTerminal.y) <= 14)
+        );
+        const queue = startWires.slice();
+        const visited = new Set();
+        const connectedBreakers = new Map();
+        const componentTerminals = getAllTerminalPoints();
+
+        function pointToSegmentDistance(point, start, end) {
+          const dx = end.x - start.x;
+          const dy = end.y - start.y;
+          const lengthSquared = dx * dx + dy * dy;
+          if (lengthSquared === 0) return Math.hypot(point.x - start.x, point.y - start.y);
+          const progress = Math.max(0, Math.min(1, ((point.x - start.x) * dx + (point.y - start.y) * dy) / lengthSquared));
+          return Math.hypot(point.x - (start.x + progress * dx), point.y - (start.y + progress * dy));
+        }
+
+        while (queue.length) {
+          const wire = queue.shift();
+          if (visited.has(wire.id)) continue;
+          visited.add(wire.id);
+
+          for (const endpoint of endpoints(wire)) {
+            for (const terminal of componentTerminals) {
+              if (terminal.compId === label.id || !/out/i.test(terminal.termId) ||
+                Math.hypot(endpoint.x - terminal.x, endpoint.y - terminal.y) > 14) continue;
+              const component = state.components.find((item) => item.id === terminal.compId);
+              if (component && getDef(component.type).isBreaker) connectedBreakers.set(component.id, component);
+            }
+
+            for (const otherWire of wires) {
+              if (otherWire.id === wire.id || visited.has(otherWire.id)) continue;
+              const touchesOther = endpoints(otherWire).some((otherEndpoint) =>
+                Math.hypot(endpoint.x - otherEndpoint.x, endpoint.y - otherEndpoint.y) <= 8
+              );
+              const joinsSegment = otherWire.points.slice(1).some((point, index) =>
+                pointToSegmentDistance(endpoint, otherWire.points[index], point) <= 4
+              );
+              if (touchesOther || joinsSegment) queue.push(otherWire);
+            }
+          }
+        }
+
+        return Array.from(connectedBreakers.values());
+      }
+
+      function getActiveLabelsByBreaker() {
+        const byBreaker = new Map();
+        for (const label of state.components) {
+          if (!getDef(label.type).isLabel || getLabelMode(label) !== "active") continue;
+          const breakers = getConnectedBreakersForLabel(label);
+          if (breakers.length !== 1) continue;
+          const breakerId = breakers[0].id;
+          if (!byBreaker.has(breakerId)) byBreaker.set(breakerId, []);
+          byBreaker.get(breakerId).push(label);
+        }
+        return byBreaker;
+      }
+
+      function getLabelProtectionRating(label) {
+        const breakers = getConnectedBreakersForLabel(label);
+        return breakers.length === 1
+          ? Number(breakers[0].ratingA) || 0
+          : Number(label.protectionA) || 0;
+      }
+
+      function getBreakerLoadCurrent(breaker, labels) {
+        if (!labels || labels.length === 0) return calcLoadCurrent(breaker);
+        const def = getDef(breaker.type);
+        if (def.poles < 3 && breaker.phase !== "3P") {
+          return labels.reduce((sum, label) => sum + getLabelLoadCurrent(label), 0);
+        }
+        const phaseCurrent = { R: 0, S: 0, T: 0 };
+        for (const label of labels) {
+          const current = getLabelLoadCurrent(label);
+          const phase = getLabelPhase(label);
+          if (phase === "3P") {
+            phaseCurrent.R += current;
+            phaseCurrent.S += current;
+            phaseCurrent.T += current;
+          } else if (phaseCurrent[phase] !== undefined) {
+            phaseCurrent[phase] += current;
+          } else {
+            phaseCurrent.R += current;
+          }
+        }
+        return Math.max(phaseCurrent.R, phaseCurrent.S, phaseCurrent.T);
+      }
+
+      function getIncomingSourceCurrent(sourceVoltage, phaseVA, totalVA) {
+        return sourceVoltage >= 300
+          ? Math.max(phaseVA.R, phaseVA.S, phaseVA.T) / (sourceVoltage / Math.sqrt(3))
+          : totalVA / sourceVoltage;
       }
 
       function findNearestTerminal(x, y, maxDist = 14) {
@@ -2322,17 +2663,51 @@
       function calcLoadCurrent(comp) {
         const watt = Number(comp.loadWatt) || 0;
         if (watt <= 0) return 0;
-        const cosPhi = 0.85;
-        if (comp.phase === "3P" || getDef(comp.type).poles >= 3) {
-          return watt / (Math.sqrt(3) * 380 * cosPhi);
+        const threePhase = comp.phase === "3P" || getDef(comp.type).poles >= 3;
+        const voltage = Number(comp.loadVoltage) || (threePhase ? 400 : 230);
+        const cosPhi = getLabelPowerFactor(comp);
+        return watt / ((threePhase ? Math.sqrt(3) : 1) * voltage * cosPhi);
+      }
+
+      function getTransformerRatedValues(comp, connection) {
+        const capacityKva = Math.max(50, Math.min(2000, Number(comp.capacityKva) || 50));
+        const ukPercent = Math.max(1, Math.min(20, Number(comp.ukPercent) || 6));
+        const singlePhase = connection.mode === "singlePhase";
+        const nominalCurrentA = singlePhase
+          ? capacityKva * 1000 / (3 * 230)
+          : capacityKva * 1000 / (Math.sqrt(3) * 400);
+        return {
+          capacityKva,
+          ukPercent,
+          availableSinglePhaseKva: capacityKva / 3,
+          nominalCurrentA,
+          shortCircuitCurrentKa: nominalCurrentA * 100 / ukPercent / 1000
+        };
+      }
+
+      function getTransformerNeutralCurrent(connection, phaseCurrent) {
+        if (connection.mode === "singlePhase") {
+          const phase = { L1: "R", L2: "S", L3: "T" }[connection.phase];
+          return phaseCurrent[phase] || 0;
         }
-        return watt / (220 * cosPhi);
+        if (connection.mode !== "threePhase") return null;
+        const { R, S, T } = phaseCurrent;
+        return Math.sqrt(Math.max(0, R * R + S * S + T * T - R * S - S * T - T * R));
       }
 
       function runPuilAnalysis() {
         const issues = [];
         const byComp = {};
         const phaseW = { R: 0, S: 0, T: 0 };
+        const phaseVA = { R: 0, S: 0, T: 0 };
+        let totalVA = 0;
+        const activeLabelsByBreaker = getActiveLabelsByBreaker();
+        const activeLabels = state.components.filter((comp) =>
+          getDef(comp.type).isLabel && getLabelMode(comp) === "active"
+        );
+        const incomingLabels = state.components.filter((comp) =>
+          getDef(comp.type).isLabel && getLabelMode(comp) === "incoming"
+        );
         let hasRcdProtection = false;
         let hasGround = false;
         let loadCircuitCount = 0;
@@ -2342,19 +2717,47 @@
           if (def.hasRcd) hasRcdProtection = true;
           if (def.isGround) hasGround = true;
 
-          const watt = Number(comp.loadWatt) || 0;
+          if (def.isTransformer) {
+            const connection = getTransformerConnection(comp);
+            if (connection.mode === "incomplete") {
+              issues.push({
+                level: "warn", compId: comp.id,
+                title: `${comp.label || def.label}: Sambungan fasa belum lengkap`,
+                desc: "Hubungkan L1, L2, L3 untuk mode 3 fasa, atau tepat satu fasa bersama N untuk mode 1 fasa 230 V."
+              });
+              byComp[comp.id] = "warn";
+            }
+          }
+
+          if (def.isLabel && getLabelMode(comp) !== "active") continue;
+          const linkedLabels = activeLabelsByBreaker.get(comp.id) || [];
+          const watt = def.isLabel
+            ? getLabelLoadWatt(comp)
+            : def.isBreaker && linkedLabels.length
+              ? 0
+              : Number(comp.loadWatt) || 0;
           if (watt > 0) {
-            if (comp.phase === "3P" || def.poles >= 3) {
+            const phase = def.isLabel ? getLabelPhase(comp) : comp.phase || "R";
+            const apparentVA = watt / getLabelPowerFactor(comp);
+            totalVA += apparentVA;
+            if (phase === "3P" || (!def.isLabel && def.poles >= 3)) {
               const perPhase = watt / 3;
+              const perPhaseVA = apparentVA / 3;
               phaseW.R += perPhase;
               phaseW.S += perPhase;
               phaseW.T += perPhase;
-            } else if (comp.phase === "S") {
+              phaseVA.R += perPhaseVA;
+              phaseVA.S += perPhaseVA;
+              phaseVA.T += perPhaseVA;
+            } else if (phase === "S") {
               phaseW.S += watt;
-            } else if (comp.phase === "T") {
+              phaseVA.S += apparentVA;
+            } else if (phase === "T") {
               phaseW.T += watt;
+              phaseVA.T += apparentVA;
             } else {
               phaseW.R += watt;
+              phaseVA.R += apparentVA;
             }
           }
 
@@ -2363,7 +2766,10 @@
             const ratingA = Number(comp.ratingA) || 16;
             const wireMm2 = String(comp.wireSizeMm2 || "2.5");
             const maxCableA = CABLE_MAX_AMP[wireMm2] || 20;
-            const loadA = calcLoadCurrent(comp);
+            const loadA = getBreakerLoadCurrent(comp, linkedLabels);
+            const circuitWatt = linkedLabels.length
+              ? linkedLabels.reduce((sum, label) => sum + getLabelLoadWatt(label), 0)
+              : watt;
             const name = comp.label || def.label;
 
             if (ratingA > maxCableA) {
@@ -2371,11 +2777,11 @@
               issues.push({ level: "err", compId: comp.id, title: `${name}: Kabel Kekecilan vs MCB`, desc: msg });
               byComp[comp.id] = "err";
             } else if (loadA > ratingA) {
-              const msg = `Arus beban ${loadA.toFixed(1)}A (${watt}W) melebihi kapasitas ${ratingA}A.`;
+              const msg = `Arus beban ${loadA.toFixed(2)}A (${Math.round(circuitWatt)}W) melebihi kapasitas ${ratingA}A.`;
               issues.push({ level: "err", compId: comp.id, title: `${name}: Beban Overload`, desc: msg });
               byComp[comp.id] = "err";
             } else if (loadA > ratingA * 0.8) {
-              const msg = `Arus beban ${loadA.toFixed(1)}A sudah >80% dari kapasitas ${ratingA}A.`;
+              const msg = `Arus beban ${loadA.toFixed(2)}A sudah >80% dari kapasitas ${ratingA}A.`;
               issues.push({ level: "warn", compId: comp.id, title: `${name}: Beban Mendekati Batas`, desc: msg });
               if (!byComp[comp.id]) byComp[comp.id] = "warn";
             }
@@ -2389,11 +2795,64 @@
             });
             byComp[comp.id] = "err";
           }
+
+          if (def.isLabel) {
+            const loadAmp = getLabelLoadCurrent(comp);
+            const protectionA = getLabelProtectionRating(comp);
+            const connectedBreakers = getConnectedBreakersForLabel(comp);
+            if (connectedBreakers.length > 1) {
+              issues.push({
+                level: "warn", compId: comp.id,
+                title: `${comp.label || "Beban"}: Proteksi Hulu Tidak Tunggal`,
+                desc: "Label tersambung ke lebih dari satu pemutus. Periksa topologi kabel dan tentukan proteksi yang benar sebelum menggunakan hasil ini."
+              });
+              if (!byComp[comp.id]) byComp[comp.id] = "warn";
+            }
+            if (protectionA > 0 && loadAmp > protectionA) {
+              issues.push({
+                level: "err", compId: comp.id,
+                title: `${comp.label || "Unit Beban"}: Over Kapasitas Proteksi`,
+                desc: `Arus unit ${loadAmp.toFixed(2)}A melebihi rating proteksi ${protectionA}A pada tegangan ${Number(comp.loadVoltage) || Number(comp.supplyVoltage) || 230}V.`
+              });
+              byComp[comp.id] = "err";
+            } else if (protectionA > 0 && loadAmp > protectionA * 0.8) {
+              issues.push({
+                level: "warn", compId: comp.id,
+                title: `${comp.label || "Unit Beban"}: Mendekati Batas Proteksi`,
+                desc: `Arus unit ${loadAmp.toFixed(2)}A sudah lebih dari 80% rating proteksi ${protectionA}A.`
+              });
+              if (!byComp[comp.id]) byComp[comp.id] = "warn";
+            }
+          }
         }
 
         const totalW = phaseW.R + phaseW.S + phaseW.T;
+        for (const incoming of incomingLabels) {
+          const sourceVoltage = Number(incoming.sourceVoltage) || 230;
+          const sourceLimitA = Number(incoming.sourceLimitA) || 0;
+          const estimatedSourceA = getIncomingSourceCurrent(sourceVoltage, phaseVA, totalVA);
+          if (sourceLimitA > 0 && estimatedSourceA > sourceLimitA) {
+            issues.push({
+              level: "err", compId: incoming.id,
+              title: `${incoming.label || "Incoming"}: Kapasitas Sumber Terlampaui`,
+              desc: `Estimasi arus panel ${estimatedSourceA.toFixed(2)}A melebihi batas sumber ${sourceLimitA}A (${sourceVoltage}V).`
+            });
+            byComp[incoming.id] = "err";
+          } else if (sourceLimitA > 0 && estimatedSourceA > sourceLimitA * 0.8) {
+            issues.push({
+              level: "warn", compId: incoming.id,
+              title: `${incoming.label || "Incoming"}: Mendekati Batas Sumber`,
+              desc: `Estimasi arus panel ${estimatedSourceA.toFixed(2)}A sudah lebih dari 80% batas sumber ${sourceLimitA}A.`
+            });
+            if (!byComp[incoming.id]) byComp[incoming.id] = "warn";
+          }
+        }
+
         let imbalance = 0;
-        if (totalW > 0) {
+        const singlePhaseTransformer = state.components.some((comp) =>
+          getDef(comp.type).isTransformer && getTransformerConnection(comp).mode === "singlePhase"
+        );
+        if (totalW > 0 && !singlePhaseTransformer) {
           const avg = totalW / 3;
           const maxDev = Math.max(Math.abs(phaseW.R - avg), Math.abs(phaseW.S - avg), Math.abs(phaseW.T - avg));
           imbalance = Math.round((maxDev / avg) * 100);
@@ -2420,8 +2879,12 @@
             desc: "Tambahkan komponen Grounding (PE) untuk sistem pembumian panel."
           });
         }
-
-        state.puilResult = { issues, byComp, phaseW, totalW, imbalance };
+        const phaseCurrent = {
+          R: phaseVA.R / 230,
+          S: phaseVA.S / 230,
+          T: phaseVA.T / 230
+        };
+        state.puilResult = { issues, byComp, phaseW, phaseVA, phaseCurrent, totalVA, totalW, imbalance };
         state.connectionIssues = analyzeWireConnections();
 
         // Update Top Checks Strip
@@ -3005,6 +3468,79 @@
             }
           }
 
+          // 4B. SPD 1P+N (TOMZN TOV1-C Surge Protective Device)
+          else if (comp.type === "spd1p") {
+            const isHealthy = comp.spdHealthy !== false;
+            el("rect", { x: 28, y: 0, width: 14, height: 5, rx: 1.5, fill: "#facc15", stroke: "#ca8a04", "stroke-width": 0.7 }, bodyG);
+            el("rect", { x: 2, y: 4, width: 66, height: 102, rx: 3.5, fill: "#f8fafc", stroke: "#94a3b8", "stroke-width": 1.4 }, bodyG);
+
+            // Sekrup Terminal Atas (L & PE) dan Bawah (N)
+            drawMetallicScrew(bodyG, 20, 13, 5);
+            drawMetallicScrew(bodyG, 50, 13, 5);
+            drawMetallicScrew(bodyG, 50, 97, 5);
+
+            // Label Pin L, Simbol Ground PE, dan Pin N
+            const lPin = el("text", { x: 10, y: 17, fill: "#0f172a", "font-size": 7.5, "font-weight": 800 }, bodyG);
+            lPin.textContent = "L";
+
+            el("circle", { cx: 61, cy: 13.5, r: 4.5, fill: "none", stroke: "#15803d", "stroke-width": 0.9 }, bodyG);
+            el("line", { x1: 61, y1: 10.5, x2: 61, y2: 13.5, stroke: "#15803d", "stroke-width": 0.9 }, bodyG);
+            el("line", { x1: 58.5, y1: 13.5, x2: 63.5, y2: 13.5, stroke: "#15803d", "stroke-width": 0.9 }, bodyG);
+            el("line", { x1: 59.3, y1: 15, x2: 62.7, y2: 15, stroke: "#15803d", "stroke-width": 0.9 }, bodyG);
+            el("line", { x1: 60.2, y1: 16.5, x2: 61.8, y2: 16.5, stroke: "#15803d", "stroke-width": 0.9 }, bodyG);
+
+            const nPin = el("text", { x: 38, y: 100, fill: "#2563eb", "font-size": 7.5, "font-weight": 800 }, bodyG);
+            nPin.textContent = "N";
+
+            // Modul Kiri (Putih - Proteksi L)
+            el("rect", { x: 4, y: 22, width: 30, height: 66, rx: 2, fill: "#ffffff", stroke: "#cbd5e1", "stroke-width": 0.9 }, bodyG);
+            el("rect", { x: 8, y: 25, width: 22, height: 6.5, rx: 1, fill: "none", stroke: "#1e3a8a", "stroke-width": 0.8 }, bodyG);
+            const brandL = el("text", { x: 19, y: 29.8, "text-anchor": "middle", fill: "#1e3a8a", "font-size": 4.8, "font-weight": 900 }, bodyG);
+            brandL.textContent = "TOMZN";
+            const repTxt = el("text", { x: 19, y: 36, "text-anchor": "middle", fill: "#475569", "font-size": 3.5, "font-weight": 700 }, bodyG);
+            repTxt.textContent = "Red=Replace";
+
+            // Jendela Status Cartridge Interaktif (Hijau = OK, Merah = Rusak)
+            const statusWin = el("g", { class: "interactive-part", "data-toggle-spd": comp.id }, bodyG);
+            el("rect", {
+              x: 11, y: 39, width: 16, height: 7.5, rx: 1.5,
+              fill: isHealthy ? "#16a34a" : "#ef4444",
+              stroke: "#334155", "stroke-width": 0.8
+            }, statusWin);
+
+            const mL1 = el("text", { x: 19, y: 54, "text-anchor": "middle", fill: "#0f172a", "font-size": 5.2, "font-weight": 800 }, bodyG);
+            mL1.textContent = "TOV1-C";
+            const mL2 = el("text", { x: 19, y: 61, "text-anchor": "middle", fill: "#334155", "font-size": 4.2, "font-weight": 700 }, bodyG);
+            mL2.textContent = "Uc: 275V~";
+            const mL3 = el("text", { x: 19, y: 67, "text-anchor": "middle", fill: "#334155", "font-size": 4.2, "font-weight": 700 }, bodyG);
+            mL3.textContent = `Imax: ${comp.imaxKa || 40}kA`;
+            const mL4 = el("text", { x: 19, y: 73, "text-anchor": "middle", fill: "#334155", "font-size": 4.2, "font-weight": 700 }, bodyG);
+            mL4.textContent = `In: ${comp.inKa || 20}kA`;
+            const mL5 = el("text", { x: 19, y: 79, "text-anchor": "middle", fill: "#475569", "font-size": 3.9, "font-weight": 700 }, bodyG);
+            mL5.textContent = "Up: ≤1.5kV";
+
+            // Modul Kanan (Biru - Modul N-PE)
+            el("rect", { x: 36, y: 22, width: 30, height: 66, rx: 2, fill: "#2563eb", stroke: "#1d4ed8", "stroke-width": 0.9 }, bodyG);
+            el("rect", { x: 40, y: 25, width: 22, height: 6.5, rx: 1, fill: "none", stroke: "#ffffff", "stroke-width": 0.8 }, bodyG);
+            const brandR = el("text", { x: 51, y: 29.8, "text-anchor": "middle", fill: "#ffffff", "font-size": 4.8, "font-weight": 900 }, bodyG);
+            brandR.textContent = "TOMZN";
+
+            el("rect", { x: 41, y: 39, width: 20, height: 7.5, rx: 1.5, fill: "#ffffff" }, bodyG);
+            const npeTxt = el("text", { x: 51, y: 44.5, "text-anchor": "middle", fill: "#0f172a", "font-size": 5, "font-weight": 900 }, bodyG);
+            npeTxt.textContent = "N-PE";
+
+            const mR1 = el("text", { x: 51, y: 54, "text-anchor": "middle", fill: "#ffffff", "font-size": 5.2, "font-weight": 800 }, bodyG);
+            mR1.textContent = "TOV1-C";
+            const mR2 = el("text", { x: 51, y: 61, "text-anchor": "middle", fill: "#dbeafe", "font-size": 4.2, "font-weight": 700 }, bodyG);
+            mR2.textContent = "255VAC";
+            const mR3 = el("text", { x: 51, y: 67, "text-anchor": "middle", fill: "#dbeafe", "font-size": 4.2, "font-weight": 700 }, bodyG);
+            mR3.textContent = `Imax: ${comp.imaxKa || 40}kA`;
+            const mR4 = el("text", { x: 51, y: 73, "text-anchor": "middle", fill: "#dbeafe", "font-size": 4.2, "font-weight": 700 }, bodyG);
+            mR4.textContent = "T1 T2";
+            const mR5 = el("text", { x: 51, y: 79, "text-anchor": "middle", fill: "#dbeafe", "font-size": 3.9, "font-weight": 700 }, bodyG);
+            mR5.textContent = "Up: ≤1.2kV";
+          }
+
           // 5. ELCB 4P (3P + N)
           else if (comp.type === "elcb4p") {
             const isOn = comp.isOn !== false;
@@ -3213,6 +3749,32 @@
             fSt.textContent = isOn ? "10×38" : "OPEN";
           }
 
+          else if (comp.type === "transformer3p") {
+            const connection = getTransformerConnection(comp);
+            const modeText = connection.mode === "threePhase" ? "3P"
+              : connection.mode === "singlePhase" ? "1P" : "AUTO";
+            el("rect", { x: 2, y: 3, width: 236, height: 114, rx: 8, fill: "#e2e8f0", stroke: "#64748b", "stroke-width": 1.6 }, bodyG);
+            el("rect", { x: 8, y: 9, width: 224, height: 102, rx: 5, fill: "#f8fafc", stroke: "#cbd5e1", "stroke-width": 0.9 }, bodyG);
+            const title = el("text", { x: 120, y: 25, "text-anchor": "middle", fill: "#0f172a", "font-size": 9, "font-weight": 900 }, bodyG);
+            title.textContent = "TRAFO DAYA 3 PHASA";
+            const capacity = el("text", { x: 120, y: 39, "text-anchor": "middle", fill: "#1d4ed8", "font-size": 10, "font-weight": 800, "font-family": "'JetBrains Mono', monospace" }, bodyG);
+            capacity.textContent = `${Number(comp.capacityKva) || 50} kVA  •  400/230 V`;
+            el("rect", { x: 195, y: 13, width: 26, height: 15, rx: 4, fill: modeText === "AUTO" ? "#64748b" : "#2563eb" }, bodyG);
+            const modeBadge = el("text", { x: 208, y: 23.5, "text-anchor": "middle", fill: "#ffffff", "font-size": 7, "font-weight": 800 }, bodyG);
+            modeBadge.textContent = modeText;
+            [76, 120, 164].forEach((cx) => {
+              el("circle", { cx, cy: 68, r: 13, fill: "#dbeafe", stroke: "#2563eb", "stroke-width": 1.6 }, bodyG);
+              el("circle", { cx, cy: 68, r: 6, fill: "#f8fafc", stroke: "#60a5fa", "stroke-width": 1 }, bodyG);
+            });
+            el("line", { x1: 56, y1: 90, x2: 184, y2: 90, stroke: "#64748b", "stroke-width": 2 }, bodyG);
+            ["L1", "L2", "L3", "N", "PE"].forEach((pin, index) => {
+              const x = 20 + index * 50;
+              const label = el("text", { x, y: 124, "text-anchor": "middle", fill: pin === "PE" ? "#15803d" : pin === "N" ? "#2563eb" : "#334155", "font-size": 7, "font-weight": 800 }, bodyG);
+              label.textContent = pin;
+              drawMetallicScrew(bodyG, x, 130, 4.5);
+            });
+          }
+
           // 13. Label Teks Jalur
           else if (comp.type === "label") {
             el("rect", {
@@ -3220,16 +3782,22 @@
               fill: state.darkCanvas ? "#1e293b" : "#ffffff",
               stroke: isSel ? "#3b82f6" : "#64748b", "stroke-width": isSel ? 2 : 1.5
             }, bodyG);
-            // Jaga teks tetap tegak jika diputar 180°
             const textG = el("g", {
               transform: rot === 180 ? `rotate(180, ${width / 2}, ${height / 2})` : null
             }, bodyG);
+            const labelLines = String(comp.label || "LINE R").split(/\r?\n/);
+            const fontSize = Number(comp.labelFontSize) || 12;
+            const lineHeight = fontSize * 1.35;
+            const firstLineY = height / 2 - ((labelLines.length - 1) * lineHeight) / 2 + fontSize * 0.35;
             const lt = el("text", {
-              x: width / 2, y: height / 2 + 4, "text-anchor": "middle",
-              fill: state.darkCanvas ? "#f8fafc" : "#0f172a",
-              "font-size": 11, "font-weight": 800
+              x: width / 2, "text-anchor": "middle",
+              fill: comp.labelColor || (state.darkCanvas ? "#f8fafc" : "#0f172a"),
+              "font-size": fontSize, "font-weight": 800
             }, textG);
-            lt.textContent = comp.label || "LINE R";
+            labelLines.forEach((line, index) => {
+              const tspan = el("tspan", { x: width / 2, y: firstLineY + index * lineHeight }, lt);
+              tspan.textContent = line;
+            });
           }
 
           // Label Nama Grup di Bawah Komponen (selain tipe 'label')
@@ -3567,6 +4135,53 @@
         ` : "";
 
         let extraHtml = "";
+        if (def.isTransformer) {
+          const connection = getTransformerConnection(comp);
+          const values = getTransformerRatedValues(comp, connection);
+          const phaseCurrent = state.puilResult.phaseCurrent || { R: 0, S: 0, T: 0 };
+          const neutralCurrent = getTransformerNeutralCurrent(connection, phaseCurrent);
+          const modeText = connection.mode === "threePhase"
+            ? "Mode 3 fasa — L1, L2, L3 terhubung"
+            : connection.mode === "singlePhase"
+              ? `Mode 1 fasa 230 V — ${connection.phase} + N terhubung`
+              : connection.mode === "incomplete"
+                ? `Sambungan belum lengkap — ${connection.phases.length} pin fasa terdeteksi`
+                : "Mode otomatis menunggu sambungan ke panel";
+          const phaseCurrentText = connection.mode === "singlePhase"
+            ? `${connection.phase === "L1" ? "R" : connection.phase === "L2" ? "S" : "T"}: ${phaseCurrent[{ L1: "R", L2: "S", L3: "T" }[connection.phase]].toFixed(2)} A`
+            : connection.mode === "threePhase"
+              ? `R: ${phaseCurrent.R.toFixed(2)} A · S: ${phaseCurrent.S.toFixed(2)} A · T: ${phaseCurrent.T.toFixed(2)} A`
+              : "—";
+          const neutralText = neutralCurrent === null
+            ? "Menunggu sambungan fasa"
+            : `${neutralCurrent.toFixed(2)} A`;
+          const capacityOptions = TRANSFORMER_KVA_PRESETS.map((kva) =>
+            `<option value="${kva}" ${values.capacityKva === kva ? "selected" : ""}>${kva.toLocaleString("id-ID")} kVA</option>`
+          ).join("");
+
+          extraHtml += `
+            <div class="prop-section">
+              <div class="prop-section-title">Kapasitas &amp; Impedansi Trafo</div>
+              <div class="prop-field">
+                <label class="prop-label">Kapasitas Nominal 3 Fasa</label>
+                <select id="pTransformerKva" class="prop-select">${capacityOptions}</select>
+              </div>
+              <div class="prop-field">
+                <label class="prop-label">Impedansi Hubung Singkat (Uk%)</label>
+                <input id="pTransformerUk" class="prop-input" type="number" min="1" max="20" step="0.1" value="${values.ukPercent}" />
+              </div>
+              <div class="calc-box">
+                <div class="calc-row"><span>Deteksi sambungan</span><strong>${modeText}</strong></div>
+                ${connection.mode === "singlePhase" ? `<div class="calc-row"><span>Kapasitas fasa tunggal (1/3)</span><strong>${values.availableSinglePhaseKva.toFixed(1)} kVA</strong></div>` : ""}
+                <div class="calc-row"><span>Arus nominal trafo (In)</span><strong>${values.nominalCurrentA.toFixed(2)} A</strong></div>
+                <div class="calc-row"><span>Arus hubung singkat (Isc)</span><strong>${values.shortCircuitCurrentKa.toFixed(2)} kA</strong></div>
+                <div class="calc-row"><span>Arus fasa terhitung</span><strong>${phaseCurrentText}</strong></div>
+                <div class="calc-row"><span>Arus netral (I_N)</span><strong>${neutralText}</strong></div>
+              </div>
+              <div class="issue-desc">Isc (kA) = In (A) × 100 / Uk% / 1000. Nilai awal Uk 6%—sesuaikan dengan nameplate. Estimasi di terminal sekunder; impedansi kabel dan jaringan diabaikan. Untuk mode 1 fasa, kapasitas memakai 1/3 rating trafo 3 fasa.</div>
+            </div>
+          `;
+        }
         if (def.isBreaker) {
           const loadA = calcLoadCurrent(comp);
           const ratingA = Number(comp.ratingA) || 16;
@@ -3642,6 +4257,32 @@
             </div>
           `;
         }
+        
+        if (def.isSpd) {
+          extraHtml += `
+            <div class="prop-section">
+              <div class="prop-section-title">Spesifikasi Surge Arrester (SPD)</div>
+              <div class="prop-grid-2">
+                <div class="prop-field">
+                  <label class="prop-label">Arus Maks (Imax)</label>
+                  <select id="pSpdImax" class="prop-select">
+                    <option value="20" ${(comp.imaxKa || 40) == 20 ? "selected" : ""}>20 kA (T2)</option>
+                    <option value="40" ${(comp.imaxKa || 40) == 40 ? "selected" : ""}>40 kA (T2)</option>
+                    <option value="65" ${(comp.imaxKa || 40) == 65 ? "selected" : ""}>65 kA (T1+T2)</option>
+                  </select>
+                </div>
+                <div class="prop-field">
+                  <label class="prop-label">Status Cartridge</label>
+                  <select id="pSpdStatus" class="prop-select">
+                    <option value="ok" ${comp.spdHealthy !== false ? "selected" : ""}>Hijau (Normal)</option>
+                    <option value="replace" ${comp.spdHealthy === false ? "selected" : ""}>Merah (Rusak / Replace)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="issue-desc">Pasang SPD secara paralel setelah Main MCB dan pastikan terminal PE terhubung ke Grounding.</div>
+            </div>
+          `;
+        }
 
         if (def.isSocket) {
           extraHtml += `
@@ -3712,33 +4353,195 @@
           `;
         }
 
+        let labelModeHtml = "";
+        let labelMode = "annotation";
+        if (def.isLabel) {
+          labelMode = getLabelMode(comp);
+          const modeTabs = `
+            <div class="prop-mode-tabs" role="group" aria-label="Mode label">
+              <button class="prop-mode-tab ${labelMode === "incoming" ? "active" : ""}" type="button" data-label-mode="incoming" aria-pressed="${labelMode === "incoming"}">Incoming</button>
+              <button class="prop-mode-tab ${labelMode === "annotation" ? "active" : ""}" type="button" data-label-mode="annotation" aria-pressed="${labelMode === "annotation"}">Label Saja</button>
+              <button class="prop-mode-tab ${labelMode === "active" ? "active" : ""}" type="button" data-label-mode="active" aria-pressed="${labelMode === "active"}">Beban Aktif</button>
+            </div>
+          `;
+
+          if (labelMode === "incoming") {
+            const sourceVoltage = Number(comp.sourceVoltage) || 230;
+            labelModeHtml = `
+              ${modeTabs}
+              <div class="prop-section">
+                <div class="prop-section-title">Identitas Sumber</div>
+                <div class="prop-field">
+                  <label class="prop-label">Nama Sumber</label>
+                  <input id="pCompLabel" class="prop-input" type="text" value="${escapeXml(comp.label || "Incoming PLN")}" />
+                </div>
+              </div>
+              <div class="prop-section">
+                <div class="prop-section-title">Konfigurasi Suplai</div>
+                <div class="prop-field">
+                  <label class="prop-label">Sistem / Tegangan PLN</label>
+                  <select id="pLabelSupplyV" class="prop-select">
+                    <option value="230" ${sourceVoltage === 230 ? "selected" : ""}>1 Fasa — 230 V</option>
+                    <option value="400" ${sourceVoltage === 400 ? "selected" : ""}>3 Fasa — 400 V (3P+N+PE)</option>
+                    <option value="220" ${sourceVoltage === 220 ? "selected" : ""}>1 Fasa — 220 V (kompatibel)</option>
+                    <option value="380" ${sourceVoltage === 380 ? "selected" : ""}>3 Fasa — 380 V (kompatibel)</option>
+                    <option value="415" ${sourceVoltage === 415 ? "selected" : ""}>3 Fasa — 415 V</option>
+                  </select>
+                </div>
+                <div class="prop-field">
+                  <label class="prop-label">Limit Arus Suplai (A)</label>
+                  <input id="pLabelSupplyLimit" class="prop-input" type="number" min="0" max="10000" step="1" value="${Number(comp.sourceLimitA) || 35}" />
+                </div>
+              </div>
+              <div class="calc-box">
+                <div class="calc-row"><span>Sumber daya utama</span><strong id="pLabelCapacityStatus">Kapasitas sesuai batas suplai</strong></div>
+              </div>
+            `;
+          } else if (labelMode === "annotation") {
+            labelModeHtml = `
+              ${modeTabs}
+              <div class="prop-section">
+                <div class="prop-section-title">Teks Anotasi</div>
+                <textarea id="pLabelText" class="prop-textarea" aria-label="Teks anotasi">${escapeXml(comp.label || "LABEL BARU")}</textarea>
+              </div>
+              <div class="prop-section">
+                <div class="prop-section-title">Styling Visual</div>
+                <div class="prop-field">
+                  <label class="prop-label">Ukuran Font</label>
+                  <select id="pLabelFontSize" class="prop-select">
+                    <option value="10" ${Number(comp.labelFontSize || 12) === 10 ? "selected" : ""}>Kecil</option>
+                    <option value="12" ${Number(comp.labelFontSize || 12) === 12 ? "selected" : ""}>Sedang</option>
+                    <option value="15" ${Number(comp.labelFontSize || 12) === 15 ? "selected" : ""}>Besar</option>
+                  </select>
+                </div>
+                <div class="prop-field">
+                  <label class="prop-label">Warna / Aksen</label>
+                  <select id="pLabelColor" class="prop-select">
+                    <option value="#0f172a" ${(comp.labelColor || "#0f172a") === "#0f172a" ? "selected" : ""}>Hitam</option>
+                    <option value="#1d4ed8" ${comp.labelColor === "#1d4ed8" ? "selected" : ""}>Biru</option>
+                    <option value="#15803d" ${comp.labelColor === "#15803d" ? "selected" : ""}>Hijau</option>
+                    <option value="#b91c1c" ${comp.labelColor === "#b91c1c" ? "selected" : ""}>Merah</option>
+                    <option value="#a16207" ${comp.labelColor === "#a16207" ? "selected" : ""}>Kuning</option>
+                    <option value="#f8fafc" ${comp.labelColor === "#f8fafc" ? "selected" : ""}>Putih</option>
+                  </select>
+                </div>
+              </div>
+              <div class="issue-desc">Anotasi pasif, tidak masuk perhitungan beban.</div>
+            `;
+          } else {
+            const linkedBreakers = getConnectedBreakersForLabel(comp);
+            const linkedBreaker = linkedBreakers.length === 1 ? linkedBreakers[0] : null;
+            const connectedRating = linkedBreaker ? Number(linkedBreaker.ratingA) || 0 : 0;
+            const linkedBreakerName = linkedBreaker
+              ? `${getDef(linkedBreaker.type).label} ${linkedBreaker.curve || "C"}${connectedRating} A`
+              : "";
+            const protectionA = connectedRating || Number(comp.protectionA) || 0;
+            const loadAmp = getLabelLoadCurrent(comp);
+            const loadWatt = Math.round(getLabelLoadWatt(comp));
+            const phase = getLabelPhase(comp);
+            labelModeHtml = `
+              ${modeTabs}
+              <div class="prop-section">
+                <div class="prop-section-title">Identitas Jalur / Beban</div>
+                <div class="prop-field">
+                  <label class="prop-label">Nama Unit</label>
+                  <input id="pCompLabel" class="prop-input" type="text" value="${escapeXml(comp.label || "Beban Baru")}" />
+                </div>
+                <div class="issue-desc" id="pLabelBreakerLink">${linkedBreaker
+                  ? `Koneksi hulu otomatis — Terhubung ke: ${escapeXml(linkedBreakerName)}`
+                  : linkedBreakers.length > 1
+                    ? "Lebih dari satu pemutus terdeteksi; periksa jalur koneksi."
+                    : "Pemutus hulu belum terdeteksi. Rating proteksi dapat diisi manual."}</div>
+              </div>
+              <div class="prop-section">
+                <div class="prop-section-title">Beban Daya Terpasang</div>
+                <div class="prop-grid-2">
+                  <div class="prop-field">
+                    <label class="prop-label">Voltase Kerja (V)</label>
+                    <input id="pLabelVolt" class="prop-input" type="number" min="1" max="1000" step="1" value="${getLabelOperatingVoltage(comp)}" />
+                  </div>
+                  <div class="prop-field">
+                    <label class="prop-label">Fasa</label>
+                    <select id="pLabelPhase" class="prop-select">
+                      <option value="R" ${phase === "R" ? "selected" : ""}>1 Fasa — R</option>
+                      <option value="S" ${phase === "S" ? "selected" : ""}>1 Fasa — S</option>
+                      <option value="T" ${phase === "T" ? "selected" : ""}>1 Fasa — T</option>
+                      <option value="3P" ${phase === "3P" ? "selected" : ""}>3 Fasa</option>
+                    </select>
+                  </div>
+                  <div class="prop-field">
+                    <label class="prop-label">Arus (A)</label>
+                    <input id="pLabelAmp" class="prop-input" type="number" min="0" max="10000" step="0.01" value="${loadAmp ? Number(loadAmp.toFixed(2)) : ""}" placeholder="Mis. 5" />
+                  </div>
+                  <div class="prop-field">
+                    <label class="prop-label">Daya (Watt)</label>
+                    <input id="pLabelWatt" class="prop-input" type="number" min="0" max="10000000" step="1" value="${loadWatt}" />
+                  </div>
+                  <div class="prop-field">
+                    <label class="prop-label">Faktor Daya (cos φ)</label>
+                    <input id="pLabelPf" class="prop-input" type="number" min="0.1" max="1" step="0.01" value="${getLabelPowerFactor(comp)}" />
+                  </div>
+                  <div class="prop-field">
+                    <label class="prop-label">Proteksi / Overload (A)</label>
+                    <input id="pLabelProtection" class="prop-input" type="number" min="0" max="10000" step="0.5" value="${protectionA || ""}" placeholder="Mis. 16" ${linkedBreaker ? "disabled" : ""} />
+                  </div>
+                </div>
+                <div class="calc-box">
+                  <div class="calc-row"><span>Status Kapasitas</span><strong id="pLabelCapacityStatus">Menunggu data beban</strong></div>
+                </div>
+                <div class="issue-desc">Daya dihitung dari nameplate: 1 fasa P=V×I×cos φ; 3 fasa P=√3×V×I×cos φ. Beban ini menggantikan nilai beban MCB tertaut agar tidak dihitung dua kali.</div>
+              </div>
+            `;
+          }
+        }
+
         propsPanel.innerHTML = `
           <div class="prop-header">
             <span class="prop-title">${escapeXml(def.label)}</span>
             <button id="propDelItem" class="btn danger" style="height:24px;padding:0 7px;">Hapus</button>
           </div>
           ${multiActionsHtml}
-          <div class="prop-section">
-            <div class="prop-section-title">Identitas &amp; Posisi</div>
-            <div class="prop-field">
-              <label class="prop-label">${comp.type === "label" ? "Teks Label Jalur" : "Nama Grup / Keterangan"}</label>
-              <input id="pCompLabel" class="prop-input" type="text" value="${escapeXml(comp.label || "")}" />
+          ${def.isLabel ? labelModeHtml : `
+            <div class="prop-section">
+              <div class="prop-section-title">Identitas &amp; Posisi</div>
+              <div class="prop-field">
+                <label class="prop-label">Nama Grup / Keterangan</label>
+                <input id="pCompLabel" class="prop-input" type="text" value="${escapeXml(comp.label || "")}" />
+              </div>
+              <div class="prop-grid-2">
+                <button id="pCompRot" class="btn" style="background:#1e293b;border-color:#334155;">↻ Putar 90° (R)</button>
+                ${comp.isOn !== undefined ? `<button id="pCompToggle" class="btn" style="background:#1e293b;border-color:#334155;">⚡ Toggle ON/OFF</button>` : `<div></div>`}
+              </div>
             </div>
-            <div class="prop-grid-2">
-              <button id="pCompRot" class="btn" style="background:#1e293b;border-color:#334155;">↻ Putar 90° (R)</button>
-              ${comp.isOn !== undefined ? `<button id="pCompToggle" class="btn" style="background:#1e293b;border-color:#334155;">⚡ Toggle ON/OFF</button>` : `<div></div>`}
-            </div>
-          </div>
+          `}
+          ${def.isLabel ? `<div class="prop-section"><button id="pCompRot" class="btn" style="background:#1e293b;border-color:#334155;">↻ Putar 90° (R)</button></div>` : ""}
           ${extraHtml}
         `;
 
         // Bind Listeners
-        document.getElementById("pCompLabel").addEventListener("input", (e) => {
+        const labelInput = document.getElementById("pCompLabel") || document.getElementById("pLabelText");
+        if (def.isSpd) {
+          document.getElementById("pSpdImax").addEventListener("change", (e) => {
+            pushHistory();
+            comp.imaxKa = Number(e.target.value);
+            comp.inKa = Math.round(comp.imaxKa / 2);
+            renderAll();
+          });
+          document.getElementById("pSpdStatus").addEventListener("change", (e) => {
+            pushHistory();
+            comp.spdHealthy = e.target.value === "ok";
+            renderAll();
+          });
+        }
+
+        if (labelInput) labelInput.addEventListener("input", (e) => {
           const oldTerms = def.terminals.map((t) => ({ id: t.id, ...getRotatedTerminalPos(comp, t) }));
           comp.label = e.target.value;
           if (comp.type === "label") updateAttachedWires(comp.id, oldTerms);
           renderComponents();
           renderWires();
+          if (def.isLabel) runPuilAnalysis();
+          scheduleAutosave();
         });
         document.getElementById("pCompRot").addEventListener("click", rotateSelected);
         document.getElementById("propDelItem").addEventListener("click", deleteSelected);
@@ -3757,6 +4560,19 @@
           togBtn.addEventListener("click", () => {
             pushHistory();
             comp.isOn = comp.isOn === false;
+            renderAll();
+          });
+        }
+
+        if (def.isTransformer) {
+          document.getElementById("pTransformerKva").addEventListener("change", (e) => {
+            pushHistory();
+            comp.capacityKva = Number(e.target.value);
+            renderAll();
+          });
+          document.getElementById("pTransformerUk").addEventListener("change", (e) => {
+            pushHistory();
+            comp.ukPercent = Math.max(1, Math.min(20, Number(e.target.value) || 6));
             renderAll();
           });
         }
@@ -3785,6 +4601,179 @@
           document.getElementById("pMetA").addEventListener("input", (e) => { comp.meterAmp = e.target.value; renderComponents(); });
           document.getElementById("pMetW").addEventListener("input", (e) => { comp.meterWatt = e.target.value; renderComponents(); });
           document.getElementById("pMetK").addEventListener("input", (e) => { comp.meterKwh = e.target.value; renderComponents(); });
+        }
+        if (def.isLabel) {
+          propsPanel.querySelectorAll("[data-label-mode]").forEach((button) => {
+            button.addEventListener("click", () => {
+              const nextMode = button.getAttribute("data-label-mode");
+              if (nextMode === labelMode) return;
+              pushHistory();
+              const oldTerms = def.terminals.map((terminal) => ({
+                id: terminal.id,
+                ...getRotatedTerminalPos(comp, terminal)
+              }));
+              comp.labelMode = nextMode;
+              if (nextMode === "incoming") {
+                if (!comp.label || comp.label === "LINE R" || comp.label === "LABEL BARU") comp.label = "Incoming PLN";
+                comp.sourceVoltage = Number(comp.sourceVoltage) || 230;
+                comp.sourceLimitA = Number(comp.sourceLimitA) || 35;
+              } else if (nextMode === "annotation") {
+                if (!comp.label || comp.label === "LINE R" || comp.label === "Incoming PLN" || comp.label === "Beban Baru") comp.label = "LABEL BARU";
+                comp.labelFontSize = Number(comp.labelFontSize) || 12;
+                comp.labelColor = comp.labelColor || "#0f172a";
+              } else {
+                if (!comp.label || comp.label === "LINE R" || comp.label === "LABEL BARU" || comp.label === "Incoming PLN") comp.label = "Beban Baru";
+                if (!Number(comp.loadVoltage)) comp.loadVoltageAuto = true;
+                comp.loadAmp = Number(comp.loadAmp) || 0;
+                comp.powerFactor = getLabelPowerFactor(comp);
+                comp.loadWatt = Number(comp.loadWatt) || 0;
+                comp.loadEntryMode = getLabelLoadEntryMode(comp);
+              }
+              updateAttachedWires(comp.id, oldTerms);
+              renderAll();
+            });
+          });
+
+          const updateLabelCapacityUi = () => {
+            const status = document.getElementById("pLabelCapacityStatus");
+            if (!status) return;
+            const setStatus = (text, color) => {
+              status.textContent = text;
+              status.style.color = color;
+              const box = status.closest(".calc-box");
+              if (!box) return;
+              box.style.borderColor = color;
+              box.style.background = color === "#22c55e"
+                ? "rgba(34, 197, 94, 0.08)"
+                : color === "#f59e0b"
+                  ? "rgba(245, 158, 11, 0.08)"
+                  : color === "#ef4444"
+                    ? "rgba(239, 68, 68, 0.08)"
+                    : "#111827";
+            };
+            if (labelMode === "incoming") {
+              const sourceVoltage = Number(comp.sourceVoltage) || 230;
+              const sourceLimitA = Number(comp.sourceLimitA) || 0;
+              const estimatedA = getIncomingSourceCurrent(
+                sourceVoltage,
+                state.puilResult.phaseVA,
+                state.puilResult.totalVA
+              );
+              const ratio = sourceLimitA > 0 ? estimatedA / sourceLimitA : 0;
+              const color = sourceLimitA <= 0 ? "#94a3b8" : ratio > 1 ? "#ef4444" : ratio > 0.8 ? "#f59e0b" : "#22c55e";
+              const text = sourceLimitA > 0
+                ? `Status Kapasitas: ${ratio > 1 ? "Melebihi" : ratio > 0.8 ? "Mendekati" : "Dalam batas aman"} (${estimatedA.toFixed(2)} A / ${sourceLimitA} A; ${(ratio * 100).toFixed(1)}%)`
+                : "Isi limit arus suplai untuk melihat status kapasitas";
+              setStatus(text, color);
+              return;
+            }
+            if (labelMode !== "active") return;
+            const loadAmp = getLabelLoadCurrent(comp);
+            const protectionA = getLabelProtectionRating(comp);
+            const ratio = protectionA > 0 ? loadAmp / protectionA : 0;
+            const color = protectionA <= 0 ? "#94a3b8" : ratio > 1 ? "#ef4444" : ratio > 0.8 ? "#f59e0b" : "#22c55e";
+            const linked = getConnectedBreakersForLabel(comp).length === 1;
+            const text = protectionA > 0
+              ? `Status Kapasitas: ${ratio > 1 ? "OVER KAPASITAS" : ratio > 0.8 ? "Mendekati batas" : "Dalam batas aman"} (${(ratio * 100).toFixed(2)}% dari proteksi ${linked ? "MCB" : "manual"})`
+              : "Belum ada rating proteksi terhubung atau manual";
+            setStatus(text, color);
+          };
+
+          const refreshLabelAnalysis = () => {
+            runPuilAnalysis();
+            renderComponents();
+            updateLabelCapacityUi();
+            scheduleAutosave();
+          };
+
+          if (labelMode === "incoming") {
+            document.getElementById("pLabelSupplyV").addEventListener("change", (e) => {
+              pushHistory();
+              comp.sourceVoltage = Number(e.target.value);
+              refreshLabelAnalysis();
+            });
+            document.getElementById("pLabelSupplyLimit").addEventListener("input", (e) => {
+              comp.sourceLimitA = Math.max(0, Number(e.target.value) || 0);
+              refreshLabelAnalysis();
+            });
+          } else if (labelMode === "annotation") {
+            document.getElementById("pLabelFontSize").addEventListener("change", (e) => {
+              pushHistory();
+              const oldTerms = def.terminals.map((terminal) => ({
+                id: terminal.id,
+                ...getRotatedTerminalPos(comp, terminal)
+              }));
+              comp.labelFontSize = Number(e.target.value);
+              updateAttachedWires(comp.id, oldTerms);
+              renderAll();
+            });
+            document.getElementById("pLabelColor").addEventListener("change", (e) => {
+              pushHistory();
+              comp.labelColor = e.target.value;
+              renderComponents();
+              scheduleAutosave();
+            });
+          } else {
+            const recalculateFromCurrent = () => {
+              const phase = document.getElementById("pLabelPhase").value;
+              const voltage = Math.max(1, Number(document.getElementById("pLabelVolt").value) || 230);
+              let amp = Math.max(0, Number(document.getElementById("pLabelAmp").value) || 0);
+              let watt = Math.max(0, Number(document.getElementById("pLabelWatt").value) || 0);
+              const pf = Math.max(0.1, Math.min(1, Number(document.getElementById("pLabelPf").value) || 0.85));
+              comp.loadVoltage = voltage;
+              comp.powerFactor = pf;
+              if (getLabelLoadEntryMode(comp) === "power") {
+                comp.loadWatt = watt;
+                amp = watt / ((phase === "3P" ? Math.sqrt(3) : 1) * voltage * pf);
+                comp.loadAmp = amp;
+                document.getElementById("pLabelAmp").value = amp ? amp.toFixed(2) : "";
+              } else {
+                comp.loadAmp = amp;
+                watt = Math.round((phase === "3P" ? Math.sqrt(3) : 1) * voltage * amp * pf);
+                comp.loadWatt = watt;
+                document.getElementById("pLabelWatt").value = watt;
+              }
+              refreshLabelAnalysis();
+            };
+            const voltageInput = document.getElementById("pLabelVolt");
+            const ampInput = document.getElementById("pLabelAmp");
+            const wattInput = document.getElementById("pLabelWatt");
+            const phaseInput = document.getElementById("pLabelPhase");
+            const pfInput = document.getElementById("pLabelPf");
+            ampInput.addEventListener("input", () => {
+              comp.loadEntryMode = "current";
+              recalculateFromCurrent();
+            });
+            pfInput.addEventListener("input", recalculateFromCurrent);
+            phaseInput.addEventListener("change", () => {
+              pushHistory();
+              comp.phase = phaseInput.value;
+              comp.phaseManual = true;
+              if (comp.loadVoltageAuto) voltageInput.value = getLabelOperatingVoltage(comp);
+              recalculateFromCurrent();
+            });
+            voltageInput.addEventListener("input", () => {
+              comp.loadVoltageAuto = false;
+              recalculateFromCurrent();
+            });
+            wattInput.addEventListener("input", () => {
+              const phaseFactor = phaseInput.value === "3P" ? Math.sqrt(3) : 1;
+              const voltage = Math.max(1, Number(voltageInput.value) || 230);
+              const pf = Math.max(0.1, Math.min(1, Number(pfInput.value) || 0.85));
+              comp.loadEntryMode = "power";
+              comp.loadWatt = Math.max(0, Number(wattInput.value) || 0);
+              comp.loadAmp = comp.loadWatt / (phaseFactor * voltage * pf);
+              ampInput.value = comp.loadAmp ? comp.loadAmp.toFixed(2) : "";
+              refreshLabelAnalysis();
+            });
+            const protectionInput = document.getElementById("pLabelProtection");
+            if (protectionInput) protectionInput.addEventListener("change", (e) => {
+              pushHistory();
+              comp.protectionA = Math.max(0, Number(e.target.value) || 0);
+              refreshLabelAnalysis();
+            });
+          }
+          updateLabelCapacityUi();
         }
         if (def.isTerminalStrip) {
           propsPanel.querySelectorAll(".p-strip-in").forEach((inp) => {
@@ -3825,7 +4814,7 @@
           x: cx,
           y: cy,
           rotation: 0,
-          label: type === "label" ? "LINE R" : def.label.split(" ")[0]
+          label: type === "label" ? "LINE R" : type === "transformer3p" ? "Trafo Utama" : def.label.split(" ")[0]
         };
 
         if (def.isBreaker) {
@@ -3848,6 +4837,23 @@
         if (def.isTimer) {
           item.timerMode = "AUTO";
         }
+        if (def.isTransformer) {
+          item.capacityKva = 50;
+          item.ukPercent = 6;
+        }
+        if (def.isLabel) {
+          item.labelMode = "annotation";
+          item.labelFontSize = 12;
+          item.labelColor = "#0f172a";
+          item.sourceVoltage = 230;
+          item.sourceLimitA = 35;
+          item.supplyVoltage = 230;
+          item.loadVoltageAuto = true;
+          item.loadAmp = 0;
+          item.powerFactor = 0.85;
+          item.loadWatt = 0;
+          item.protectionA = 0;
+        }
         if (def.isMeter) {
           item.meterVolt = "220";
           item.meterAmp = "0.91";
@@ -3857,7 +4863,12 @@
         if (def.isTerminalStrip) {
           item.stripLabels = ["C1", "N1", "C2", "N2", "C3", "N3", "C4", "N4"];
         }
-
+        if (def.isSpd) {
+          item.spdHealthy = true;
+          item.imaxKa = 40;
+          item.inKa = 20;
+          item.label = "SPD 1P+N";
+        }
         if (!placeComponentInFreeSpace(item, cx, cy)) {
           showToast("Tidak ada ruang kosong di kanvas. Zoom atau geser kanvas, lalu coba lagi.");
           return;
@@ -4037,8 +5048,22 @@
       svg.addEventListener("pointerdown", (e) => {
         const wPt = clientToWorld(e.clientX, e.clientY);
         const sPt = clientToSvgViewBox(e.clientX, e.clientY);
-
+        const spdToggleEl = e.target.closest("[data-toggle-spd]");
+       
         // Panning dengan klik tengah atau Shift + klik kiri
+        if (spdToggleEl && state.mode === "select" && !(e.ctrlKey || e.metaKey)) {
+          const cid = spdToggleEl.getAttribute("data-toggle-spd");
+          const comp = state.components.find((c) => c.id === cid);
+          if (comp) {
+            pushHistory();
+            comp.spdHealthy = comp.spdHealthy === false;
+            state.multiSelection = [cid];
+            state.selected = { kind: "comp", id: cid };
+            renderAll();
+            showToast(`SPD ${comp.label || "TOV1-C"}: ${comp.spdHealthy ? "Normal (Hijau)" : "Rusak — Red=Replace"}`);
+            return;
+          }
+        }
         if (e.button === 1 || (e.button === 0 && e.shiftKey)) {
           e.preventDefault();
           svg.classList.add("panning");
@@ -4809,7 +5834,7 @@
       // Search Filter Komponen
       document.getElementById("compSearch").addEventListener("input", (e) => {
         const q = e.target.value.trim().toLowerCase();
-        document.querySelectorAll("#paletteGrid .comp-card").forEach((card) => {
+        document.querySelectorAll("#componentsSidebar .palette-grid .comp-card").forEach((card) => {
           const hay = (card.getAttribute("data-search") || "") + " " + card.textContent.toLowerCase();
           card.classList.toggle("hidden-search", q !== "" && !hay.includes(q));
         });
@@ -5561,6 +6586,46 @@
         if (!issuesDrawer.contains(e.target) && !e.target.closest(".check-pill")) {
           issuesDrawer.classList.remove("open");
         }
+      });
+
+      /* =========================================================
+         16. MODAL BUKU PANDUAN
+         ========================================================= */
+      const panduanModal = document.getElementById("panduanModal");
+      const btnPanduan = document.getElementById("btnPanduan");
+      const btnClosePanduan = document.getElementById("btnClosePanduan");
+      const panduanContent = document.getElementById("panduanContent");
+
+      function openPanduan() {
+        panduanModal.classList.add("open");
+        if (!panduanContent.dataset.loaded) {
+          panduanContent.innerHTML = '<div style="padding:24px;text-align:center;color:var(--text-muted);">Memuat panduan...</div>';
+          fetch("PANDUAN_PENGGUNA.html")
+            .then((r) => r.text())
+            .then((html) => {
+              // Ambil isi <body> saja
+              const bodyMatch = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+              if (bodyMatch && bodyMatch[1]) {
+                panduanContent.innerHTML = bodyMatch[1];
+              } else {
+                panduanContent.innerHTML = html;
+              }
+              panduanContent.dataset.loaded = "1";
+            })
+            .catch(() => {
+              panduanContent.innerHTML = '<div style="padding:24px;text-align:center;color:#f87171;">Gagal memuat panduan. Pastikan file PANDUAN_PENGGUNA.html tersedia di server yang sama.</div>';
+            });
+        }
+      }
+
+      function closePanduan() {
+        panduanModal.classList.remove("open");
+      }
+
+      btnPanduan.addEventListener("click", (e) => { e.preventDefault(); openPanduan(); });
+      btnClosePanduan.addEventListener("click", closePanduan);
+      panduanModal.addEventListener("click", (e) => {
+        if (e.target === panduanModal) closePanduan();
       });
 
       /* =========================================================
