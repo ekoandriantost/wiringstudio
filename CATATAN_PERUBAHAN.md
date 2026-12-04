@@ -17,6 +17,8 @@ Catatan ini merangkum perubahan yang tercatat pada proyek Wiring Studio hingga *
   - Deteksi koneksi 1 fasa atau 3 fasa, dengan perhitungan In, Isc, arus fasa, dan arus netral.
   - Peringatan untuk koneksi fasa yang tidak lengkap.
 - Memperbaiki error runtime `ReferenceError: def is not defined` pada pemeriksaan SPD dengan menempatkan validasi SPD di dalam loop komponen.
+- Menstabilkan bar indikator PUIL pada lebar viewport 721–1280 px: indikator ditata dalam dua baris tetap agar perubahan badge setelah klik tidak menggeser kontrol kanvas.
+- Memindahkan tombol **Panduan** dari toolbar atas ke bagian **Aksi Cepat Lembar Kerja** pada panel properti kanan; tombol **Keluar** tetap berada di toolbar.
 
 ## Login dan panduan
 
@@ -30,7 +32,9 @@ Catatan ini merangkum perubahan yang tercatat pada proyek Wiring Studio hingga *
 - Tata letak dan interaksi desktop diuji pada beberapa ukuran layar.
 - Perhitungan beban dan trafo diuji untuk skenario yang dicatat; hasil arus 1 fasa dan 3 fasa diperiksa.
 - Setelah perbaikan SPD, halaman dimuat ulang di browser tanpa error JavaScript; panel Problems juga tidak menemukan error pada `index.html`.
-- `git diff --check` masih melaporkan whitespace berlebih pada beberapa bagian perubahan lain di `index.html`; tidak terkait dengan perbaikan runtime SPD.
+- Perbaikan tata letak diuji pada lebar 721, 900, 1100, dan 1280 px; tinggi bar indikator tetap 64 px dan posisi kontrol kanvas tidak berubah saat status indikator diperbarui. Pada 1281 px, tata letak kembali ke satu baris.
+- Tombol Panduan diuji dari panel Aksi Cepat: modal panduan terbuka dan dapat ditutup tanpa error JavaScript.
+- `git diff --check` menandai baris tambahan di `index.html` sebagai trailing whitespace karena berkas memakai CRLF; baris yang ditambahkan tidak memiliki spasi atau tab di akhir teks.
 - Perhitungan listrik merupakan estimasi alat bantu, bukan sertifikasi atau pengganti pemeriksaan tenaga kompeten. Nilai Isc dipengaruhi Uk% dan impedansi instalasi.
 
 ## Status berkas saat catatan dibuat

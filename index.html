@@ -553,6 +553,21 @@
       .topbar > .tb-group:last-child { margin-left: auto; }
     }
 
+    @media (min-width: 721px) and (max-width: 1280px) {
+      .checks-strip {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: 22px 24px;
+        align-content: center;
+        justify-content: initial;
+        gap: 4px 10px;
+        height: 64px;
+        min-height: 64px;
+      }
+      .checks-left, .checks-right { flex-wrap: nowrap; min-width: 0; }
+      .checks-right { justify-content: flex-start; }
+    }
+
     @media (min-width: 1181px) and (max-width: 1450px) {
       .topbar { gap: 4px; padding: 5px 8px; }
       .tb-group { gap: 3px; padding-left: 4px; }
@@ -651,7 +666,6 @@
         <span id="autosaveStatus" class="phase-chip" title="Draf disimpan otomatis di browser ini">Auto: aktif</span>
         <input id="fileJsonInput" type="file" accept=".json" style="display:none;" />
         <button id="btnOpenExport" class="btn success" title="Pilih Format Export (PDF, SVG, PNG)">⬇️ Export ▾</button>
-        <button id="btnPanduan" class="btn" title="Buka Buku Panduan Pengguna">📖 Panduan</button>
         <button id="btnLogout" class="btn danger" title="Keluar dari Sesi">🚪 Keluar</button>
       </div>
     </header>
@@ -3917,6 +3931,7 @@
               <button id="propQuickDin" class="btn" style="background:#1e293b;border-color:#334155;justify-content:flex-start;">➕ Tambah Batang DIN Rail</button>
               <button id="propQuickBox" class="btn" style="background:#1e293b;border-color:#334155;justify-content:flex-start;">⬜ Tambah Garis Batas Panel</button>
               <button id="propQuickExport" class="btn success" style="justify-content:flex-start;">⬇️ Export PDF / SVG / PNG</button>
+              <button id="propQuickGuide" class="btn" style="justify-content:flex-start;">📖 Buka Buku Panduan</button>
             </div>
             <div style="font-size:10.5px;color:#64748b;line-height:1.4;">
               Klik komponen, kabel, DIN Rail, atau garis batas panel di kanvas untuk mengedit propertinya di sini.
@@ -3925,6 +3940,10 @@
           document.getElementById("propQuickDin").addEventListener("click", addNewDinRail);
           document.getElementById("propQuickBox").addEventListener("click", addNewPanelBox);
           document.getElementById("propQuickExport").addEventListener("click", openExportModal);
+          document.getElementById("propQuickGuide").addEventListener("click", (e) => {
+            e.preventDefault();
+            openPanduan();
+          });
           return;
         }
 
@@ -6592,7 +6611,6 @@
          16. MODAL BUKU PANDUAN
          ========================================================= */
       const panduanModal = document.getElementById("panduanModal");
-      const btnPanduan = document.getElementById("btnPanduan");
       const btnClosePanduan = document.getElementById("btnClosePanduan");
       const panduanContent = document.getElementById("panduanContent");
 
@@ -6622,7 +6640,6 @@
         panduanModal.classList.remove("open");
       }
 
-      btnPanduan.addEventListener("click", (e) => { e.preventDefault(); openPanduan(); });
       btnClosePanduan.addEventListener("click", closePanduan);
       panduanModal.addEventListener("click", (e) => {
         if (e.target === panduanModal) closePanduan();
